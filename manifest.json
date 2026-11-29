@@ -1,0 +1,30 @@
+{
+  "appName": "Wirdly",
+  "version": "1.0.0",
+  "wirds": [
+    {
+      "id": 1,
+      "title": "Al-Mulk",
+      "type": "Surah",
+      "arabic": "سورة الملك",
+      "translation": "Kerajaan",
+      "description": "Dibaca setiap malam sebelum tidur."
+    },
+    {
+      "id": 2,
+      "title": "Al-Waqiah",
+      "type": "Surah",
+      "arabic": "سورة الواقعة",
+      "translation": "Hari Kiamat",
+      "description": "Diamalkan untuk melapangkan rezeki."
+    },
+    {
+      "id": 3,
+      "title": "Dzikir Pagi",
+      "type": "Dzikir",
+      "arabic": "أذكار الصباح",
+      "translation": "Dzikir di waktu pagi",
+      "description": "Dibaca setelah shalat Subuh hingga terbit matahari."
+    }
+  ]
+}
