@@ -10,7 +10,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:wght@400;500;600;700&family=Merriweather:wght@400;700;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -1853,6 +1853,7 @@
       bgAnimColor: 'colorful',
       cardRadius: 'standard',
       layoutDensity: 'normal',
+      fontId: 'jakarta',
       appTheme: '',
       appCustom: { bg: '#F5F7F9', accent: '#475569', text: '#1E293B' },
       tapAnim: 'sparkle_star',
@@ -1899,6 +1900,7 @@
         if (!['square', 'rounded', 'squircle', 'circle'].includes(merged.iconShape)) merged.iconShape = GLOBAL_STUDIO_DEFAULTS.iconShape;
         if (!/^#[0-9a-fA-F]{6}$/.test(merged.iconBg || '')) merged.iconBg = GLOBAL_STUDIO_DEFAULTS.iconBg;
         merged.iconBg = merged.iconBg.toUpperCase();
+        if (typeof merged.fontId !== 'string' || !/^(jakarta|inter|lora|merriweather|poppins|c_[a-z0-9]+)$/.test(merged.fontId)) merged.fontId = 'jakarta';
         if (!['none', 'gradient', 'bubbles', 'stars', 'petals', 'ripple', 'hearts', 'custom_emoji', 'custom_text'].includes(merged.bgAnim)) merged.bgAnim = GLOBAL_STUDIO_DEFAULTS.bgAnim;
         if (!['colorful', 'bw', 'accent', 'gold'].includes(merged.bgAnimColor)) merged.bgAnimColor = GLOBAL_STUDIO_DEFAULTS.bgAnimColor;
         if ('motionIntensity' in merged) {
@@ -2881,9 +2883,309 @@
       return `<span class="sk-lbl"><svg class="sk-ico" viewBox="0 0 24 24" aria-hidden="true">${paths}</svg><span>${t}</span></span>`;
     }
 
+    /* =========================================================================
+       JENIS HURUF (Pengaturan Umum > Tampilan & UI)
+       - 5 font bawaan via Google Fonts CDN; pilihan disimpan di localStorage
+         (globalStudio.fontId -> GLOBAL_STUDIO_KEY), jadi ikut Reset Bawaan = Jakarta Sans.
+       - Font custom (.ttf/.otf, tanpa batas jumlah) disimpan di IndexedDB
+         'wirdly_fonts_v1' dan TIDAK ikut terhapus oleh Reset Bawaan.
+       - Teks Arab (.font-arabic / Amiri) sengaja tidak diubah.
+       ========================================================================= */
+    var GS_FONTS = [
+      { id: 'jakarta',      name: 'Plus Jakarta Sans', stack: "'Plus Jakarta Sans', 'Inter', sans-serif" },
+      { id: 'inter',        name: 'Inter',             stack: "'Inter', 'Plus Jakarta Sans', sans-serif" },
+      { id: 'lora',         name: 'Lora',              stack: "'Lora', Georgia, serif" },
+      { id: 'merriweather', name: 'Merriweather',      stack: "'Merriweather', Georgia, serif" },
+      { id: 'poppins',      name: 'Poppins',           stack: "'Poppins', 'Plus Jakarta Sans', sans-serif" }
+    ];
+    var GS_FONT_FALLBACK = "'Plus Jakarta Sans', 'Inter', sans-serif";
+    var GS_FONT_PREVIEW = 'Bismillahirrahmanirrahim 123';
+    var GS_FONT_DB = 'wirdly_fonts_v1';
+    var GS_FONT_STORE = 'fonts';
+    var gsCustomFonts = [];      // metadata saja: { id, name, fileName, createdAt, ok }
+    var gsFontFaces = {};        // id -> FontFace terdaftar
+    var gsFontEditId = null;
+    var gsFontDeleteId = null;
+
+    function gsToast(msg) {
+      try { (currentGlobalApp === 'tasbih' ? tsShowToast : mtShowToast)(msg); } catch (e) {}
+    }
+
+    function gsFontStackFor(id) {
+      const b = GS_FONTS.find(f => f.id === id);
+      if (b) return b.stack;
+      const c = gsCustomFonts.find(f => f.id === id);
+      if (c && c.ok) return `'gsf_${id}', ${GS_FONT_FALLBACK}`;
+      return GS_FONT_FALLBACK;
+    }
+
+    function gsApplyFont() {
+      let st = document.getElementById('gs-font-style');
+      if (!st) {
+        st = document.createElement('style');
+        st.id = 'gs-font-style';
+        document.head.appendChild(st);
+      }
+      const id = (globalStudio && globalStudio.fontId) || 'jakarta';
+      /* Bawaan = tanpa override sama sekali. Font Arab (.font-arabic) punya font-family sendiri. */
+      st.textContent = id === 'jakarta' ? '' : `html, body { font-family: ${gsFontStackFor(id)} !important; }`;
+    }
+
+    /* ---------- IndexedDB ---------- */
+    function gsFontIDB(mode, fn) {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) { reject(new Error('IndexedDB tidak tersedia')); return; }
+        const open = indexedDB.open(GS_FONT_DB, 1);
+        open.onupgradeneeded = () => {
+          const db = open.result;
+          if (!db.objectStoreNames.contains(GS_FONT_STORE)) db.createObjectStore(GS_FONT_STORE, { keyPath: 'id' });
+        };
+        open.onerror = () => reject(open.error || new Error('IndexedDB gagal dibuka'));
+        open.onsuccess = () => {
+          const db = open.result;
+          try {
+            const tx = db.transaction(GS_FONT_STORE, mode);
+            const req = fn(tx.objectStore(GS_FONT_STORE));
+            tx.oncomplete = () => { db.close(); resolve(req ? req.result : undefined); };
+            tx.onerror = tx.onabort = () => { const err = tx.error || new Error('Transaksi gagal'); db.close(); reject(err); };
+          } catch (e) { db.close(); reject(e); }
+        };
+      });
+    }
+
+    async function gsFontListMeta() {
+      const metas = [];
+      await gsFontIDB('readonly', store => {
+        const r = store.openCursor();
+        r.onsuccess = () => {
+          const c = r.result;
+          if (c) {
+            const v = c.value || {};
+            metas.push({ id: v.id, name: v.name || 'Font Custom', fileName: v.fileName || '', createdAt: v.createdAt || 0, ok: false });
+            c.continue();
+          }
+        };
+        return r;
+      });
+      metas.sort((a, b) => a.createdAt - b.createdAt);
+      return metas;
+    }
+
+    async function gsRegisterFont(meta) {
+      try {
+        const rec = await gsFontIDB('readonly', s => s.get(meta.id));
+        if (!rec || !rec.data) throw new Error('data kosong');
+        const ff = new FontFace('gsf_' + meta.id, rec.data);
+        await ff.load();
+        document.fonts.add(ff);
+        gsFontFaces[meta.id] = ff;
+        meta.ok = true;
+      } catch (e) { meta.ok = false; }
+      return meta.ok;
+    }
+
+    function gsFontSheetOpen() {
+      const sheet = document.getElementById('globalStudioSettingsSheet');
+      return !!sheet && !sheet.classList.contains('hidden') && currentStudioTab === 'appearance';
+    }
+    function gsFontRerender() { if (gsFontSheetOpen()) renderGlobalStudioBody(); }
+
+    async function gsInitCustomFonts() {
+      let listed = false;
+      try {
+        gsCustomFonts = await gsFontListMeta();
+        listed = true;
+        const sel = globalStudio.fontId;
+        const ordered = gsCustomFonts.slice().sort((a, b) => (b.id === sel) - (a.id === sel));
+        for (const m of ordered) {
+          await gsRegisterFont(m);
+          if (m.id === sel) gsApplyFont();
+        }
+      } catch (e) {}
+      if (listed && /^c_/.test(globalStudio.fontId || '') && !gsCustomFonts.some(f => f.id === globalStudio.fontId)) {
+        globalStudio.fontId = 'jakarta';
+        saveGlobalStudio();
+      }
+      gsApplyFont();
+      gsFontRerender();
+    }
+
+    /* ---------- Aksi UI ---------- */
+    function gsSetFont(id) {
+      const isBuiltin = GS_FONTS.some(f => f.id === id);
+      const c = gsCustomFonts.find(f => f.id === id);
+      if (!isBuiltin && !(c && c.ok)) { gsToast('Font ini tidak dapat dimuat'); return; }
+      globalStudio.fontId = id;
+      saveGlobalStudio();
+      gsFontEditId = null;
+      gsFontDeleteId = null;
+      gsApplyFont();
+      renderGlobalStudioBody();
+    }
+
+    async function gsFontUpload(input) {
+      const files = Array.from(input.files || []);
+      input.value = '';
+      if (!files.length) return;
+      let added = 0;
+      const failed = [];
+      for (const f of files) {
+        if (!/\.(ttf|otf)$/i.test(f.name)) { failed.push(f.name); continue; }
+        try {
+          const data = await f.arrayBuffer();
+          const id = 'c_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+          const ff = new FontFace('gsf_' + id, data.slice(0));
+          await ff.load();                       // validasi: file harus font yang sah
+          const name = f.name.replace(/\.(ttf|otf)$/i, '').trim().slice(0, 40) || 'Font Custom';
+          const createdAt = Date.now();
+          await gsFontIDB('readwrite', s => s.put({ id, name, fileName: f.name, size: f.size, createdAt, data }));
+          document.fonts.add(ff);
+          gsFontFaces[id] = ff;
+          gsCustomFonts.push({ id, name, fileName: f.name, createdAt, ok: true });
+          added++;
+        } catch (e) { failed.push(f.name); }
+      }
+      try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+      if (added && !failed.length) gsToast(added === 1 ? 'Font custom ditambahkan' : `${added} font custom ditambahkan`);
+      else if (added) gsToast(`${added} font ditambahkan, ${failed.length} gagal (harus .ttf/.otf valid)`);
+      else gsToast('Gagal: file harus berupa font .ttf / .otf yang valid');
+      gsFontRerender();
+    }
+
+    function gsFontStartRename(id) {
+      gsFontEditId = id; gsFontDeleteId = null;
+      renderGlobalStudioBody();
+      setTimeout(() => { const i = document.getElementById('gs-font-rename'); if (i) { i.focus(); i.select(); } }, 30);
+    }
+    function gsFontCancelEdit() { gsFontEditId = null; gsFontDeleteId = null; renderGlobalStudioBody(); }
+
+    async function gsFontSaveRename(id) {
+      const i = document.getElementById('gs-font-rename');
+      const name = ((i && i.value) || '').trim().slice(0, 40);
+      if (!name) { gsToast('Nama tidak boleh kosong'); return; }
+      const meta = gsCustomFonts.find(f => f.id === id);
+      if (!meta) { gsFontCancelEdit(); return; }
+      try {
+        const rec = await gsFontIDB('readonly', s => s.get(id));
+        if (!rec) throw new Error('hilang');
+        rec.name = name;
+        await gsFontIDB('readwrite', s => s.put(rec));
+        meta.name = name;
+      } catch (e) { gsToast('Gagal mengganti nama font'); return; }
+      gsFontEditId = null;
+      renderGlobalStudioBody();
+      gsToast('Nama font diperbarui');
+    }
+
+    function gsFontAskDelete(id) { gsFontDeleteId = id; gsFontEditId = null; renderGlobalStudioBody(); }
+
+    async function gsFontConfirmDelete(id) {
+      try { await gsFontIDB('readwrite', s => s.delete(id)); }
+      catch (e) { gsToast('Gagal menghapus font'); return; }
+      const ff = gsFontFaces[id];
+      if (ff) { try { document.fonts.delete(ff); } catch (e) {} delete gsFontFaces[id]; }
+      gsCustomFonts = gsCustomFonts.filter(f => f.id !== id);
+      if (globalStudio.fontId === id) { globalStudio.fontId = 'jakarta'; saveGlobalStudio(); }
+      gsFontDeleteId = null;
+      gsApplyFont();
+      renderGlobalStudioBody();
+      gsToast('Font custom dihapus');
+    }
+
+    /* ---------- Kartu UI ---------- */
+    function gsFontCardHTML(accent, contrast) {
+      const cur = globalStudio.fontId || 'jakarta';
+      const rowStyle = (active) => active ? `background-color:${accent};color:${contrast};border-color:${accent};` : '';
+      const rowCls = (active) => active ? 'shadow-xs' : 'bg-slate-50 border-slate-200 text-slate-700';
+      const check = `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7"/></svg>`;
+      const preview = (stack) => `<span class="block text-[16px] leading-snug mt-0.5 break-words" style="font-family:${stack};font-weight:600;">${GS_FONT_PREVIEW}</span>`;
+
+      const builtin = GS_FONTS.map(f => {
+        const active = cur === f.id;
+        return `
+          <button type="button" onclick="gsSetFont('${f.id}')" aria-pressed="${active}" style="${rowStyle(active)}"
+            class="w-full p-3 rounded-2xl border text-left transition flex items-center gap-3 ${rowCls(active)}">
+            <span class="min-w-0 flex-1">
+              <span class="block text-[10px] font-extrabold opacity-70">${f.name}${f.id === 'jakarta' ? ' · Bawaan' : ''}</span>
+              ${preview(f.stack)}
+            </span>
+            ${active ? check : ''}
+          </button>`;
+      }).join('');
+
+      const customRows = gsCustomFonts.map(f => {
+        const active = cur === f.id;
+        const nm = bgaEsc(f.name);
+        if (gsFontDeleteId === f.id) {
+          return `
+            <div class="p-3 rounded-2xl border border-rose-200 bg-rose-50 space-y-2">
+              <div class="text-[11px] font-bold text-rose-700 break-words">Hapus font “${nm}”?</div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="gsFontCancelEdit()" class="py-2 rounded-full bg-white border border-slate-200 text-slate-700 text-[11px] font-extrabold">Batal</button>
+                <button type="button" onclick="gsFontConfirmDelete('${f.id}')" class="py-2 rounded-full bg-rose-600 text-white text-[11px] font-extrabold">Ya, Hapus</button>
+              </div>
+            </div>`;
+        }
+        if (gsFontEditId === f.id) {
+          return `
+            <div class="p-3 rounded-2xl border border-slate-300 bg-slate-50 space-y-2">
+              <div class="text-[10px] font-extrabold text-slate-500">Ganti nama font</div>
+              <input id="gs-font-rename" type="text" maxlength="40" value="${nm}" autocomplete="off" spellcheck="false"
+                onkeydown="if(event.key==='Enter'){gsFontSaveRename('${f.id}')}"
+                class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm text-slate-800 outline-none focus:border-slate-400" />
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="gsFontCancelEdit()" class="py-2 rounded-full bg-white border border-slate-200 text-slate-700 text-[11px] font-extrabold">Batal</button>
+                <button type="button" onclick="gsFontSaveRename('${f.id}')" style="background-color:${accent};color:${contrast};" class="py-2 rounded-full text-[11px] font-extrabold">Simpan</button>
+              </div>
+            </div>`;
+        }
+        const stack = `'gsf_${f.id}', ${GS_FONT_FALLBACK}`;
+        return `
+          <div style="${rowStyle(active)}" class="rounded-2xl border flex items-stretch ${rowCls(active)}">
+            <button type="button" onclick="gsSetFont('${f.id}')" aria-pressed="${active}" class="min-w-0 flex-1 p-3 text-left flex items-center gap-3">
+              <span class="min-w-0 flex-1">
+                <span class="block text-[10px] font-extrabold opacity-70 truncate">${nm}${f.ok ? '' : ' · gagal dimuat'}</span>
+                ${preview(stack)}
+              </span>
+              ${active ? check : ''}
+            </button>
+            <button type="button" onclick="gsFontStartRename('${f.id}')" aria-label="Ganti nama font" class="w-10 shrink-0 flex items-center justify-center opacity-70 hover:opacity-100">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 20h4L19 9a2.1 2.1 0 00-3-3L5 17v3zM14.5 7.5l3 3"/></svg>
+            </button>
+            <button type="button" onclick="gsFontAskDelete('${f.id}')" aria-label="Hapus font" class="w-10 shrink-0 flex items-center justify-center opacity-70 hover:opacity-100">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/></svg>
+            </button>
+          </div>`;
+      }).join('');
+
+      return `
+          <div class="bg-white border border-slate-200/80 rounded-3xl p-4 shadow-2xs space-y-3">
+            <div>
+              <div class="font-extrabold text-slate-900">Jenis Huruf</div>
+              <div class="text-[10px] text-slate-500">Mengganti font seluruh aplikasi (teks Arab tetap Amiri)</div>
+            </div>
+            <div class="space-y-2">${builtin}</div>
+
+            <div class="pt-3 border-t border-slate-100 space-y-2">
+              <div>
+                <div class="text-[11px] font-bold text-slate-700">Font Custom${gsCustomFonts.length ? ` (${gsCustomFonts.length})` : ''}</div>
+                <div class="text-[10px] text-slate-500">Tersimpan di perangkat dan tidak terhapus oleh Reset Bawaan</div>
+              </div>
+              ${customRows ? `<div class="space-y-2">${customRows}</div>` : ''}
+              <label class="flex items-center justify-center gap-2 py-3 rounded-2xl border-2 border-dashed border-slate-300 text-slate-600 text-[11px] font-extrabold cursor-pointer hover:bg-slate-50 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>
+                <span>Upload Font (.ttf / .otf)</span>
+                <input type="file" accept=".ttf,.otf,font/ttf,font/otf" multiple class="sr-only" onchange="gsFontUpload(this)" aria-label="Upload font custom" />
+              </label>
+            </div>
+          </div>
+`;
+    }
+
     function applyGlobalStudioVariables() {
       const root = document.documentElement;
       const gs = globalStudio;
+      gsApplyFont();
 
       const radiusMap = {
         compact: { card: '16px', sub: '12px' },
@@ -3112,6 +3414,7 @@
     function closeGlobalStudioSettings() {
       const sheet = document.getElementById('globalStudioSettingsSheet');
       if (!sheet) return;
+      gsFontEditId = null; gsFontDeleteId = null;
       sheet.querySelector('.mt-sheet-backdrop').classList.add('opacity-0');
       sheet.querySelector('.mt-sheet-panel').classList.add('translate-y-full');
       setTimeout(() => sheet.classList.add('hidden'), 260);
@@ -3396,6 +3699,8 @@
               </div>
             </div>
           </div>
+
+          ${gsFontCardHTML(accent, contrast)}
 
           <div class="bg-white border border-slate-200/80 rounded-3xl p-4 shadow-2xs space-y-3">
             <div>
@@ -8347,6 +8652,7 @@
       setupUniversalGlobalTapListener();
 
       applyGlobalStudioVariables();
+      gsInitCustomFonts();
       syncStudioToBothModules();
 
       mtApplyStructuralClass();
