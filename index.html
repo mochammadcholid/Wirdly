@@ -76,6 +76,8 @@
     html {
       width: 100%;
       min-height: 100%;
+      height: auto;
+      position: static;
       margin: 0;
       padding: 0;
       background-color: var(--bg-color);
@@ -88,16 +90,16 @@
 
     body {
       width: 100%;
-      min-height: 100dvh;
+      min-height: 100%;
+      height: auto;
+      position: static;
       margin: 0;
       padding: 0;
       background-color: var(--bg-color);
       color: var(--text-main);
-      overflow-x: hidden;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
+      overflow-x: clip;
+      overflow-y: visible;
       touch-action: pan-y;
-      overscroll-behavior-y: none;
       transition: background-color 0.35s ease, color 0.3s ease;
     }
 
@@ -184,8 +186,6 @@
     #global-tap-layer {
       position: fixed;
       inset: 0;
-      width: 100vw;
-      height: 100vh;
       z-index: 99999;
       pointer-events: none;
       overflow: hidden;
@@ -328,6 +328,9 @@
     }
 
     #mt-app-shell {
+      min-height: auto;
+      overflow: visible;
+      padding-bottom: calc(8rem + env(safe-area-inset-bottom, 0px));
       background-color: transparent;
       gap: var(--ui-gap);
       touch-action: pan-y;
@@ -1035,7 +1038,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen w-full m-0 p-0 overflow-x-hidden">
+<body class="w-full m-0 p-0">
 <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false"><defs><clipPath id="ic-clip-squircle" clipPathUnits="objectBoundingBox"><path d="M1.0000 0.5000 L0.9997 0.5578 L0.9990 0.5916 L0.9977 0.6200 L0.9959 0.6452 L0.9936 0.6682 L0.9907 0.6896 L0.9874 0.7096 L0.9835 0.7285 L0.9792 0.7465 L0.9743 0.7636 L0.9689 0.7798 L0.9630 0.7953 L0.9565 0.8102 L0.9496 0.8244 L0.9421 0.8379 L0.9341 0.8508 L0.9256 0.8632 L0.9165 0.8750 L0.9070 0.8862 L0.8969 0.8969 L0.8862 0.9070 L0.8750 0.9165 L0.8632 0.9256 L0.8508 0.9341 L0.8379 0.9421 L0.8244 0.9496 L0.8102 0.9565 L0.7953 0.9630 L0.7798 0.9689 L0.7636 0.9743 L0.7465 0.9792 L0.7285 0.9835 L0.7096 0.9874 L0.6896 0.9907 L0.6682 0.9936 L0.6452 0.9959 L0.6200 0.9977 L0.5916 0.9990 L0.5578 0.9997 L0.5000 1.0000 L0.4422 0.9997 L0.4084 0.9990 L0.3800 0.9977 L0.3548 0.9959 L0.3318 0.9936 L0.3104 0.9907 L0.2904 0.9874 L0.2715 0.9835 L0.2535 0.9792 L0.2364 0.9743 L0.2202 0.9689 L0.2047 0.9630 L0.1898 0.9565 L0.1756 0.9496 L0.1621 0.9421 L0.1492 0.9341 L0.1368 0.9256 L0.1250 0.9165 L0.1138 0.9070 L0.1031 0.8969 L0.0930 0.8862 L0.0835 0.8750 L0.0744 0.8632 L0.0659 0.8508 L0.0579 0.8379 L0.0504 0.8244 L0.0435 0.8102 L0.0370 0.7953 L0.0311 0.7798 L0.0257 0.7636 L0.0208 0.7465 L0.0165 0.7285 L0.0126 0.7096 L0.0093 0.6896 L0.0064 0.6682 L0.0041 0.6452 L0.0023 0.6200 L0.0010 0.5916 L0.0003 0.5578 L0.0000 0.5000 L0.0003 0.4422 L0.0010 0.4084 L0.0023 0.3800 L0.0041 0.3548 L0.0064 0.3318 L0.0093 0.3104 L0.0126 0.2904 L0.0165 0.2715 L0.0208 0.2535 L0.0257 0.2364 L0.0311 0.2202 L0.0370 0.2047 L0.0435 0.1898 L0.0504 0.1756 L0.0579 0.1621 L0.0659 0.1492 L0.0744 0.1368 L0.0835 0.1250 L0.0930 0.1138 L0.1031 0.1031 L0.1138 0.0930 L0.1250 0.0835 L0.1368 0.0744 L0.1492 0.0659 L0.1621 0.0579 L0.1756 0.0504 L0.1898 0.0435 L0.2047 0.0370 L0.2202 0.0311 L0.2364 0.0257 L0.2535 0.0208 L0.2715 0.0165 L0.2904 0.0126 L0.3104 0.0093 L0.3318 0.0064 L0.3548 0.0041 L0.3800 0.0023 L0.4084 0.0010 L0.4422 0.0003 L0.5000 0.0000 L0.5578 0.0003 L0.5916 0.0010 L0.6200 0.0023 L0.6452 0.0041 L0.6682 0.0064 L0.6896 0.0093 L0.7096 0.0126 L0.7285 0.0165 L0.7465 0.0208 L0.7636 0.0257 L0.7798 0.0311 L0.7953 0.0370 L0.8102 0.0435 L0.8244 0.0504 L0.8379 0.0579 L0.8508 0.0659 L0.8632 0.0744 L0.8750 0.0835 L0.8862 0.0930 L0.8969 0.1031 L0.9070 0.1138 L0.9165 0.1250 L0.9256 0.1368 L0.9341 0.1492 L0.9421 0.1621 L0.9496 0.1756 L0.9565 0.1898 L0.9630 0.2047 L0.9689 0.2202 L0.9743 0.2364 L0.9792 0.2535 L0.9835 0.2715 L0.9874 0.2904 L0.9907 0.3104 L0.9936 0.3318 L0.9959 0.3548 L0.9977 0.3800 L0.9990 0.4084 L0.9997 0.4422 Z"/></clipPath></defs></svg>
 
   <!-- GLOBAL TAP & CELEBRATION PARTICLE LAYER -->
@@ -1090,8 +1093,8 @@
   <!-- =========================================================================
        SECTION 1: MAKTABAH & TILAWAH TRACKER
        ========================================================================= -->
-  <div id="module-maktabah" class="hidden min-h-screen w-full pt-3">
-    <div id="mt-app-shell" class="w-full max-w-[480px] min-h-screen mx-auto px-4 pt-1 pb-32 flex flex-col relative">
+  <div id="module-maktabah" class="hidden w-full pt-3">
+    <div id="mt-app-shell" class="w-full max-w-[480px] mx-auto px-4 pt-1 pb-32 flex flex-col relative">
 
       <!-- Sub-Toolbar Maktabah & Tilawah -->
       <header class="w-full sticky top-2.5 z-20 pt-0.5 pb-1.5 pointer-events-none">
@@ -3408,11 +3411,11 @@
         modTasbih.classList.add('hidden');
         modMaktabah.classList.remove('hidden');
         document.documentElement.classList.remove('mode-tasbih-lock');
-        document.documentElement.style.overflow = 'auto';
+        document.documentElement.style.overflow = '';
         document.documentElement.style.overflowY = 'auto';
         document.body.classList.remove('mode-tasbih-active');
         document.body.style.position = 'static';
-        document.body.style.overflowY = 'auto';
+        document.body.style.overflowY = 'visible';
         document.body.style.height = 'auto';
 
         mtApplyStructuralClass();
@@ -5487,10 +5490,22 @@
       }).join('');
 
       bar.innerHTML =
-        fchip('all', 'Semua') + fchip('fav', '★ Favorit') + cats +
+        fchip('all', 'Semua') + fchip('fav', mtLineIcon('star', 13) + '<span style="margin-left:5px">Favorit</span>') + cats +
         `<button type="button" onclick="mtOpenCatAdd()" class="mt-bchip-add" aria-label="Tambah kategori">${mtGetPackIconSVG('plus', 15)}</button>`;
       bar.scrollLeft = prevScroll;
       mtRenderCatDropdown();
+    }
+
+    /* Ikon garis tipis (line icon) untuk menu Buku */
+    function mtLineIcon(name, size = 17, filled = false) {
+      const p = {
+        star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5z"/>',
+        trash: '<path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14zM10 11v6M14 11v6"/>',
+        folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>',
+        pencil: '<path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M14.5 7.5l3 3"/>',
+        move: '<path d="M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4"/>'
+      };
+      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p[name] || ''}</svg>`;
     }
 
     function mtRenderCatDropdown() {
@@ -5517,8 +5532,8 @@
               <span class="block text-[10px] font-semibold text-slate-500 truncate">${mtEsc(b.author)}</span>
             </span>
           </button>
-          <button type="button" class="mt-dd-btn ${b.fav ? 'is-fav' : ''}" data-fav="${b.id}" aria-label="Favorit" aria-pressed="${b.fav ? 'true' : 'false'}">★</button>
-          <button type="button" class="mt-dd-btn" data-del="${b.id}" aria-label="Hapus buku">🗑️</button>
+          <button type="button" class="mt-dd-btn ${b.fav ? 'is-fav' : ''}" data-fav="${b.id}" aria-label="Favorit" aria-pressed="${b.fav ? 'true' : 'false'}">${mtLineIcon('star', 17)}</button>
+          <button type="button" class="mt-dd-btn" data-del="${b.id}" aria-label="Hapus buku">${mtLineIcon('trash', 17)}</button>
         </div>`;
       }).join('') : `<div class="mt-dd-empty">${emptyMsg}</div>`;
       dd.classList.add('is-open');
@@ -5787,7 +5802,7 @@
       const n = mtState.books.filter(b => b.catId === c.id).length;
       const head = `
         <div class="flex items-center gap-3 mb-4">
-          <div class="mt-bm-ico" style="width:40px;height:40px;border-radius:16px;">📁</div>
+          <div class="mt-bm-ico" style="width:40px;height:40px;border-radius:16px;">${mtLineIcon('folder', 20)}</div>
           <div class="flex-1 min-w-0">
             <h2 class="text-base font-extrabold text-slate-800 truncate">${mtEsc(c.name)}</h2>
             <p class="text-[11px] text-slate-500">${n} buku</p>
@@ -5820,10 +5835,10 @@
         content = `
           <div class="space-y-2.5">
             <button type="button" onclick="mtCatSheetMode('rename')" class="mt-bm-row">
-              <span class="mt-bm-ico">✏️</span><span class="flex-1">Ganti Nama</span>
+              <span class="mt-bm-ico">${mtLineIcon('pencil', 16)}</span><span class="flex-1">Ganti Nama</span>
             </button>
             <button type="button" onclick="mtCatSheetMode('delete')" class="mt-bm-row is-danger">
-              <span class="mt-bm-ico">🗑️</span><span class="flex-1">Hapus Kategori</span>
+              <span class="mt-bm-ico">${mtLineIcon('trash', 16)}</span><span class="flex-1">Hapus Kategori</span>
             </button>
           </div>`;
       }
@@ -5959,14 +5974,14 @@
         content = `
           <div class="space-y-2.5">
             <button type="button" onclick="mtToggleFavBook('${b.id}')" class="mt-bm-row">
-              <span class="mt-bm-ico" style="${b.fav ? 'background:#FEF3C7;color:#D97706;' : ''}">${b.fav ? '★' : '☆'}</span>
+              <span class="mt-bm-ico" style="${b.fav ? 'background:#FEF3C7;color:#D97706;' : ''}">${mtLineIcon('star', 16, !!b.fav)}</span>
               <span class="flex-1">${b.fav ? 'Hapus dari Favorit' : 'Jadikan Favorit'}</span>
             </button>
             <button type="button" onclick="mtBookMenuMode('rename')" class="mt-bm-row">
-              <span class="mt-bm-ico">✏️</span><span class="flex-1">Ganti Nama</span>
+              <span class="mt-bm-ico">${mtLineIcon('pencil', 16)}</span><span class="flex-1">Ganti Nama</span>
             </button>
             <div class="mt-bm-row" style="cursor:default;">
-              <span class="mt-bm-ico">↕️</span>
+              <span class="mt-bm-ico">${mtLineIcon('move', 16)}</span>
               <span class="flex-1 min-w-0">
                 <span class="block">Geser Posisi</span>
                 <span class="block text-[10.5px] font-semibold text-slate-400 mt-0.5">Posisi ${idx + 1} dari ${list.length}</span>
@@ -5977,7 +5992,7 @@
               </span>
             </div>
             <button type="button" onclick="mtBookMenuMode('delete')" class="mt-bm-row is-danger">
-              <span class="mt-bm-ico">🗑️</span><span class="flex-1">Hapus Buku</span>
+              <span class="mt-bm-ico">${mtLineIcon('trash', 16)}</span><span class="flex-1">Hapus Buku</span>
             </button>
           </div>`;
       }
