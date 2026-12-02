@@ -7,6 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Maktabah, Tilawah & Tasbih Digital</title>
+  <link rel="manifest" href="./manifest.json">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -7871,5 +7872,18 @@
     document.addEventListener('touchcancel', () => finish(true), { passive: true });
   })();
   </script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(reg => {
+          console.log('ServiceWorker berhasil didaftarkan dengan scope:', reg.scope);
+        })
+        .catch(err => {
+          console.log('ServiceWorker gagal didaftarkan:', err);
+        });
+    });
+  }
+</script>
 </body>
 </html>
