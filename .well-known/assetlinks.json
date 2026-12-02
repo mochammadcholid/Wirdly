@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.mochammadcholid.twa",
+        "sha256_cert_fingerprints": ["E4:FF:20:EA:D5:78:9A:5A:28:8B:F7:CB:55:34:47:35:9D:59:B5:E0:FC:40:0F:2D:6D:F0:8F:8D:18:14:07:94"]
+      }
+    }]
