@@ -66,6 +66,20 @@
       --ui-card-radius: 26px;
       --ui-subcard-radius: 18px;
       --ui-gap: 0.875rem;
+
+      /* TOKEN TEMA GLOBAL — satu sumber untuk SEMUA komponen (Dock, Header, Modal, Toast,
+         Pengaturan, Tilawah & Buku, Tasbih). Nilainya otomatis mengikuti tema aktif karena
+         merujuk variabel yang di-set applyGlobalStudioVariables() pada :root. */
+      --theme-bg: var(--bg-color);
+      --theme-surface: var(--mt-card-bg);
+      --theme-surface-2: var(--mt-subcard-bg);
+      --theme-surface-3: color-mix(in srgb, var(--text-main) 10%, var(--mt-card-bg));
+      --theme-text: var(--text-main);
+      --theme-muted: var(--text-muted);
+      --theme-border: var(--mt-card-border);
+      --theme-accent: var(--accent);
+      --theme-accent-contrast: var(--accent-contrast);
+      --theme-accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
     }
 
     * {
@@ -204,13 +218,6 @@
       z-index: 99999;
     }
 
-    @keyframes gTapInstantAnim {
-      0% { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(0.5) rotate(0deg); }
-      14% { opacity: 1; transform: translate3d(calc(-50% + var(--tx) * 0.5), calc(-50% + var(--ty) * 0.5), 0) scale(1.06) rotate(calc(var(--rot) * 0.4)); }
-      55% { opacity: 0.95; transform: translate3d(calc(-50% + var(--tx) * 0.9), calc(-50% + var(--ty) * 0.9 - 8px), 0) scale(0.96) rotate(var(--rot)); }
-      100% { opacity: 0; transform: translate3d(calc(-50% + var(--tx)), calc(-50% + var(--ty) - 28px), 0) scale(0.4) rotate(var(--rot)); }
-    }
-
     @keyframes gTapLingerAnim {
       0% {
         opacity: 0;
@@ -220,55 +227,13 @@
         opacity: 1;
         transform: translate3d(calc(-50% + var(--tx) * 0.72), calc(-50% + var(--ty) * 0.72), 0) scale(1.1) rotate(calc(var(--rot) * 0.55));
       }
-      74% {
-        opacity: 0.96;
+      70% {
+        opacity: 1;
         transform: translate3d(calc(-50% + var(--tx) * 0.92), calc(-50% + var(--ty) * 0.92), 0) scale(1.0) rotate(var(--rot));
       }
       100% {
         opacity: 0;
         transform: translate3d(calc(-50% + var(--tx)), calc(-50% + var(--ty) - 12px), 0) scale(0.75) rotate(var(--rot));
-      }
-    }
-
-    @keyframes gTapFloatSlowAnim {
-      0% {
-        opacity: 0;
-        transform: translate3d(-50%, -50%, 0) scale(0.5) rotate(0deg);
-      }
-      14% {
-        opacity: 1;
-        transform: translate3d(calc(-50% + var(--tx) * 0.35), calc(-50% + var(--ty) * 0.35 - 14px), 0) scale(1.08) rotate(calc(var(--rot) * 0.35));
-      }
-      84% {
-        opacity: 0.94;
-        transform: translate3d(calc(-50% + var(--tx)), calc(-50% + var(--ty) - 96px), 0) scale(1.06) rotate(var(--rot));
-      }
-      100% {
-        opacity: 0;
-        transform: translate3d(calc(-50% + var(--tx) * 1.06), calc(-50% + var(--ty) - 118px), 0) scale(0.9) rotate(var(--rot));
-      }
-    }
-
-    @keyframes gTapPulseFadeAnim {
-      0% {
-        opacity: 0;
-        transform: translate3d(-50%, -50%, 0) scale(0.45) rotate(0deg);
-      }
-      24% {
-        opacity: 1;
-        transform: translate3d(calc(-50% + var(--tx) * 0.65), calc(-50% + var(--ty) * 0.65), 0) scale(1.28) rotate(calc(var(--rot) * 0.45));
-      }
-      48% {
-        opacity: 1;
-        transform: translate3d(calc(-50% + var(--tx) * 0.8), calc(-50% + var(--ty) * 0.8), 0) scale(0.84) rotate(calc(var(--rot) * 0.7));
-      }
-      72% {
-        opacity: 0.95;
-        transform: translate3d(calc(-50% + var(--tx) * 0.92), calc(-50% + var(--ty) * 0.92), 0) scale(1.22) rotate(calc(var(--rot) * 0.9));
-      }
-      100% {
-        opacity: 0;
-        transform: translate3d(calc(-50% + var(--tx)), calc(-50% + var(--ty) - 10px), 0) scale(0.65) rotate(var(--rot));
       }
     }
 
@@ -373,34 +338,7 @@
       transition: all 0.25s ease;
     }
 
-    body.theme-is-dark #module-maktabah .text-slate-800,
-    body.theme-is-dark #module-maktabah .text-slate-700 {
-      color: #F1F5F9 !important;
-    }
-    body.theme-is-dark #module-maktabah .text-slate-600,
-    body.theme-is-dark #module-maktabah .text-slate-500 {
-      color: #CBD5E1 !important;
-    }
-    body.theme-is-dark #module-maktabah .text-slate-400 {
-      color: #94A3B8 !important;
-    }
-    body.theme-is-dark #module-maktabah .bg-slate-100,
-    body.theme-is-dark #module-maktabah .bg-slate-100\/90,
-    body.theme-is-dark #module-maktabah .bg-slate-50 {
-      background-color: rgba(255, 255, 255, 0.08) !important;
-      color: #E2E8F0 !important;
-    }
-    body.theme-is-dark #module-maktabah .border-slate-200,
-    body.theme-is-dark #module-maktabah .border-slate-200\/70,
-    body.theme-is-dark #module-maktabah .border-slate-200\/80,
-    body.theme-is-dark #module-maktabah .border-slate-300,
-    body.theme-is-dark #module-maktabah .border-slate-100 {
-      border-color: rgba(255, 255, 255, 0.12) !important;
-    }
-    body.theme-is-dark #module-maktabah .bg-white {
-      background-color: rgba(30, 41, 59, 0.85) !important;
-      color: #F8FAFC !important;
-    }
+    /* (aturan dark-mode khusus Tilawah & Buku dipindah ke GLOBAL THEME LAYER di akhir stylesheet) */
 
     body.density-compact #module-maktabah .mt-app-card {
       padding: 0.85rem !important;
@@ -423,7 +361,7 @@
     .mt-bchip {
       position: relative; flex-shrink: 0; display: flex; align-items: center;
       height: 32px; border-radius: 9999px; border: 1px solid transparent;
-      background: rgba(226, 232, 240, .85); color: #475569;
+      background: color-mix(in srgb, var(--text-main) 10%, var(--mt-card-bg)); color: var(--text-muted);
       font-size: 11px; font-weight: 700;
       transition: transform .22s cubic-bezier(.32, .72, 0, 1), box-shadow .2s ease;
       user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
@@ -448,13 +386,13 @@
     .mt-fchip, .mt-bchip-add {
       flex-shrink: 0; height: 32px; border-radius: 9999px; border: 1px solid transparent;
       display: flex; align-items: center; justify-content: center;
-      background: rgba(226, 232, 240, .85); color: #475569; font-size: 11px; font-weight: 700;
+      background: color-mix(in srgb, var(--text-main) 10%, var(--mt-card-bg)); color: var(--text-muted); font-size: 11px; font-weight: 700;
       cursor: pointer; -webkit-tap-highlight-color: transparent;
     }
     .mt-fchip { padding: 0 14px; }
     .mt-bchip-add { width: 32px; }
     .mt-bchip-sep { flex-shrink: 0; width: 1px; height: 16px; background: rgba(148, 163, 184, .55); margin: 0 2px; }
-    .mt-bchip-empty { flex-shrink: 0; font-size: 11px; font-weight: 600; color: #94A3B8; padding: 0 6px; white-space: nowrap; }
+    .mt-bchip-empty { flex-shrink: 0; font-size: 11px; font-weight: 600; color: var(--text-muted); padding: 0 6px; white-space: nowrap; }
 
     /* ---------- Dropdown buku per kategori ---------- */
     #mt-cat-backdrop { position: fixed; inset: 0; z-index: 19; display: none; }
@@ -488,17 +426,17 @@
 
     .mt-bm-row {
       width: 100%; display: flex; align-items: center; gap: 12px; min-height: 52px;
-      padding: 8px 14px; border-radius: 18px; background: #fff; border: 1px solid rgba(226, 232, 240, .9);
-      text-align: left; font-size: 12.5px; font-weight: 800; color: #1E293B; cursor: pointer;
+      padding: 8px 14px; border-radius: 18px; background: var(--mt-card-bg); border: 1px solid var(--mt-card-border);
+      text-align: left; font-size: 12.5px; font-weight: 800; color: var(--text-main); cursor: pointer;
     }
     .mt-bm-ico {
-      width: 32px; height: 32px; border-radius: 9999px; background: #F1F5F9; flex-shrink: 0;
+      width: 32px; height: 32px; border-radius: 9999px; background: var(--mt-subcard-bg); flex-shrink: 0;
       display: flex; align-items: center; justify-content: center; font-size: 15px; line-height: 1;
     }
     .mt-bm-row.is-danger { color: #E11D48; }
     .mt-bm-row.is-danger .mt-bm-ico { background: #FFF1F2; }
     .mt-bm-mini {
-      flex: 1; height: 36px; border-radius: 9999px; background: #F1F5F9; color: #334155;
+      flex: 1; height: 36px; border-radius: 9999px; background: var(--mt-subcard-bg); color: var(--text-main);
       font-size: 11.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 4px;
     }
     .mt-bm-mini:disabled { opacity: .4; cursor: default; }
@@ -763,14 +701,147 @@
     .h-full.transition-all[style*="width"] { transition-duration: .7s !important; }
     #ts-orbProgressCircle { transition-duration: .45s !important; }
 
-    /* Global App Theme: recolors utility-styled surfaces, text, buttons and nav */
-    [data-app-theme] .bg-white { background-color: var(--mt-card-bg); }
-    [data-app-theme] :is(.bg-slate-50, .bg-slate-100, .bg-slate-200\/70) { background-color: var(--mt-subcard-bg); }
-    [data-app-theme] :is(.text-slate-900, .text-slate-800, .text-slate-700) { color: var(--text-main); }
-    [data-app-theme] :is(.text-slate-600, .text-slate-500, .text-slate-400) { color: var(--text-muted); }
-    [data-app-theme] :is(.border-slate-100, .border-slate-200, .border-slate-200\/70, .border-slate-200\/80, .border-slate-300) { border-color: var(--mt-card-border); }
-    [data-app-theme] .bg-slate-900 { background-color: var(--accent) !important; color: var(--accent-contrast) !important; }
-    [data-app-theme] .ring-white { --tw-ring-color: var(--mt-card-bg); }
+    /* =========================================================================
+       GLOBAL THEME LAYER — berlaku ke SELURUH aplikasi untuk SEMUA tema (preset, studio, custom),
+       bukan hanya Tilawah & Buku. Seluruh warna utility Tailwind (bg-white, text-slate-*, border-slate-*)
+       dipetakan ke token tema di :root, sehingga Dock Bawah, Tab Bar, Header, Modal, Toast, Pengaturan
+       dan Layar Tasbih (Orb, Stopwatch, Dock) ikut berubah saat tema diganti.
+       Spesifisitas "body .x" mengalahkan utility Tailwind tanpa !important.
+       ========================================================================= */
+    body { color: var(--theme-text); }
+
+    /* Permukaan */
+    body :is(.bg-white, .bg-slate-50\/70) { background-color: var(--theme-surface); }
+    body :is(.bg-white\/95) { background-color: color-mix(in srgb, var(--theme-surface) 95%, transparent); }
+    body :is(.bg-\[\#F8FAFC\], .bg-slate-50, .bg-slate-100, .bg-slate-100\/90, .bg-slate-200\/70) { background-color: var(--theme-surface-2); }
+    body :is(.bg-slate-200, .bg-slate-200\/75, .bg-slate-200\/80) { background-color: var(--theme-surface-3); }
+    body .bg-slate-300 { background-color: color-mix(in srgb, var(--theme-text) 22%, var(--theme-surface)); }
+    body :is(.hover\:bg-slate-50:hover, .hover\:bg-slate-100:hover, .hover\:bg-slate-100\/70:hover) { background-color: var(--theme-surface-2); }
+    body :is(.hover\:bg-slate-200:hover) { background-color: var(--theme-surface-3); }
+
+    /* Teks */
+    body :is(.text-slate-900, .text-slate-800, .text-slate-700) { color: var(--theme-text); }
+    body :is(.text-slate-600, .text-slate-500, .text-slate-400, .text-slate-300) { color: var(--theme-muted); }
+
+    /* Garis & cincin */
+    body :is(.border-slate-100, .border-slate-200, .border-slate-200\/70, .border-slate-200\/80, .border-slate-300, .border-slate-300\/60) { border-color: var(--theme-border); }
+    body .ring-white { --tw-ring-color: var(--theme-surface); }
+
+    /* Tombol / tab aktif bergaya gelap -> aksen tema */
+    body :is(.bg-slate-900, .bg-slate-800) { background-color: var(--theme-accent) !important; color: var(--theme-accent-contrast) !important; }
+    body :is(.hover\:bg-slate-900:hover) { background-color: var(--theme-accent) !important; }
+
+    /* Sheet / modal: latar & teks dari tema */
+    body .mt-sheet-panel { color: var(--theme-text); }
+
+    /* Toast (Tilawah & Tasbih) */
+    body #mt-toast-banner > div {
+      background-color: var(--m3-surface-high) !important; color: var(--theme-text) !important;
+      border: 1px solid var(--m3-outline-variant);
+    }
+    body #ts-toastPill { color: var(--theme-text); }
+
+    /* Dock Bawah, Tab Bar, Dock Tasbih, Stopwatch: permukaan & garis dari tema */
+    body .m3-floating-pill { background: var(--m3-surface-high); border-color: var(--m3-outline-variant); color: var(--theme-text); }
+    body .ts-dock-style-segmented .ts-dock-sec-btn { background-color: var(--theme-accent-soft); }
+    body #globalStudioAccentDot { --tw-ring-color: var(--m3-surface-high); }
+
+    /* =========================================================================
+       GAYA KARTU (SURFACE) — html[data-surface]: plain | polkadot | glass | sticker
+       Berlaku ke semua kartu (.mt-app-card dan .surface). Polos = tampilan bawaan.
+       ========================================================================= */
+    html[data-surface="polkadot"] :is(.mt-app-card, .surface),
+    html[data-surface="glass"] :is(.mt-app-card, .surface),
+    html[data-surface="sticker"] :is(.mt-app-card, .surface) { position: relative; }
+
+    /* 2. Polkadot Lucu — warna dari tema aktif (--accent / --mt-card-bg) */
+    html[data-surface="polkadot"] :is(.mt-app-card, .surface) {
+      background-color: color-mix(in srgb, var(--accent) 12%, var(--mt-card-bg));
+      background-image: radial-gradient(circle at 6px 6px, color-mix(in srgb, var(--accent) 34%, transparent) 2px, transparent 2.6px);
+      background-size: 16px 16px;
+      border: 3px solid var(--mt-card-bg);
+      box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--accent) 40%, transparent);
+    }
+
+    /* 3. Kaca / Glass */
+    html[data-surface="glass"] :is(.mt-app-card, .surface) {
+      background-color: color-mix(in srgb, var(--mt-card-bg) 55%, transparent);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      backdrop-filter: blur(14px) saturate(160%);
+      border: 1.5px solid color-mix(in srgb, var(--accent) 38%, transparent);
+      box-shadow: 0 8px 24px -10px color-mix(in srgb, var(--accent) 35%, transparent), inset 0 1px 0 color-mix(in srgb, var(--mt-card-bg) 70%, transparent);
+    }
+    html[data-surface="glass"] :is(.mt-app-card, .surface)::after {
+      content: "\2605"; position: absolute; top: 6px; right: 10px;
+      font-size: 11px; line-height: 1; color: color-mix(in srgb, var(--accent) 65%, transparent);
+      text-shadow: 0 0 6px color-mix(in srgb, var(--accent) 55%, transparent);
+      pointer-events: none;
+    }
+    html[data-surface="glass"] :is(.mt-app-card, .surface)::before {
+      content: "\2726"; position: absolute; top: 15px; right: 24px;
+      font-size: 7px; line-height: 1; color: color-mix(in srgb, var(--accent) 40%, transparent); pointer-events: none;
+    }
+
+    /* 4. Stiker */
+    html[data-surface="sticker"] :is(.mt-app-card, .surface) {
+      background-color: color-mix(in srgb, var(--accent) 7%, var(--mt-card-bg));
+      border: 2px dashed color-mix(in srgb, var(--accent) 60%, transparent);
+      box-shadow: 0 4px 12px -6px color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+    html[data-surface="sticker"] :is(.mt-app-card, .surface)::before {
+      content: ""; position: absolute; top: -7px; left: 50%;
+      width: 34px; height: 12px; transform: translateX(-50%);
+      background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent) 70%, var(--mt-card-bg)) 0 6px, color-mix(in srgb, var(--accent) 35%, var(--mt-card-bg)) 6px 12px);
+      border-radius: 3px; box-shadow: 0 1px 2px color-mix(in srgb, var(--accent) 40%, transparent);
+      opacity: .92; pointer-events: none; z-index: 1;
+    }
+
+    /* GAYA KARTU -> TASBIH: lingkaran/kartu/kolom tasbih (.ts-orb-shell) ikut html[data-surface].
+       Hanya menimpa background/border/shadow; bentuk (border-radius), ukuran & isi tidak disentuh. */
+    html[data-surface="polkadot"] .ts-orb-shell,
+    html[data-surface="glass"] .ts-orb-shell,
+    html[data-surface="sticker"] .ts-orb-shell { position: relative; }
+
+    html[data-surface="polkadot"] .ts-orb-shell {
+      background-color: color-mix(in srgb, var(--accent) 12%, var(--mt-card-bg));
+      background-image: radial-gradient(circle at 6px 6px, color-mix(in srgb, var(--accent) 34%, transparent) 2px, transparent 2.6px);
+      background-size: 16px 16px;
+      border: 3px solid var(--mt-card-bg);
+      box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--accent) 40%, transparent);
+    }
+    html[data-surface="glass"] .ts-orb-shell {
+      background-color: color-mix(in srgb, var(--mt-card-bg) 55%, transparent);
+      background-image: none;
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      backdrop-filter: blur(14px) saturate(160%);
+      border: 1.5px solid color-mix(in srgb, var(--accent) 38%, transparent);
+      box-shadow: 0 8px 24px -10px color-mix(in srgb, var(--accent) 35%, transparent), inset 0 1px 0 color-mix(in srgb, var(--mt-card-bg) 70%, transparent);
+    }
+    html[data-surface="glass"] .ts-orb-shell::after {
+      content: "\2605"; position: absolute; top: 6px; right: 10px;
+      font-size: 11px; line-height: 1; color: color-mix(in srgb, var(--accent) 65%, transparent);
+      text-shadow: 0 0 6px color-mix(in srgb, var(--accent) 55%, transparent);
+      pointer-events: none;
+    }
+    html[data-surface="glass"] .ts-orb-shell::before {
+      content: "\2726"; position: absolute; top: 15px; right: 24px;
+      font-size: 7px; line-height: 1; color: color-mix(in srgb, var(--accent) 40%, transparent); pointer-events: none;
+    }
+    html[data-surface="sticker"] .ts-orb-shell {
+      background-color: color-mix(in srgb, var(--accent) 7%, var(--mt-card-bg));
+      background-image: none;
+      border: 2px dashed color-mix(in srgb, var(--accent) 60%, transparent);
+      box-shadow: 0 4px 12px -6px color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+    html[data-surface="sticker"] .ts-orb-shell::before {
+      content: ""; position: absolute; top: -7px; left: 50%;
+      width: 34px; height: 12px; transform: translateX(-50%);
+      background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent) 70%, var(--mt-card-bg)) 0 6px, color-mix(in srgb, var(--accent) 35%, var(--mt-card-bg)) 6px 12px);
+      border-radius: 3px; box-shadow: 0 1px 2px color-mix(in srgb, var(--accent) 40%, transparent);
+      opacity: .92; pointer-events: none; z-index: 1;
+    }
+    /* Kartu & kolom punya overflow-hidden: geser selotip ke dalam agar tidak terpotong */
+    html[data-surface="sticker"] :is(#ts-tasbihCardButton, #ts-tasbihVerticalButton)::before { top: 0; border-radius: 0 0 3px 3px; }
 
     /* =========================================================================
        BENTUK WADAH IKON (global) — satu variabel mengatur semua wadah ikon
@@ -854,10 +925,10 @@
        ========================================================================= */
     .gs-pill {
       padding: .62rem .5rem; border-radius: 1rem; font-size: .75rem; font-weight: 800; line-height: 1.2;
-      background: #EEF2F5; color: #1E293B; text-align: center;
+      background: color-mix(in srgb, var(--text-main) 8%, var(--mt-card-bg)); color: var(--text-main); text-align: center;
       transition: background-color .2s ease, color .2s ease, transform .15s ease;
     }
-    .gs-pill-active { background: #2F3E4D; color: #FFFFFF; box-shadow: none; }
+    .gs-pill-active { background: var(--accent); color: var(--accent-contrast); box-shadow: none; }
     /* Pill Gaya Animasi: ikon + label satu baris, tinggi seragam */
     .gs-pill-ic { display: flex; align-items: center; justify-content: center; gap: .4rem; height: 2.75rem; padding: 0 .5rem; white-space: nowrap; }
     .gs-pill-ic svg { width: 18px; height: 18px; flex: none; }
@@ -1541,11 +1612,11 @@
       <footer id="ts-bottomFooter" class="relative z-40 w-full max-w-[440px] mx-auto space-y-2.5 transition-all duration-300">
 
         <div id="ts-statsIndicatorRow" class="pointer-events-none w-full flex items-center justify-between px-3 text-xs font-medium">
-          <div>
+          <div id="ts-statRoundsWrap">
             <span class="opacity-60">Rounds: </span>
             <strong id="ts-statRounds" class="font-bold tabular-nums">0</strong>
           </div>
-          <div>
+          <div id="ts-statTotalWrap">
             <span class="opacity-60">Total: </span>
             <strong id="ts-statTotal" class="font-bold tabular-nums">0</strong>
           </div>
@@ -1801,31 +1872,109 @@
         </div>
 
         <!-- 4 Category Navigation Pills (Termasuk Perayaan Terpadu) -->
-        <div class="bg-slate-200/75 p-1 rounded-2xl grid grid-cols-4 gap-1">
+        <div id="gs-tabNav" class="relative bg-slate-200/75 p-1 rounded-2xl flex gap-1 overflow-x-auto no-scrollbar">
           <button type="button" data-gs-tab="colors" onclick="switchGlobalStudioTab('colors')"
-            class="gs-tab-btn py-2 px-1.5 rounded-xl text-[10px] font-extrabold transition text-center leading-tight truncate"><span class="min-w-0 truncate">Warna & Tema</span></button>
+            class="gs-tab-btn flex-1 shrink-0 min-w-max py-2 px-3 rounded-xl text-[10px] font-extrabold transition text-center leading-tight whitespace-nowrap"><span class="min-w-0 truncate">Warna & Tema</span></button>
           <button type="button" data-gs-tab="appearance" onclick="switchGlobalStudioTab('appearance')"
-            class="gs-tab-btn py-2 px-1.5 rounded-xl text-[10px] font-extrabold transition text-center leading-tight truncate"><span class="min-w-0 truncate">Tampilan & UI</span></button>
+            class="gs-tab-btn flex-1 shrink-0 min-w-max py-2 px-3 rounded-xl text-[10px] font-extrabold transition text-center leading-tight whitespace-nowrap"><span class="min-w-0 truncate">Tampilan & UI</span></button>
           <button type="button" data-gs-tab="motion" onclick="switchGlobalStudioTab('motion')"
-            class="gs-tab-btn py-2 px-1.5 rounded-xl text-[10px] font-extrabold transition text-center leading-tight truncate"><span class="min-w-0 truncate">Animasi</span></button>
+            class="gs-tab-btn flex-1 shrink-0 min-w-max py-2 px-3 rounded-xl text-[10px] font-extrabold transition text-center leading-tight whitespace-nowrap"><span class="min-w-0 truncate">Animasi</span></button>
           <button type="button" data-gs-tab="celebration" onclick="switchGlobalStudioTab('celebration')"
-            class="gs-tab-btn py-2 px-1.5 rounded-xl text-[10px] font-extrabold transition text-center leading-tight truncate"><span class="min-w-0 truncate">Perayaan</span></button>
+            class="gs-tab-btn flex-1 shrink-0 min-w-max py-2 px-3 rounded-xl text-[10px] font-extrabold transition text-center leading-tight whitespace-nowrap"><span class="min-w-0 truncate">Perayaan</span></button>
+          <button type="button" data-gs-tab="data" onclick="switchGlobalStudioTab('data')"
+            class="gs-tab-btn flex-1 shrink-0 min-w-max py-2 px-3 rounded-xl text-[10px] font-extrabold transition text-center leading-tight whitespace-nowrap"><span class="min-w-0 truncate">Data</span></button>
         </div>
       </div>
 
-      <div id="globalStudioScrollBody" class="p-4 pb-6 flex-1 overflow-y-auto clean-scroll space-y-4 text-xs"></div>
+      <div id="globalStudioScrollBody" class="p-4 pb-6 flex-1 overflow-y-auto clean-scroll space-y-4 text-xs" style="padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));"></div>
 
-      <!-- Footer Tetap Pengaturan Umum: Pemulihan / Reset ke Bawaan -->
-      <div class="bg-white/95 backdrop-blur-md px-4 py-3 border-t border-slate-200/80 shrink-0 flex items-center justify-between gap-3">
-        <div class="min-w-0">
-          <div class="text-[11px] font-extrabold text-slate-800 truncate">Setelan Bawaan</div>
-          <div class="text-[10px] text-slate-500 truncate">Pulihkan tema, sudut & efek ke awal</div>
+    </div>
+  </div>
+
+  <!-- SHEET HAPUS SEBAGIAN DATA -->
+  <div id="globalPartialDeleteSheet" class="hidden fixed inset-0 z-[90] flex items-end sm:items-center justify-center">
+    <div onclick="closeGlobalPartialDelete()" class="mt-sheet-backdrop fixed inset-0 bg-slate-950/50 backdrop-blur-[3px] opacity-0"></div>
+
+    <div class="mt-sheet-panel relative w-full max-w-[480px] bg-[#F8FAFC] text-slate-800 rounded-t-[32px] sm:rounded-[32px] shadow-sheet max-h-[88dvh] flex flex-col overflow-hidden translate-y-full">
+      <div class="w-10 h-1.5 bg-slate-300 rounded-full mx-auto mt-3 mb-2 shrink-0 sm:hidden"></div>
+
+      <div class="bg-white/95 backdrop-blur-md px-5 pt-2 sm:pt-4 pb-3 border-b border-slate-200/80 shrink-0 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="closeGlobalPartialDelete()" aria-label="Kembali"
+            class="ic-box w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <div class="min-w-0">
+            <h2 class="text-base font-extrabold text-slate-900 tracking-tight truncate">Hapus Sebagian Data</h2>
+            <p class="text-[11px] text-slate-500 truncate">Centang riwayat yang ingin dihapus</p>
+          </div>
         </div>
-        <button type="button" onclick="openGlobalFactoryResetModal()"
-          class="px-3.5 py-2 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 text-[11px] font-extrabold flex items-center gap-1.5  transition shrink-0">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.64 18.36A9 9 0 1 0 6.34 5.64L4 9"/></svg>
-          <span>Reset Bawaan</span>
+        <button type="button" onclick="closeGlobalPartialDelete()" aria-label="Tutup"
+          class="ic-box w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
+      </div>
+
+      <div id="gs-pdBody" class="p-4 flex-1 overflow-y-auto clean-scroll space-y-5 text-xs"></div>
+
+      <div class="bg-white/95 backdrop-blur-md px-4 pt-3 border-t border-slate-200/80 shrink-0 flex items-center gap-3" style="padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));">
+        <div id="gs-pdSummary" class="min-w-0 flex-1 text-[11px] text-slate-500 truncate">Belum ada yang dipilih</div>
+        <button type="button" id="gs-pdDeleteBtn" onclick="gsPDAskConfirm()" disabled style="opacity:.4;"
+          class="px-5 py-2.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-xs transition shrink-0">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI HAPUS SEBAGIAN DATA -->
+  <div id="globalPartialDeleteModal" onclick="closeGlobalPartialDeleteModal()" class="hidden fixed inset-0 z-[95] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="w-full max-w-sm bg-white text-slate-800 rounded-[28px] p-5 shadow-2xl space-y-3.5">
+      <div class="flex items-center gap-3">
+        <div class="ic-box w-11 h-11 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+        </div>
+        <div class="min-w-0">
+          <h3 class="text-base font-extrabold text-slate-900">Hapus Data Terpilih?</h3>
+          <p class="text-[11px] text-slate-500">Tindakan ini tidak bisa dibatalkan</p>
+        </div>
+      </div>
+
+      <div id="gs-pdConfirmList" class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-700 space-y-1"></div>
+
+      <p class="text-[11px] text-slate-500">Disarankan menekan Cadangkan lebih dulu. Aplikasi dimuat ulang setelah penghapusan.</p>
+
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" onclick="closeGlobalPartialDeleteModal()" class="py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">Batal</button>
+        <button type="button" onclick="gsPDExecute()" class="py-2.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-xs transition">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INPUT FILE PEMULIHAN (disembunyikan, dibuka lewat tombol Pulihkan) -->
+  <input type="file" id="gs-restoreFileInput" accept=".json,application/json" class="hidden" onchange="gsHandleRestoreFile(this)">
+
+  <!-- MODAL KONFIRMASI PEMULIHAN DARI CADANGAN -->
+  <div id="globalRestoreModal" onclick="closeGlobalRestoreModal()" class="hidden fixed inset-0 z-[95] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="w-full max-w-sm bg-white text-slate-800 rounded-[28px] p-5 shadow-2xl space-y-3.5">
+      <div class="flex items-center gap-3">
+        <div class="ic-box w-11 h-11 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16V5m0 0l-4 4m4-4l4 4M5 19h14"/></svg>
+        </div>
+        <div class="min-w-0">
+          <h3 class="text-base font-extrabold text-slate-900">Pulihkan dari Cadangan?</h3>
+          <p class="text-[11px] text-slate-500">Data saat ini akan diganti isi file cadangan</p>
+        </div>
+      </div>
+
+      <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-600 space-y-1">
+        <p id="gs-restoreFileName" class="font-extrabold text-slate-800 break-all"></p>
+        <p id="gs-restoreMeta"></p>
+      </div>
+
+      <p class="p-3 rounded-2xl bg-amber-50 border border-amber-200/70 text-[11px] text-amber-800 font-bold">Pengaturan dan riwayat wirid yang sekarang akan ditimpa. Aplikasi dimuat ulang setelah pemulihan.</p>
+
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" onclick="closeGlobalRestoreModal()" class="py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">Batal</button>
+        <button type="button" onclick="gsExecuteRestore()" class="py-2.5 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold shadow-xs transition">Ya, Pulihkan</button>
       </div>
     </div>
   </div>
@@ -1846,7 +1995,7 @@
       <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-600 space-y-1.5">
         <p>Pengaturan umum akan kembali ke setelan bawaan Material 3.</p>
         <p class="text-emerald-700 font-bold flex items-center gap-1.5">
-          <span>✓</span>
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
           <span>Data tilawah, koleksi buku, riwayat dzikir & wirid tetap aman.</span>
         </p>
       </div>
@@ -1887,6 +2036,7 @@
       bgAnimColor: 'colorful',
       cardRadius: 'standard',
       layoutDensity: 'normal',
+      cardSurface: 'glass',
       fontId: 'jakarta',
       appTheme: '',
       appCustom: { bg: '#F5F7F9', accent: '#475569', text: '#1E293B' },
@@ -1896,7 +2046,8 @@
       tapCustomEmoji: '✨ 🌙 📿 🌿 🤍',
       tapColorMode: 'colorful',
       tapDensity: 'medium',
-      tapExitStyle: 'linger',
+      tapSpread: 'normal',
+      tapSway: 'float',
       // Pengaturan Perayaan Target Terpadu (Tilawah/Maktabah & Tasbih Digital)
       celebStyle: 'sparkle',
       celebLocation: 'origin',
@@ -1907,7 +2058,11 @@
       celebTextMode: 'scatter',
       celebCustomEmoji: '✨ 🌙 📿 🌿 🤍',
       celebColorMode: 'colorful',
-      celebExitStyle: 'linger'
+      celebExitStyle: 'linger',
+      celebCount: 16,
+      celebGravity: 50,
+      celebSway: 50,
+      celebDuration: 100
     };
 
     let globalStudio = loadGlobalStudio();
@@ -1934,12 +2089,23 @@
         if (!['square', 'rounded', 'squircle', 'circle'].includes(merged.iconShape)) merged.iconShape = GLOBAL_STUDIO_DEFAULTS.iconShape;
         if (!/^#[0-9a-fA-F]{6}$/.test(merged.iconBg || '')) merged.iconBg = GLOBAL_STUDIO_DEFAULTS.iconBg;
         merged.iconBg = merged.iconBg.toUpperCase();
+        if (!['plain', 'polkadot', 'glass', 'sticker'].includes(merged.cardSurface)) merged.cardSurface = GLOBAL_STUDIO_DEFAULTS.cardSurface;
         if (typeof merged.fontId !== 'string' || !/^(jakarta|inter|lora|merriweather|poppins|c_[a-z0-9]+)$/.test(merged.fontId)) merged.fontId = 'jakarta';
         if (!['none', 'gradient', 'bubbles', 'stars', 'petals', 'ripple', 'hearts', 'custom_emoji', 'custom_text'].includes(merged.bgAnim)) merged.bgAnim = GLOBAL_STUDIO_DEFAULTS.bgAnim;
         if (!['colorful', 'bw', 'accent', 'gold'].includes(merged.bgAnimColor)) merged.bgAnimColor = GLOBAL_STUDIO_DEFAULTS.bgAnimColor;
-        if ('motionIntensity' in merged) {
+        if (!['tight', 'normal', 'wide', 'natural'].includes(merged.tapSpread)) merged.tapSpread = GLOBAL_STUDIO_DEFAULTS.tapSpread;
+        if (!['rigid', 'float', 'flow'].includes(merged.tapSway)) merged.tapSway = GLOBAL_STUDIO_DEFAULTS.tapSway;
+        if ('motionIntensity' in merged || 'tapExitStyle' in merged) {
           delete merged.motionIntensity;
+          delete merged.tapExitStyle;
           try { localStorage.setItem(GLOBAL_STUDIO_KEY, JSON.stringify(merged)); } catch (e) {}
+        }
+        {
+          const fxRange = { celebCount: [4, 40], celebGravity: [0, 100], celebSway: [0, 100], celebDuration: [50, 200] };
+          Object.keys(fxRange).forEach(k => {
+            const n = Number(merged[k]);
+            merged[k] = Number.isFinite(n) ? Math.min(fxRange[k][1], Math.max(fxRange[k][0], Math.round(n))) : GLOBAL_STUDIO_DEFAULTS[k];
+          });
         }
         if (merged.customCelebAudioData) {
           customAudioMemoryCache.global.dataUrl = merged.customCelebAudioData;
@@ -2087,6 +2253,15 @@
           ]
         };
       }
+      if (locationMode === 'sides') {
+        return {
+          mode: 'sides',
+          points: [
+            { x: 12, y: vh - 12, dir: 1 },        /* pojok kiri bawah -> sembur ke kanan atas */
+            { x: vw - 12, y: vh - 12, dir: -1 }   /* pojok kanan bawah -> sembur ke kiri atas */
+          ]
+        };
+      }
       if (locationMode === 'top') {
         return {
           mode: 'top',
@@ -2151,7 +2326,7 @@
        Layar / card / body tidak disentuh sama sekali: hanya confetti yang bergerak.
        ========================================================================= */
     const GS_CONFETTI_COLORS = ['#EF4444', '#FACC15', '#22C55E', '#3B82F6', '#8B5CF6', '#EC4899'];
-    const gsConfetti = { canvas: null, ctx: null, parts: [], raf: 0, last: 0, dpr: 1, w: 0, h: 0 };
+    const gsConfetti = { canvas: null, ctx: null, parts: [], fx: [], raf: 0, last: 0, dpr: 1, w: 0, h: 0 };
 
     function gsConfettiResize() {
       const g = gsConfetti;
@@ -2171,6 +2346,7 @@
       cancelAnimationFrame(g.raf);
       g.raf = 0;
       g.parts = [];
+      g.fx = [];
       if (g.canvas) g.canvas.remove();
       g.canvas = null;
       g.ctx = null;
@@ -2204,7 +2380,7 @@
         if (age < 0 || age >= p.life) continue;
 
         /* Fisika: gravitasi + hambatan udara (kecepatan jatuh dibatasi) */
-        p.vy += 1100 * dt;
+        p.vy += 1100 * (p.gm || 1) * dt;
         if (p.vy > p.term) p.vy += (p.term - p.vy) * Math.min(1, 5 * dt);
         p.vx *= Math.exp(-p.kx * dt);
 
@@ -2213,11 +2389,12 @@
         const fall = Math.max(0, Math.min(1, p.vy / p.term));
         p.x += (p.vx + Math.sin(p.sw) * p.swa * fall) * dt;
         p.y += p.vy * dt;
-        p.rot += p.rs * dt;
+        p.rot += (p.vspin ? p.vx * 0.04 : p.rs) * dt; /* sprite: putaran ikut arah & besar VX */
         p.fl += p.fs * dt;
 
         if (p.y > g.h + 30) continue;
 
+        if (p.sprite) { gsSpriteDraw(ctx, p, age, dpr); continue; }
         const rem = p.life - age;
         ctx.globalAlpha = rem < 700 ? Math.max(0, rem / 700) : 1;
         ctx.setTransform(dpr, 0, 0, dpr, p.x * dpr, p.y * dpr);
@@ -2235,32 +2412,24 @@
         }
       }
       ctx.globalAlpha = 1;
+      gsFxDraw(ctx, now, dpr);
 
       g.parts = g.parts.filter(p => now - p.born < p.life);
-      if (g.parts.length) g.raf = requestAnimationFrame(gsConfettiFrame);
+      if (g.parts.length || g.fx.length) g.raf = requestAnimationFrame(gsConfettiFrame);
       else gsConfettiStop();
     }
 
-    function gsConfettiSpawn(spawnInfo, locMode, palette) {
+    function gsConfettiSpawn(spawnInfo, locMode, palette, fx) {
+      fx = fx || { count: 1, grav: 1, sway: 1, dur: 1 };
       const g = gsConfetti;
       const W = window.innerWidth, H = window.innerHeight;
       const rnd = (a, b) => a + Math.random() * (b - a);
       const now = performance.now();
-      const n = 80 + Math.floor(Math.random() * 41); /* 80-120 partikel */
+      const n = Math.max(8, Math.round((80 + Math.floor(Math.random() * 41)) * fx.count)); /* 80-120 partikel x skala */
       const rain = locMode === 'top' || locMode === 'fullscreen';
       const pts = (spawnInfo && spawnInfo.points && spawnInfo.points.length) ? spawnInfo.points : [{ x: W / 2, y: H * 0.45 }];
 
-      if (!g.canvas) {
-        const c = document.createElement('canvas');
-        c.id = 'gs-confetti-canvas';
-        c.setAttribute('aria-hidden', 'true');
-        c.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9999;';
-        document.body.appendChild(c);
-        g.canvas = c;
-        g.ctx = c.getContext('2d');
-        g.w = 0;
-        gsConfettiResize();
-      }
+      gsCanvasEnsure();
 
       for (let i = 0; i < n; i++) {
         const r = Math.random();
@@ -2270,9 +2439,10 @@
           kind,
           color: palette[Math.floor(Math.random() * palette.length)],
           born: now + delay,
-          life: Math.max(2300, rnd(2500, 3000) - delay),
+          life: Math.max(2300, rnd(2500, 3000) - delay) * fx.dur,
+          gm: fx.grav,
           term: rnd(110, 330),
-          swa: rnd(25, 70), swf: rnd(2, 4), sw: rnd(0, Math.PI * 2),
+          swa: rnd(25, 70) * fx.sway, swf: rnd(2, 4), sw: rnd(0, Math.PI * 2),
           rot: rnd(0, Math.PI * 2), rs: rnd(-5, 5),
           fl: rnd(0, Math.PI * 2), fs: rnd(2.5, 5.5)
         };
@@ -2283,6 +2453,13 @@
         if (rain) {
           p.x = rnd(0, W); p.y = -rnd(10, 30);
           p.vx = rnd(-30, 30); p.vy = rnd(30, 120); p.kx = 1.5;
+        } else if (locMode === 'sides') {
+          /* 2 emitter: VX 3..5, VY -5..-7 (px/frame @60fps), arah VX mengikuti sisi */
+          const pt = pts[i % pts.length];
+          p.x = pt.x; p.y = pt.y;
+          p.vx = (pt.dir || 1) * rnd(3, 5) * 60;
+          p.vy = rnd(-7, -5) * 60;
+          p.kx = -Math.log(0.98) * 60;
         } else {
           const pt = pts[i % pts.length];
           const ang = -Math.PI / 2 + rnd(-1, 1) * 1.15;
@@ -2292,12 +2469,186 @@
         }
         g.parts.push(p);
       }
-      if (g.parts.length > 240) g.parts.splice(0, g.parts.length - 240);
+      const maxParts = Math.round(240 * Math.max(1, fx.count));
+      if (g.parts.length > maxParts) g.parts.splice(0, g.parts.length - maxParts);
       if (!g.raf) { g.last = performance.now(); g.raf = requestAnimationFrame(gsConfettiFrame); }
     }
 
+    /* =========================================================================
+       SATU CANVAS UNTUK SEMUA PERAYAAN (sprite, teks, emoji, cincin, konfeti)
+       1 canvas + 1 requestAnimationFrame. Canvas dipromosikan ke layer GPU sendiri
+       lewat translate3d(0,0,0); tiap partikel digambar dengan ctx.translate/rotate/scale.
+       ========================================================================= */
+    function gsCanvasEnsure() {
+      const g = gsConfetti;
+      if (!g.canvas) {
+        const c = document.createElement('canvas');
+        c.id = 'gs-confetti-canvas';
+        c.setAttribute('aria-hidden', 'true');
+        c.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:99999;transform:translate3d(0,0,0);will-change:transform;';
+        document.body.appendChild(c);
+        g.canvas = c;
+        g.ctx = c.getContext('2d');
+        g.w = 0;
+        gsConfettiResize();
+      }
+      return g;
+    }
+
+    function gsBezier(x1, y1, x2, y2) {
+      return t => {
+        if (t <= 0) return 0;
+        if (t >= 1) return 1;
+        const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+        const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+        let u = t;
+        for (let i = 0; i < 8; i++) {
+          const x = ((ax * u + bx) * u + cx) * u - t;
+          const d = (3 * ax * u + 2 * bx) * u + cx;
+          if (Math.abs(x) < 1e-5 || Math.abs(d) < 1e-6) break;
+          u -= x / d;
+        }
+        u = Math.min(1, Math.max(0, u));
+        return ((ay * u + by) * u + cy) * u;
+      };
+    }
+
+    function gsParseEase(str) {
+      if (str === 'ease-in-out') return gsBezier(0.42, 0, 0.58, 1);
+      const m = /cubic-bezier\(([^)]+)\)/.exec(str || '');
+      if (m) { const v = m[1].split(',').map(Number); return gsBezier(v[0], v[1], v[2], v[3]); }
+      return t => t;
+    }
+
+    /* Keyframe = [t, opacity, xFaktor, yFaktor, offsetY(px), skala, faktorPutar] — sama dengan @keyframes gTap*Anim */
+    const GS_FX_KF = {
+      instant: [[0, 0, 0, 0, 0, 0.5, 0], [0.14, 1, 0.5, 0.5, 0, 1.06, 0.4], [0.55, 0.95, 0.9, 0.9, -8, 0.96, 1], [1, 0, 1, 1, -28, 0.4, 1]],
+      linger: [[0, 0, 0, 0, 0, 0.45, 0], [0.22, 1, 0.72, 0.72, 0, 1.1, 0.55], [0.74, 0.96, 0.92, 0.92, 0, 1, 1], [1, 0, 1, 1, -12, 0.75, 1]],
+      float_slow: [[0, 0, 0, 0, 0, 0.5, 0], [0.14, 1, 0.35, 0.35, -14, 1.08, 0.35], [0.84, 0.94, 1, 1, -96, 1.06, 1], [1, 0, 1.06, 1, -118, 0.9, 1]],
+      pulse_fade: [[0, 0, 0, 0, 0, 0.45, 0], [0.24, 1, 0.65, 0.65, 0, 1.28, 0.45], [0.48, 1, 0.8, 0.8, 0, 0.84, 0.7], [0.72, 0.95, 0.92, 0.92, 0, 1.22, 0.9], [1, 0, 1, 1, -10, 0.65, 1]]
+    };
+
+    let GS_FX_PATHS = null;
+    function gsFxPaths() {
+      if (!GS_FX_PATHS) {
+        GS_FX_PATHS = {
+          star: new Path2D('M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z'),
+          heart: new Path2D('M12 20.5C12 20.5 4 15.2 4 9.2C4 6.5 6.1 4.5 8.6 4.5C10.3 4.5 11.5 5.4 12 6.5C12.5 5.4 13.7 4.5 15.4 4.5C17.9 4.5 20 6.5 20 9.2C20 15.2 12 20.5 12 20.5Z'),
+          petal: new Path2D('M12 3C16.5 6.5 18 11.5 12 21C6 11.5 7.5 6.5 12 3Z')
+        };
+      }
+      return GS_FX_PATHS;
+    }
+
+    function gsFxDraw(ctx, now, dpr) {
+      const g = gsConfetti;
+      g.fx = g.fx.filter(p => now - p.born < p.dur);
+      for (let i = 0; i < g.fx.length; i++) {
+        const p = g.fx[i];
+        const age = now - p.born;
+        if (age < 0) continue;
+        const t = Math.min(1, age / p.dur);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        if (p.kind === 'ring') {
+          const e = p.ease(t);
+          const sc = 0.25 + (p.ringScale - 0.25) * e;
+          ctx.globalAlpha = Math.max(0, 0.95 * (1 - e));
+          ctx.translate(p.x, p.y);
+          ctx.scale(sc, sc);
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size / 2 - 1, 0, Math.PI * 2);
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = p.color;
+          ctx.stroke();
+          continue;
+        }
+
+      }
+      ctx.globalAlpha = 1;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    /* Gambar 1 partikel perayaan (posisi & rotasi dari mesin fisika); hanya bentuk yang berbeda */
+    function gsSpriteDraw(ctx, p, age, dpr) {
+      const t = Math.min(1, age / p.life);
+      const kf = GS_FX_KF[p.exit] || GS_FX_KF.linger;
+      let s = 0;
+      while (s < kf.length - 2 && t >= kf[s + 1][0]) s++;
+      const a = kf[s], b = kf[s + 1];
+      const e = p.ease((t - a[0]) / (b[0] - a[0]));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalAlpha = Math.max(0, a[1] + (b[1] - a[1]) * e);
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      const sc = a[5] + (b[5] - a[5]) * e;
+      ctx.scale(sc, sc);
+        if (p.kind === 'text' || p.kind === 'emoji') {
+          ctx.font = p.font;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = p.color || '#000';
+          if (p.kind === 'text') {
+            ctx.shadowColor = 'rgba(15, 23, 42, 0.16)';
+            ctx.shadowBlur = 10 * dpr;
+            ctx.shadowOffsetY = 2 * dpr;
+          }
+          ctx.fillText(p.text, 0, 0);
+          ctx.shadowColor = 'transparent';
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetY = 0;
+        } else {
+          const paths = gsFxPaths();
+          const k = p.size / 24;
+          ctx.scale(k, k);
+          ctx.translate(-12, -12);
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          if (p.kind === 'star') {
+            ctx.fillStyle = p.color;
+            ctx.fill(paths.star);
+          } else if (p.kind === 'heart') {
+            ctx.lineWidth = 2.1;
+            ctx.strokeStyle = p.color;
+            ctx.stroke(paths.heart);
+          } else {
+            ctx.fillStyle = p.color + '33';
+            ctx.fill(paths.petal);
+            ctx.lineWidth = 1.8;
+            ctx.strokeStyle = p.color;
+            ctx.stroke(paths.petal);
+          }
+        }
+      ctx.globalAlpha = 1;
+    }
+
+    function gsFxPush(items) {
+      const g = gsCanvasEnsure();
+      items.forEach(it => (it.kind === 'ring' ? g.fx : g.parts).push(it));
+      if (g.parts.length > 600) g.parts.splice(0, g.parts.length - 600);
+      if (!g.raf) { g.last = performance.now(); g.raf = requestAnimationFrame(gsConfettiFrame); }
+    }
+
+    /* Baca pengaturan perayaan langsung dari localStorage (fallback: state di memori) */
+    function gsReadCelebSettings() {
+      const D = GLOBAL_STUDIO_DEFAULTS;
+      let src = globalStudio;
+      try {
+        const raw = localStorage.getItem(GLOBAL_STUDIO_KEY);
+        if (raw) { const parsed = JSON.parse(raw); if (parsed && typeof parsed === 'object') src = { ...globalStudio, ...parsed }; }
+      } catch (e) {}
+      const clampN = (v, lo, hi, d) => { const n = Number(v); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; };
+      return {
+        ...src,
+        celebCount: clampN(src.celebCount, 4, 40, D.celebCount),
+        celebGravity: clampN(src.celebGravity, 0, 100, D.celebGravity),
+        celebSway: clampN(src.celebSway, 0, 100, D.celebSway),
+        celebDuration: clampN(src.celebDuration, 50, 200, D.celebDuration)
+      };
+    }
+
     function triggerUnifiedTargetCelebration(options = {}) {
-      const gs = globalStudio;
+      const gs = gsReadCelebSettings();
       const style = gs.celebStyle || 'sparkle';
       const customAudio = gs.customCelebAudioData || customAudioMemoryCache.global.dataUrl;
 
@@ -2306,9 +2657,6 @@
       }
 
       if (!style || style === 'none') return;
-
-      const layer = document.getElementById('global-tap-layer');
-      if (!layer) return;
 
       const locMode = gs.celebLocation || 'origin';
       let spawnInfo;
@@ -2321,31 +2669,29 @@
       }
 
       const accent = gs.accent || '#475569';
-      const exitStyle = gs.celebExitStyle || 'linger';
+      const exitStyle = GS_FX_KF[gs.celebExitStyle] ? gs.celebExitStyle : 'linger';
       const colorMode = gs.celebColorMode || 'colorful';
       const isDark = document.body.classList.contains('theme-is-dark');
 
-      let animName = 'gTapLingerAnim';
       let durationMs = 1550;
       let easingFn = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
       let distScale = 1.0;
 
       if (exitStyle === 'instant') {
-        animName = 'gTapInstantAnim';
-        durationMs = 1050;
-        easingFn = 'cubic-bezier(0.25, 0.8, 0.3, 1)';
-        distScale = 0.92;
+        durationMs = 1050; easingFn = 'cubic-bezier(0.25, 0.8, 0.3, 1)'; distScale = 0.92;
       } else if (exitStyle === 'float_slow') {
-        animName = 'gTapFloatSlowAnim';
-        durationMs = 2200;
-        easingFn = 'cubic-bezier(0.16, 1, 0.3, 1)';
-        distScale = 1.25;
+        durationMs = 2200; easingFn = 'cubic-bezier(0.16, 1, 0.3, 1)'; distScale = 1.25;
       } else if (exitStyle === 'pulse_fade') {
-        animName = 'gTapPulseFadeAnim';
-        durationMs = 1650;
-        easingFn = 'ease-in-out';
-        distScale = 1.05;
+        durationMs = 1650; easingFn = 'ease-in-out'; distScale = 1.05;
       }
+
+      /* Fisika & Kehalusan (netral di nilai bawaan) */
+      const fxCount = gs.celebCount;
+      const fxGravN = (gs.celebGravity - 50) / 50;
+      const fxSwayN = (gs.celebSway - 50) / 50;
+      const fxDur = gs.celebDuration / 100;
+      durationMs = Math.round(durationMs * fxDur);
+      const ease = gsParseEase(easingFn);
 
       let palette = uxThemePalette() || ['#F97316', '#10B981', '#3B82F6', '#EC4899', '#8B5CF6', '#F59E0B'];
       if (colorMode === 'monochrome') {
@@ -2356,29 +2702,32 @@
         palette = ['#F59E0B', '#D97706', '#FBBF24', '#B45309'];
       }
 
+      const born = performance.now();
+
       if (style === 'pulse_ring') {
+        const ringEase = gsBezier(0.22, 1, 0.36, 1);
+        const rings = [];
         spawnInfo.points.forEach((pt, ptIdx) => {
           for (let i = 0; i < 3; i++) {
-            const ring = document.createElement('div');
-            ring.className = 'g-tap-particle rounded-full border-2';
-            ring.style.left = `${pt.x}px`;
-            ring.style.top = `${pt.y}px`;
-            ring.style.width = `${38 + i * 16}px`;
-            ring.style.height = `${38 + i * 16}px`;
-            ring.style.borderColor = palette[i % palette.length];
-            ring.style.setProperty('--ring-scale', String((2.8 + i * 0.7) * distScale));
-            const delay = ptIdx * 100 + i * 110;
-            ring.style.animation = `gTapRippleRingAnim ${durationMs}ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms forwards`;
-            layer.appendChild(ring);
-            setTimeout(() => ring.remove(), durationMs + delay + 120);
+            rings.push({
+              kind: 'ring', x: pt.x, y: pt.y, size: 38 + i * 16, color: palette[i % palette.length],
+              ringScale: (2.8 + i * 0.7) * distScale, ease: ringEase,
+              born: born + ptIdx * 100 + i * 110, dur: durationMs
+            });
           }
         });
+        gsFxPush(rings);
         return;
       }
 
       if (style === 'confetti') {
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        gsConfettiSpawn(spawnInfo, locMode, colorMode === 'colorful' ? GS_CONFETTI_COLORS : palette);
+        gsConfettiSpawn(spawnInfo, locMode, colorMode === 'colorful' ? GS_CONFETTI_COLORS : palette, {
+          count: fxCount / 16,
+          grav: 1 + fxGravN * 0.6,
+          sway: Math.max(0.2, 1 + fxSwayN * 0.8),
+          dur: fxDur
+        });
         return;
       }
 
@@ -2387,75 +2736,70 @@
       const textTokens = isPhrase ? [rawText] : tokenizeTapTextClusters(rawText, 'scatter');
       const emojiList = tokenizeTapEmojis(gs.celebCustomEmoji || '✨ 🌙 📿 🌿 🤍');
 
-      let count = (style === 'custom_text' && isPhrase) ? 2 : 16;
-      if (locMode === 'fullscreen') count = (style === 'custom_text' && isPhrase) ? 4 : 26;
+      const phraseMode = style === 'custom_text' && isPhrase;
+      let count = 16;
+      if (locMode === 'fullscreen') count = 26;
+      /* Kalimat Utuh: jumlah spawn = Jumlah Partikel (kalimat boleh berulang) */
+      count = phraseMode ? Math.max(1, Math.round(fxCount)) : Math.max(1, Math.round(count * fxCount / 16));
 
+      const parts = [];
       for (let i = 0; i < count; i++) {
         const pt = spawnInfo.points[i % spawnInfo.points.length];
-        const p = document.createElement('div');
-        p.className = 'g-tap-particle';
-        p.style.left = `${pt.x}px`;
-        p.style.top = `${pt.y}px`;
         const color = palette[i % palette.length];
+        /* Kalimat Utuh: 2 gelombang, 50% di detik 0 dan 50% di 0.5 detik */
+        const wave = (phraseMode && i >= Math.ceil(count / 2)) ? 500 : 0;
+        const p = { x: pt.x, y: pt.y, color, born: born + wave, life: durationMs, ease, exit: exitStyle };
 
         if (style === 'custom_text') {
           const token = textTokens[i % textTokens.length];
           const isArabic = /[\u0600-\u06FF]/.test(token);
-          p.textContent = token;
-          p.style.color = color;
-          p.style.fontWeight = '800';
-          p.style.fontFamily = isArabic ? '"Amiri", serif' : '"Plus Jakarta Sans", sans-serif';
-          p.style.fontSize = isPhrase ? '23px' : `${20 + Math.round(Math.random() * 8)}px`;
-          p.style.whiteSpace = 'nowrap';
-          p.style.textShadow = '0 2px 10px rgba(15, 23, 42, 0.16)';
+          const fs = isPhrase ? 23 * 0.7 : 20 + Math.round(Math.random() * 8);
+          p.kind = 'text';
+          p.text = token;
+          p.font = `800 ${fs}px ${isArabic ? '"Amiri", serif' : '"Plus Jakarta Sans", sans-serif'}`;
         } else if (style === 'custom_emoji') {
-          p.textContent = emojiList[i % emojiList.length];
-          p.style.fontSize = `${20 + Math.round(Math.random() * 8)}px`;
-        } else if (style === 'confetti') {
-          const isCircle = i % 3 === 0;
-          const size = 8 + Math.round(Math.random() * 6);
-          p.style.width = `${size}px`;
-          p.style.height = isCircle ? `${size}px` : `${Math.round(size * 0.55)}px`;
-          p.style.backgroundColor = color;
-          p.style.borderRadius = isCircle ? '9999px' : '2px';
+          p.kind = 'emoji';
+          p.text = emojiList[i % emojiList.length];
+          p.font = `${20 + Math.round(Math.random() * 8)}px sans-serif`;
         } else if (style === 'sketch_heart') {
-          p.innerHTML = buildTapParticleGraphic('sketch_heart', color, 22);
+          p.kind = 'heart'; p.size = 22;
         } else if (style === 'petal') {
-          p.innerHTML = buildTapParticleGraphic('sketch_petal', color, 22);
+          p.kind = 'petal'; p.size = 22;
         } else {
-          p.innerHTML = buildTapParticleGraphic('sparkle_star', color, 22);
+          p.kind = 'star'; p.size = 22;
         }
 
-        let dx = 0;
-        let dy = 0;
-        if (locMode === 'bottom') {
-          dx = (Math.random() - 0.5) * 130 * distScale;
-          dy = -(145 + Math.random() * 190) * distScale;
-        } else if (locMode === 'top') {
-          dx = (Math.random() - 0.5) * 130 * distScale;
-          dy = (155 + Math.random() * 210) * distScale;
-        } else if (locMode === 'fullscreen') {
-          const angle = Math.random() * Math.PI * 2;
-          const dist = (45 + Math.random() * 95) * distScale;
-          dx = Math.cos(angle) * dist;
-          dy = Math.sin(angle) * dist - 20;
+        /* Spawn: VX acak -4..+4, VY acak -6..+2 (px/frame @60fps); Cincin Target menyembur 360° */
+        const rnd = (lo, hi) => lo + Math.random() * (hi - lo);
+        let vx, vy;
+        if (locMode === 'origin') {
+          const ang = Math.random() * Math.PI * 2;
+          const sp = rnd(2.5, 6);
+          vx = Math.cos(ang) * sp;
+          vy = Math.sin(ang) * sp;
+        } else if (locMode === 'sides') {
+          /* Kiri & Kanan: VX +3..+5 (kiri) / -3..-5 (kanan), VY -5..-7 */
+          vx = (pt.dir || 1) * rnd(3, 5);
+          vy = rnd(-7, -5);
         } else {
-          const baseAngle = (Math.PI * 2 * i) / count;
-          const angle = baseAngle + (Math.random() - 0.5) * 0.48;
-          const dist = ((style === 'custom_text' && isPhrase) ? 58 : (55 + Math.random() * 72)) * distScale;
-          dx = Math.cos(angle) * dist;
-          dy = Math.sin(angle) * dist - 26;
+          vx = rnd(-4, 4);
+          vy = rnd(-6, 2);
         }
-
-        const rot = `${Math.round((Math.random() - 0.5) * 85)}deg`;
-        p.style.setProperty('--tx', `${dx.toFixed(1)}px`);
-        p.style.setProperty('--ty', `${dy.toFixed(1)}px`);
-        p.style.setProperty('--rot', rot);
-        p.style.animation = `${animName} ${durationMs}ms ${easingFn} forwards`;
-
-        layer.appendChild(p);
-        setTimeout(() => p.remove(), durationMs + 100);
+        if (phraseMode && locMode !== 'sides') vx = rnd(-3, 3); /* Kalimat Utuh: sebar ke pinggir */
+        p.vx = vx * 60;
+        p.vy = vy * 60;
+        p.kx = -Math.log(0.98) * 60;          /* air drag 0.98 per frame pada VX -> lintasan melengkung turun */
+        p.term = rnd(110, 330);               /* kecepatan jatuh maksimum, sama dengan Konfeti */
+        p.gm = 1 + fxGravN * 0.6;             /* slider Gravitasi */
+        p.swa = rnd(25, 70) * Math.max(0.2, 1 + fxSwayN * 0.8); /* slider Goyangan */
+        p.swf = rnd(2, 4);
+        p.sw = rnd(0, Math.PI * 2);
+        p.rot = 0; p.rs = 0; p.fl = 0; p.fs = 0;
+        p.vspin = true;
+        p.sprite = true;
+        parts.push(p);
       }
+      gsFxPush(parts);
     }
 
     const TAP_ANIM_LABELS = {
@@ -2527,6 +2871,81 @@
       return '';
     }
 
+    /* Sebaran ketukan: VX acak (px/frame @60fps) -> dorongan horizontal ke pinggir */
+    const TAP_SPREAD_VX = { tight: 0.5, normal: 2, wide: 4 };
+    const TAP_SPREAD_PX_PER_VX = 30; /* ~0,5 dtk gerak @60fps */
+
+    /* Goyangan / Aliran: Kaku = tanpa goyang, Melayang = sin(time)*1.5, Mengalir = sin(time)*3.5 + rotasi acak.
+       Amplitudo = px per frame @60fps; diterapkan lewat properti CSS `translate` & `rotate` (terpisah dari
+       `transform` milik keyframes), jadi tidak mengganggu animasi dasar. */
+    const TAP_SWAY_AMP = { rigid: 0, float: 1.5, flow: 3.5 };
+    function startTapSway(p, mode, lifeMs) {
+      const amp = TAP_SWAY_AMP[mode] || 0;
+      if (!amp) return;
+      const phase = Math.random() * Math.PI * 2;
+      const freq = 3 + Math.random() * 2;
+      const spin = mode === 'flow' ? (Math.random() * 2 - 1) * 140 : 0;
+      let offX = 0;
+      let last = performance.now();
+      const t0 = last;
+      const tick = (now) => {
+        if (!p.isConnected || now - t0 > lifeMs) return;
+        const dtF = Math.min((now - last) / 16.667, 3);
+        last = now;
+        const t = (now - t0) / 1000;
+        offX += Math.sin(t * freq + phase) * amp * dtF;
+        p.style.translate = `${offX.toFixed(2)}px 0px`;
+        if (spin) p.style.rotate = `${(spin * t).toFixed(1)}deg`;
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    /* Bertabur Natural: fisika per-frame (satuan px/frame @60fps, dinormalisasi dengan dt).
+       sudut acak 360°, kecepatan awal 2–6, VX = cos*kec, VY = sin*kec - 2, drag 0.98, gravitasi 0.15,
+       rotasi acak, sway sin(time)*2, umur acak 900–1800 ms, fade out di 30% akhir umur. */
+    const TAP_NATURAL = { speedMin: 2, speedMax: 6, vyBias: -2, drag: 0.98, gravity: 0.15, swayAmp: 2, lifeMin: 900, lifeMax: 1800 };
+
+    function startTapNaturalPhysics(p, x0, y0) {
+      const C = TAP_NATURAL;
+      const angle = Math.random() * Math.PI * 2;
+      const speed = C.speedMin + Math.random() * (C.speedMax - C.speedMin);
+      let vx = Math.cos(angle) * speed;
+      let vy = Math.sin(angle) * speed + C.vyBias;
+      const life = C.lifeMin + Math.random() * (C.lifeMax - C.lifeMin);
+      const swayPhase = Math.random() * Math.PI * 2;
+      const swayFreq = 3 + Math.random() * 2; /* rad/dtk */
+      let rot = Math.random() * 360;
+      const spin = (Math.random() * 2 - 1) * 4; /* derajat/frame */
+      let px = 0, py = 0;
+      const t0 = performance.now();
+      let last = t0;
+      const tick = (now) => {
+        const age = now - t0;
+        if (!p.isConnected) return;
+        if (age >= life) { p.remove(); return; }
+        const dt = Math.min((now - last) / 16.667, 3);
+        last = now;
+        const t = age / 1000;
+        vx *= Math.pow(C.drag, dt);
+        vy *= Math.pow(C.drag, dt);
+        vy += C.gravity * dt;
+        px += (vx + Math.sin(t * swayFreq + swayPhase) * C.swayAmp) * dt;
+        py += vy * dt;
+        rot += spin * dt;
+        const u = age / life;
+        const fadeIn = Math.min(1, u / 0.08);
+        const fadeOut = u > 0.7 ? Math.max(0, (1 - u) / 0.3) : 1;
+        p.style.opacity = (fadeIn * fadeOut).toFixed(3);
+        p.style.transform = `translate(-50%, -50%) translate(${px.toFixed(2)}px, ${py.toFixed(2)}px) rotate(${rot.toFixed(1)}deg) scale(${(0.6 + 0.4 * fadeIn).toFixed(3)})`;
+        requestAnimationFrame(tick);
+      };
+      p.style.opacity = '0';
+      p.style.transform = 'translate(-50%, -50%) scale(0.6)';
+      p.style.willChange = 'transform, opacity';
+      requestAnimationFrame(tick);
+    }
+
     function spawnGlobalTapParticles(x, y) {
       const styleType = globalStudio.tapAnim;
       if (!styleType || styleType === 'none') return;
@@ -2536,33 +2955,16 @@
 
       const palette = getTapParticlePalette();
       const density = globalStudio.tapDensity || 'medium';
-      const exitStyle = globalStudio.tapExitStyle || 'linger';
+      const spreadVX = TAP_SPREAD_VX[globalStudio.tapSpread] || TAP_SPREAD_VX.normal;
+      const swayMode = TAP_SWAY_AMP[globalStudio.tapSway] !== undefined ? globalStudio.tapSway : 'float';
 
-      let animName = 'gTapLingerAnim';
-      let durationMs = 1050;
-      let easingFn = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
-      let distScale = 1.0;
-
-      if (exitStyle === 'instant') {
-        animName = 'gTapInstantAnim';
-        durationMs = 1000;
-        easingFn = 'cubic-bezier(0.25, 0.8, 0.3, 1)';
-        distScale = 0.9;
-      } else if (exitStyle === 'float_slow') {
-        animName = 'gTapFloatSlowAnim';
-        durationMs = 1850;
-        easingFn = 'cubic-bezier(0.16, 1, 0.3, 1)';
-        distScale = 1.25;
-      } else if (exitStyle === 'pulse_fade') {
-        animName = 'gTapPulseFadeAnim';
-        durationMs = 1150;
-        easingFn = 'ease-in-out';
-        distScale = 1.0;
-      }
+      const animName = 'gTapLingerAnim';
+      const easingFn = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
+      const distScale = 1.0;
 
       if (styleType === 'sketch_ripple') {
         const ringCount = density === 'light' ? 2 : (density === 'rich' ? 4 : 3);
-        const ringDur = exitStyle === 'instant' ? 950 : (exitStyle === 'float_slow' ? 1700 : 1100);
+        const ringDur = 1100;
         for (let i = 0; i < ringCount; i++) {
           const ring = document.createElement('div');
           ring.className = 'g-tap-particle rounded-full border-2';
@@ -2617,10 +3019,17 @@
           p.innerHTML = buildTapParticleGraphic(styleType, color, size);
         }
 
+        if (globalStudio.tapSpread === 'natural') {
+          layer.appendChild(p);
+          startTapNaturalPhysics(p, x, y);
+          continue;
+        }
+
         const baseAngle = (Math.PI * 2 * i) / count;
         const angle = baseAngle + (Math.random() - 0.5) * 0.52;
         const dist = (38 + Math.random() * 48) * distScale;
-        const dx = Math.cos(angle) * dist;
+        const vx = (Math.random() * 2 - 1) * spreadVX;
+        const dx = Math.cos(angle) * dist + vx * TAP_SPREAD_PX_PER_VX;
         const dyBias = (styleType === 'sketch_petal' || styleType === 'custom_text') ? -20 : -8;
         const dy = Math.sin(angle) * dist + dyBias;
         const rot = `${Math.round((Math.random() - 0.5) * 95)}deg`;
@@ -2628,11 +3037,21 @@
         p.style.setProperty('--tx', `${dx.toFixed(1)}px`);
         p.style.setProperty('--ty', `${dy.toFixed(1)}px`);
         p.style.setProperty('--rot', rot);
-        p.style.animation = `${animName} ${durationMs}ms ${easingFn} forwards`;
+        /* Umur acak per partikel 900–1800 ms; fade out di 30% akhir umur (lihat keyframes) */
+        const durationMs = 900 + Math.random() * 900;
+        p.style.animation = `${animName} ${durationMs.toFixed(0)}ms ${easingFn} forwards`;
 
         layer.appendChild(p);
+        startTapSway(p, swayMode, durationMs);
         setTimeout(() => p.remove(), durationMs + 100);
       }
+    }
+
+    /* Jeda Animasi Ketuk saat Perayaan Tasbih berjalan (ms epoch dari performance.now) */
+    const GS_TAP_PAUSE_MS = 600;
+    let gsTapPausedUntil = 0;
+    function gsPauseTapAnimation(ms) {
+      gsTapPausedUntil = Math.max(gsTapPausedUntil, performance.now() + (ms || GS_TAP_PAUSE_MS));
     }
 
     function setupUniversalGlobalTapListener() {
@@ -2655,6 +3074,7 @@
         if (x === null || y === null || (x === 0 && y === 0)) return;
 
         const now = performance.now();
+        if (now < gsTapPausedUntil) return; /* jeda selama Perayaan Tasbih */
         if (now - lastFireTime < 80 && Math.abs(x - lastFireX) < 10 && Math.abs(y - lastFireY) < 10) {
           return;
         }
@@ -2850,6 +3270,7 @@
       ocean:    uxMkTheme('Ocean Blue', 'Biru segar, bersih modern', { bg:'#EAF4FB', hi:'#FFFFFF', text:'#0F2A3F', muted:'#5B7A92', card:'#FFFFFF', sub:'#EFF7FC', bd:'rgba(140,185,215,.5)', acc:'#1B8FD0', pal:['#38A9E6','#7CC8F2','#1B8FD0','#0F6FA8'] }),
       rose:     uxMkTheme('Rose Blush', 'Merah muda lembut, hangat', { bg:'#FBEFF1', hi:'#FFFBFC', text:'#4A2A33', muted:'#9A6B78', card:'#FFFAFB', sub:'#FBE8EC', bd:'rgba(225,165,180,.5)', acc:'#D9778F', pal:['#E597AA','#F3C2CD','#D9778F','#C25A74'] }),
       mono:     uxMkTheme('Minimal Mono', 'Hitam putih, ultra bersih', { bg:'#FFFFFF', hi:'#FFFFFF', text:'#000000', muted:'#5C5C5C', card:'#FFFFFF', sub:'#F4F4F4', bd:'rgba(0,0,0,.16)', acc:'#000000', pal:['#000000','#4A4A4A','#8A8A8A'] }),
+      lavender: uxMkTheme('Soft Lavender', 'Ungu lavender soft, lembut & adem', { bg:'#F3F0FF', hi:'#FAF8FF', text:'#4A4458', muted:'#8A8299', card:'#FFFFFF', sub:'#ECE7FB', bd:'rgba(184,169,232,.45)', acc:'#B8A9E8', pal:['#B8A9E8','#D5CCF3','#9C8BD6','#4A4458'] }),
       get custom() { return uxMkCustomTheme(); }
     };
     function uxThemePalette() { const t = APP_THEMES[globalStudio.appTheme]; return t ? t.palette : null; }
@@ -2899,6 +3320,7 @@
       target: 'M12 3.5a8.5 8.5 0 1 1-.1 0z|M12 7.6a4.4 4.4 0 1 1-.1 0z|M12 11.4v1.2',
       center: 'M12 4v5|M12 15v5|M4 12h5|M15 12h5|M12 11.2v1.6',
       up: 'M12 19V6|M6.8 11.2L12 5.8l5.2 5.4|M5 20.4h14',
+      sides: 'M4 20l6.5-6.5|M6.6 14.2l3.9-.7-.7 3.9|M20 20l-6.5-6.5|M17.4 14.2l-3.9-.7.7 3.9|M12 3.8v3.6',
       down: 'M12 5v13|M6.8 12.8l5.2 5.4 5.2-5.4|M5 3.8h14',
       expand: 'M4 9V4.4h4.6|M20 9V4.4h-4.6|M4 15v4.6h4.6|M20 15v4.6h-4.6',
       bell: 'M6.4 17.2c1.2-1.4 1.6-3 1.6-5.4a4 4 0 0 1 8 0c0 2.4.4 4 1.6 5.4z|M10.4 20c.9.9 2.3.9 3.2 0|M12 4.2V3',
@@ -2908,7 +3330,7 @@
       mosque: 'M4 20v-6.4h16V20|M6.4 13.6c0-3.4 2.4-5.4 5.6-5.4s5.6 2 5.6 5.4|M12 8.2V4.6|M11 4.6h2|M2.8 20h18.4|M10 20v-3.4a2 2 0 0 1 4 0V20',
       mute: 'M4.6 9.8h3.2L12 6.2v11.6l-4.2-3.6H4.6z|M16 9.6l4 4.8|M20 9.6l-4 4.8'
     };
-    const SK_MAP = [[/Kilau Bintang/,'star'],[/Huruf/,'letters'],[/Emoji/,'smile'],[/Hati/,'heart'],[/Riak/,'ripple'],[/Kelopak/,'petal'],[/Konfeti/,'confetti'],[/Cincin Cahaya/,'ring'],[/Cincin Target/,'target'],[/Tengah/,'center'],[/Bawah/,'up'],[/Atas/,'down'],[/Seluruh/,'expand'],[/Lonceng/,'bell'],[/Takbir/,'notes'],[/Kristal/,'gem'],[/Masjid/,'mosque'],[/Audio/,'note'],[/Senyap/,'mute']];
+    const SK_MAP = [[/Kilau Bintang/,'star'],[/Huruf/,'letters'],[/Emoji/,'smile'],[/Hati/,'heart'],[/Riak/,'ripple'],[/Kelopak/,'petal'],[/Konfeti/,'confetti'],[/Cincin Cahaya/,'ring'],[/Cincin Target/,'target'],[/Kiri/,'sides'],[/Tengah/,'center'],[/Bawah/,'up'],[/Atas/,'down'],[/Seluruh/,'expand'],[/Lonceng/,'bell'],[/Takbir/,'notes'],[/Kristal/,'gem'],[/Masjid/,'mosque'],[/Audio/,'note'],[/Senyap/,'mute']];
     function skLabel(label) {
       const t = String(label).replace(/^[^A-Za-z]+/, '');
       const m = SK_MAP.find(([r]) => r.test(t));
@@ -3239,6 +3661,7 @@
       root.style.setProperty('--ui-gap', gapMap[gs.layoutDensity] || gapMap.normal);
       root.setAttribute('data-ic-shape', ['square', 'rounded', 'squircle', 'circle'].includes(gs.iconShape) ? gs.iconShape : 'squircle');
       root.setAttribute('data-ic-pack', gs.iconPack || 'line_art');
+      root.setAttribute('data-surface', ['plain', 'polkadot', 'glass', 'sticker'].includes(gs.cardSurface) ? gs.cardSurface : 'glass');
 
       // Warna Wadah Ikon: Slate (#475569) = tampilan bawaan, warna lain menimpa semua wadah ikon
       const icBg = /^#[0-9a-fA-F]{6}$/.test(gs.iconBg || '') ? gs.iconBg.toUpperCase() : '#475569';
@@ -3296,6 +3719,8 @@
       else document.body.removeAttribute('data-app-theme');
       document.documentElement.style.backgroundColor = t.bgColor;
       document.body.style.backgroundColor = t.bgColor;
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', t.bgColor);
 
       const dot = document.getElementById('globalStudioAccentDot');
       if (dot) dot.style.backgroundColor = accent;
@@ -3472,15 +3897,86 @@
           btn.style.backgroundColor = accent;
           btn.style.color = contrast;
           btn.classList.add('shadow-xs');
+          const nav = document.getElementById('gs-tabNav');
+          if (nav) nav.scrollTo({ left: Math.max(0, btn.offsetLeft - (nav.clientWidth - btn.offsetWidth) / 2), behavior: 'auto' });
         } else {
           btn.style.backgroundColor = 'transparent';
-          btn.style.color = '#475569';
+          btn.style.color = 'var(--theme-muted)';
           btn.classList.remove('shadow-xs');
         }
       });
 
       const body = document.getElementById('globalStudioScrollBody');
       if (!body) return;
+
+      if (currentStudioTab === 'data') {
+        body.innerHTML = `
+          <div class="space-y-3">
+            <div class="px-1">
+              <div class="text-[13px] font-extrabold text-slate-900">Pengaturan Data</div>
+              <div class="text-[11px] text-slate-500 leading-snug">Pulihkan dan kelola data aplikasi</div>
+            </div>
+            <div id="ds-actions" class="flex flex-col gap-2.5">
+
+              <!-- 1. Cadangkan -->
+              <button type="button" onclick="gsBackupData()"
+                class="ds-item w-full min-h-[60px] px-3.5 py-3 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200/80 flex items-center gap-3 text-left transition">
+                <span class="ic-box w-10 h-10 rounded-xl bg-slate-100 text-slate-600 border border-slate-200/70 flex items-center justify-center shrink-0">
+                  <svg class="w-[20px] h-[20px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-[12px] font-extrabold text-slate-800 truncate">Cadangkan</span>
+                  <span class="block text-[10px] text-slate-500 leading-snug">Unduh pengaturan & riwayat wirid sebagai file .json</span>
+                </span>
+                <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+              </button>
+
+              <!-- 2. Pulihkan -->
+              <button type="button" onclick="gsPickRestoreFile()"
+                class="ds-item w-full min-h-[60px] px-3.5 py-3 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200/80 flex items-center gap-3 text-left transition">
+                <span class="ic-box w-10 h-10 rounded-xl bg-slate-100 text-slate-600 border border-slate-200/70 flex items-center justify-center shrink-0">
+                  <svg class="w-[20px] h-[20px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 16V5m0 0l-4 4m4-4l4 4M5 19h14"/></svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-[12px] font-extrabold text-slate-800 truncate">Pulihkan</span>
+                  <span class="block text-[10px] text-slate-500 leading-snug">Unggah file cadangan .json untuk memulihkan data</span>
+                </span>
+                <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+              </button>
+
+              <!-- 3. Hapus Sebagian Data -->
+              <button type="button" onclick="openGlobalPartialDelete()"
+                class="ds-item w-full min-h-[60px] px-3.5 py-3 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200/80 flex items-center gap-3 text-left transition">
+                <span class="ic-box w-10 h-10 rounded-xl bg-slate-100 text-slate-600 border border-slate-200/70 flex items-center justify-center shrink-0">
+                  <svg class="w-[20px] h-[20px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/></svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-[12px] font-extrabold text-slate-800 truncate">Hapus Sebagian Data</span>
+                  <span class="block text-[10px] text-slate-500 leading-snug">Pilih riwayat tertentu untuk dihapus</span>
+                </span>
+                <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+              </button>
+
+              <!-- 4. Reset Bawaan (paling bawah, merah) -->
+              <div class="pt-3 mt-1 border-t border-slate-200/70">
+                <button type="button" onclick="openGlobalFactoryResetModal()"
+                  class="ds-item w-full min-h-[60px] px-3.5 py-3 rounded-2xl bg-rose-50 hover:bg-rose-100/70 border border-rose-200/80 flex items-center gap-3 text-left transition">
+                  <span class="ic-box w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0">
+                    <svg class="w-[20px] h-[20px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 4v5h5M20 20v-5h-5M5.64 18.36A9 9 0 1 0 6.34 5.64L4 9"/></svg>
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-[12px] font-extrabold text-rose-700 truncate">Reset Bawaan</span>
+                    <span class="block text-[10px] text-rose-600/80 leading-snug">Pulihkan tema, sudut & efek ke awal</span>
+                  </span>
+                  <svg class="w-4 h-4 shrink-0 text-rose-400" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+
+            </div>
+          </div>
+        `;
+        return;
+      }
 
       if (currentStudioTab === 'colors') {
         const accentPresets = [
@@ -3583,7 +4079,7 @@
                   <button type="button" onclick="gsCycleGlass()" aria-label="Efek Kaca: ${lbl}"
                     style="${on ? `border-color:${accent};box-shadow:0 0 0 2px ${tsHexToRgba(accent, 0.25)};` : ''}"
                     class="p-2.5 rounded-2xl border border-slate-200/80 bg-slate-50/70 flex flex-col items-center gap-1.5 transition ">
-                    <span class="w-8 h-8 rounded-full border border-slate-300/60 flex items-center justify-center shadow-2xs bg-white" style="color:${on ? accent : '#64748B'};">
+                    <span class="w-8 h-8 rounded-full border border-slate-300/60 flex items-center justify-center shadow-2xs bg-white" style="color:${on ? accent : 'var(--theme-muted)'};">
                       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M10 4l1.6 4.4L16 10l-4.4 1.6L10 16l-1.6-4.4L4 10l4.4-1.6L10 4z"></path>
                         <path d="M18 3v4M16 5h4"></path>
@@ -3714,6 +4210,23 @@
                   return `<button type="button" onclick="gsSetCardRadius('${r.id}')"
                     style="${active ? `background-color:${accent};color:${contrast};` : ''}"
                     class="chip-btn py-2 px-1.5 rounded-xl text-[10px] font-extrabold transition ${active ? 'shadow-2xs' : 'text-slate-600'}">${r.label}</button>`;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="space-y-2 pt-1 border-t border-slate-100">
+              <div class="text-[11px] font-bold text-slate-700">Gaya Kartu (Surface)</div>
+              <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-100">
+                ${[
+                  { id: 'plain', label: 'Polos' },
+                  { id: 'polkadot', label: 'Polkadot Lucu' },
+                  { id: 'glass', label: 'Kaca / Glass' },
+                  { id: 'sticker', label: 'Stiker' }
+                ].map(sf => {
+                  const active = (gs.cardSurface || 'glass') === sf.id;
+                  return `<button type="button" onclick="gsSetCardSurface('${sf.id}')"
+                    style="${active ? `background-color:${accent};color:${contrast};` : ''}"
+                    class="chip-btn py-2 px-1.5 rounded-xl text-[10px] font-extrabold transition ${active ? 'shadow-2xs' : 'text-slate-600'}">${sf.label}</button>`;
                 }).join('')}
               </div>
             </div>
@@ -3931,13 +4444,6 @@
           { id: 'gold', label: 'Emas Hangat', dot: 'background:#F59E0B;' }
         ];
 
-        const exitModes = [
-          { id: 'instant', label: 'Langsung Menghilang', sub: '1000ms cepat' },
-          { id: 'linger', label: 'Jeda Sejenak', sub: '1050ms diam' },
-          { id: 'float_slow', label: 'Mengambang Lama', sub: '1850ms melayang' },
-          { id: 'pulse_fade', label: 'Denyut & Memudar', sub: '1150ms 2x denyut' }
-        ];
-
         const textPresets = ['ا ب ت ث', 'سُبْحَانَ اللَّهِ', 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ', 'Alhamdulillah'];
 
         body.innerHTML = `
@@ -4027,9 +4533,9 @@
                 <div class="text-[11px] font-bold text-slate-700">Tingkat Kemeriahan Partikel</div>
                 <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-slate-100">
                   ${[
-                    { id: 'light', label: 'Halus (6)' },
-                    { id: 'medium', label: 'Sedang (9)' },
-                    { id: 'rich', label: 'Meriah (14)' }
+                    { id: 'light', label: 'Halus' },
+                    { id: 'medium', label: 'Sedang' },
+                    { id: 'rich', label: 'Meriah' }
                   ].map(dn => {
                     const active = gs.tapDensity === dn.id;
                     return `<button type="button" onclick="gsSetTapDensity('${dn.id}')"
@@ -4040,18 +4546,34 @@
               </div>
 
               <div class="pt-2 border-t border-slate-100 space-y-2">
-                <div class="text-[11px] font-bold text-slate-700">Transisi Keluar Partikel</div>
-                <div class="grid grid-cols-2 gap-1.5">
-                  ${exitModes.map(em => {
-                    const active = gs.tapExitStyle === em.id;
-                    return `
-                      <button type="button" onclick="gsSetTapExitStyle('${em.id}')"
-                        style="${active ? `border-color:${accent};background-color:${accentSoft};` : ''}"
-                        class="py-2 px-2.5 rounded-2xl border text-left transition ${active ? 'border-2 text-slate-900' : 'bg-slate-50 border-slate-200 text-slate-700'}">
-                        <div class="text-[11px] font-extrabold leading-tight">${em.label}</div>
-                        <div class="text-[10px] opacity-70 mt-0.5">${em.sub}</div>
-                      </button>
-                    `;
+                <div class="text-[11px] font-bold text-slate-700">Sebaran / Taburan</div>
+                <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-slate-100">
+                  ${[
+                    { id: 'tight', label: 'Rapat' },
+                    { id: 'normal', label: 'Normal' },
+                    { id: 'wide', label: 'Bertabur Lebar' },
+                    { id: 'natural', label: 'Bertabur Natural', full: true }
+                  ].map(sp => {
+                    const active = (gs.tapSpread || 'normal') === sp.id;
+                    return `<button type="button" onclick="gsSetTapSpread('${sp.id}')"
+                      style="${active ? `background-color:${accent};color:${contrast};` : ''}"
+                      class="chip-btn py-2 px-1.5 rounded-xl text-[10px] font-extrabold transition ${sp.full ? 'col-span-3' : ''} ${active ? 'shadow-2xs' : 'text-slate-600'}">${sp.label}</button>`;
+                  }).join('')}
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-slate-100 space-y-2">
+                <div class="text-[11px] font-bold text-slate-700">Goyangan / Aliran</div>
+                <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-slate-100">
+                  ${[
+                    { id: 'rigid', label: 'Kaku' },
+                    { id: 'float', label: 'Melayang' },
+                    { id: 'flow', label: 'Mengalir' }
+                  ].map(sw => {
+                    const active = (gs.tapSway || 'float') === sw.id;
+                    return `<button type="button" onclick="gsSetTapSway('${sw.id}')"
+                      style="${active ? `background-color:${accent};color:${contrast};` : ''}"
+                      class="chip-btn py-2 px-1.5 rounded-xl text-[10px] font-extrabold transition ${active ? 'shadow-2xs' : 'text-slate-600'}">${sw.label}</button>`;
                   }).join('')}
                 </div>
               </div>
@@ -4073,10 +4595,9 @@
 
         const celebLocationOptions = [
           { id: 'origin', label: '🎯 Cincin Target / Orb' },
-          { id: 'center', label: '✦ Tengah Layar' },
           { id: 'bottom', label: '⬆️ Dari Bawah Layar' },
           { id: 'top', label: '⬇️ Dari Atas (Hujan)' },
-          { id: 'fullscreen', label: '✨ Seluruh Layar' }
+          { id: 'sides', label: '↗️↖️ Dari Kiri & Kanan' }
         ];
 
         const celebSoundOptions = [
@@ -4095,11 +4616,11 @@
           { id: 'gold', label: 'Emas Hangat', dot: 'background:#F59E0B;' }
         ];
 
-        const exitModes = [
-          { id: 'instant', label: 'Langsung Menghilang', sub: '1050ms cepat' },
-          { id: 'linger', label: 'Jeda Sejenak', sub: '1550ms diam' },
-          { id: 'float_slow', label: 'Mengambang Lama', sub: '2200ms melayang' },
-          { id: 'pulse_fade', label: 'Denyut & Memudar', sub: '1650ms denyut' }
+        const celebFxSliders = [
+          { key: 'celebCount', label: 'Jumlah Partikel', min: 4, max: 40, step: 1, lo: 'Sedikit', hi: 'Banyak', fmt: v => `${v}` },
+          { key: 'celebGravity', label: 'Gravitasi', min: 0, max: 100, step: 1, lo: 'Melayang', hi: 'Berat', fmt: v => (v === 50 ? 'Normal' : (v < 50 ? `Ringan ${50 - v}` : `Berat ${v - 50}`)) },
+          { key: 'celebSway', label: 'Goyangan', min: 0, max: 100, step: 1, lo: 'Lurus', hi: 'Bergoyang', fmt: v => (v === 50 ? 'Normal' : (v < 50 ? `Tenang ${50 - v}` : `Goyang ${v - 50}`)) },
+          { key: 'celebDuration', label: 'Durasi', min: 50, max: 200, step: 10, lo: 'Cepat', hi: 'Lambat', fmt: v => `${v}%` }
         ];
 
         const textPresets = ['سُبْحَانَ اللَّهِ', 'الْحَمْدُ لِلَّهِ', 'اللَّهُ أَكْبَرُ', 'MasyaAllah'];
@@ -4247,22 +4768,28 @@
                 </div>
               </div>
 
-              <!-- 5. TRANSISI KELUAR -->
-              <div class="pt-2 border-t border-slate-100">
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">5. Transisi Keluar Partikel</div>
-                <div class="grid grid-cols-2 gap-1.5">
-                  ${exitModes.map(em => {
-                    const active = gs.celebExitStyle === em.id;
-                    return `
-                      <button type="button" onclick="gsSetCelebExitStyle('${em.id}')"
-                        style="${active ? `border-color:${accent};background-color:${accentSoft};` : ''}"
-                        class="py-2 px-2.5 rounded-2xl border text-left transition ${active ? 'border-2 text-slate-900' : 'bg-slate-50 border-slate-200/80 text-slate-700'}">
-                        <div class="text-[11px] font-extrabold leading-tight">${em.label}</div>
-                        <div class="text-[10px] opacity-70 mt-0.5">${em.sub}</div>
-                      </button>
-                    `;
-                  }).join('')}
+              <!-- 5. FISIKA & KEHALUSAN -->
+              <div class="pt-2 border-t border-slate-100 space-y-3">
+                <div class="flex items-center justify-between">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">5. Fisika &amp; Kehalusan</div>
+                  <button type="button" onclick="gsResetCelebFx()" class="text-[10px] font-bold text-slate-500 hover:underline">Reset Default</button>
                 </div>
+                ${celebFxSliders.map(sl => {
+                  const val = Number.isFinite(Number(gs[sl.key])) ? Number(gs[sl.key]) : GLOBAL_STUDIO_DEFAULTS[sl.key];
+                  return `
+                    <div class="space-y-1">
+                      <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-slate-700">${sl.label}</span>
+                        <span id="gs-fx-val-${sl.key}" class="text-[10px] font-extrabold text-slate-500">${sl.fmt(val)}</span>
+                      </div>
+                      <input type="range" min="${sl.min}" max="${sl.max}" step="${sl.step}" value="${val}"
+                        oninput="gsUpdateCelebFx('${sl.key}', this.value)"
+                        onchange="gsCommitCelebFx()"
+                        style="accent-color:${accent};" class="w-full" />
+                      <div class="flex items-center justify-between text-[9px] text-slate-400"><span>${sl.lo}</span><span>${sl.hi}</span></div>
+                    </div>
+                  `;
+                }).join('')}
               </div>
             ` : ''}
           </div>
@@ -4671,6 +5198,14 @@
       renderGlobalStudioBody();
     }
 
+    function gsSetCardSurface(key) {
+      if (!['plain', 'polkadot', 'glass', 'sticker'].includes(key)) return;
+      globalStudio.cardSurface = key;
+      saveGlobalStudio();
+      applyGlobalStudioVariables();
+      renderGlobalStudioBody();
+    }
+
     function gsSetLayoutDensity(denKey) {
       globalStudio.layoutDensity = denKey;
       saveGlobalStudio();
@@ -4726,8 +5261,17 @@
       spawnGlobalTapParticles(window.innerWidth / 2, window.innerHeight * 0.36);
     }
 
-    function gsSetTapExitStyle(style) {
-      globalStudio.tapExitStyle = style;
+    function gsSetTapSpread(val) {
+      if (!TAP_SPREAD_VX[val] && val !== 'natural') return;
+      globalStudio.tapSpread = val;
+      saveGlobalStudio();
+      renderGlobalStudioBody();
+      spawnGlobalTapParticles(window.innerWidth / 2, window.innerHeight * 0.36);
+    }
+
+    function gsSetTapSway(val) {
+      if (TAP_SWAY_AMP[val] === undefined) return;
+      globalStudio.tapSway = val;
       saveGlobalStudio();
       renderGlobalStudioBody();
       spawnGlobalTapParticles(window.innerWidth / 2, window.innerHeight * 0.36);
@@ -4847,6 +5391,44 @@
       });
     }
 
+    function gsUpdateCelebFx(key, rawVal) {
+      const ranges = { celebCount: [4, 40], celebGravity: [0, 100], celebSway: [0, 100], celebDuration: [50, 200] };
+      if (!ranges[key]) return;
+      let v = Math.round(Number(rawVal));
+      if (!Number.isFinite(v)) return;
+      v = Math.min(ranges[key][1], Math.max(ranges[key][0], v));
+      globalStudio[key] = v;
+      saveGlobalStudio();
+      const el = document.getElementById('gs-fx-val-' + key);
+      if (el) {
+        const lab = {
+          celebCount: x => `${x}`,
+          celebGravity: x => (x === 50 ? 'Normal' : (x < 50 ? `Ringan ${50 - x}` : `Berat ${x - 50}`)),
+          celebSway: x => (x === 50 ? 'Normal' : (x < 50 ? `Tenang ${50 - x}` : `Goyang ${x - 50}`)),
+          celebDuration: x => `${x}%`
+        };
+        el.textContent = lab[key](v);
+      }
+    }
+
+    function gsCommitCelebFx() {
+      saveGlobalStudio();
+      triggerUnifiedTargetCelebration({
+        x: window.innerWidth / 2,
+        y: window.innerHeight * 0.42,
+        skipAudio: true
+      });
+    }
+
+    function gsResetCelebFx() {
+      ['celebCount', 'celebGravity', 'celebSway', 'celebDuration'].forEach(k => {
+        globalStudio[k] = GLOBAL_STUDIO_DEFAULTS[k];
+      });
+      saveGlobalStudio();
+      renderGlobalStudioBody();
+      gsCommitCelebFx();
+    }
+
     function gsSetCelebExitStyle(style) {
       globalStudio.celebExitStyle = style;
       saveGlobalStudio();
@@ -4856,6 +5438,332 @@
         y: window.innerHeight * 0.42,
         skipAudio: true
       });
+    }
+
+    /* ---------- Cadangkan: ekspor semua data localStorage aplikasi ke file .json ---------- */
+    const GS_BACKUP_EXTRA_KEYS = ['customEmoji', 'customText', 'customTextMode', 'animationDirection'];
+
+    function gsCollectBackupData() {
+      const keys = new Set([
+        GLOBAL_TAB_KEY, GLOBAL_STUDIO_KEY, TS_SCREEN_STATE_KEY,
+        MT_STORAGE_KEY, MT_LAYOUT_KEY, TS_STORAGE_KEY
+      ].concat(GS_BACKUP_EXTRA_KEYS));
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.indexOf('wirdly_') === 0) keys.add(k);
+      }
+      const data = {};
+      keys.forEach(k => {
+        let raw = null;
+        try { raw = localStorage.getItem(k); } catch (e) {}
+        if (raw === null) return;
+        let val = raw;
+        try {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object' && JSON.stringify(parsed) === raw) val = parsed;
+        } catch (e) {}
+        data[k] = val;
+      });
+      return data;
+    }
+
+    function gsBackupData() {
+      const toast = (msg) => {
+        if (currentGlobalApp === 'tasbih') tsShowToast(msg); else mtShowToast(msg);
+      };
+      try {
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        const stamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}`;
+        const payload = {
+          app: 'wirdly',
+          type: 'backup',
+          version: 1,
+          exportedAt: now.toISOString(),
+          data: gsCollectBackupData()
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `cadangan-wirdly-${stamp}.json`;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1500);
+        toast('Cadangan berhasil diunduh');
+      } catch (e) {
+        toast('Gagal membuat cadangan');
+      }
+    }
+
+    /* ---------- Pulihkan: impor file cadangan .json ke localStorage ---------- */
+    let gsPendingRestore = null;
+
+    function gsToast(msg) {
+      if (currentGlobalApp === 'tasbih') tsShowToast(msg); else mtShowToast(msg);
+    }
+
+    function gsIsRestorableKey(k) {
+      if (k === TS_SCREEN_STATE_KEY) return false; // status layar sementara, tidak ikut dipulihkan
+      return k.indexOf('wirdly_') === 0 || GS_BACKUP_EXTRA_KEYS.indexOf(k) !== -1;
+    }
+
+    function gsPickRestoreFile() {
+      const input = document.getElementById('gs-restoreFileInput');
+      if (!input) return;
+      input.value = '';
+      input.click();
+    }
+
+    function gsHandleRestoreFile(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onerror = () => gsToast('Gagal membaca file');
+      reader.onload = () => {
+        let payload;
+        try { payload = JSON.parse(String(reader.result)); }
+        catch (e) { gsToast('File bukan JSON yang valid'); return; }
+        const d = payload && payload.data;
+        if (!payload || payload.app !== 'wirdly' || payload.type !== 'backup' || !d || typeof d !== 'object' || Array.isArray(d)) {
+          gsToast('File ini bukan cadangan Wirdly');
+          return;
+        }
+        const keys = Object.keys(d).filter(k => gsIsRestorableKey(k) && d[k] !== null && d[k] !== undefined);
+        if (!keys.length) { gsToast('File cadangan tidak berisi data'); return; }
+
+        gsPendingRestore = { data: d, keys: keys };
+        let when = '';
+        try {
+          if (payload.exportedAt) when = new Date(payload.exportedAt).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+        } catch (e) {}
+        document.getElementById('gs-restoreFileName').textContent = file.name;
+        document.getElementById('gs-restoreMeta').textContent = (when ? 'Dibuat ' + when + ' · ' : '') + keys.length + ' kelompok data';
+        document.getElementById('globalRestoreModal').classList.remove('hidden');
+      };
+      reader.readAsText(file);
+    }
+
+    function closeGlobalRestoreModal() {
+      const m = document.getElementById('globalRestoreModal');
+      if (m) m.classList.add('hidden');
+      gsPendingRestore = null;
+    }
+
+    function gsExecuteRestore() {
+      const pending = gsPendingRestore;
+      if (!pending) { closeGlobalRestoreModal(); return; }
+      const prev = {};
+      try {
+        pending.keys.forEach(k => {
+          prev[k] = localStorage.getItem(k);
+          const v = pending.data[k];
+          localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v));
+        });
+      } catch (e) {
+        // Gagal di tengah jalan (mis. penyimpanan penuh): kembalikan data semula
+        Object.keys(prev).forEach(k => {
+          try {
+            if (prev[k] === null) localStorage.removeItem(k); else localStorage.setItem(k, prev[k]);
+          } catch (err) {}
+        });
+        closeGlobalRestoreModal();
+        gsToast('Gagal memulihkan: penyimpanan penuh');
+        return;
+      }
+      closeGlobalRestoreModal();
+      gsToast('Data dipulihkan, memuat ulang…');
+      setTimeout(() => location.reload(), 900);
+    }
+
+    /* ---------- Hapus Sebagian Data: pilih riwayat tertentu untuk dihapus ---------- */
+    let gsPD = { dates: new Set(), wirids: new Set(), notes: new Set() };
+
+    function gsPDDateLabel(key) {
+      try {
+        const parts = String(key).split('-').map(Number);
+        return new Date(parts[0], parts[1] - 1, parts[2]).toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+      } catch (e) { return String(key); }
+    }
+
+    function gsPDCollect() {
+      const logs = (tsState && tsState.historyLogs) || {};
+      const dates = Object.keys(logs).sort().reverse().map(k => ({ key: k, total: (logs[k] && logs[k].total) || 0 }));
+
+      const wirids = [];
+      (tsState.wirids || []).forEach(w => {
+        const c = tsState.counters && tsState.counters[w.id];
+        if (c && ((c.count || 0) > 0 || (c.rounds || 0) > 0 || (c.total || 0) > 0)) {
+          wirids.push({ id: w.id, name: w.name || 'Wirid', count: c.count || 0, rounds: c.rounds || 0, total: c.total || 0 });
+        }
+      });
+
+      const notes = [];
+      if (mtState.quran && Array.isArray(mtState.quran.notes) && mtState.quran.notes.length) {
+        notes.push({ key: 'quran', label: 'Catatan Al-Qur\u2019an', n: mtState.quran.notes.length });
+      }
+      (mtState.books || []).forEach(b => {
+        if (Array.isArray(b.notes) && b.notes.length) {
+          notes.push({ key: 'book:' + b.id, label: 'Catatan: ' + (b.title || 'Buku'), n: b.notes.length });
+        }
+      });
+      return { dates, wirids, notes };
+    }
+
+    function gsPDRender() {
+      const body = document.getElementById('gs-pdBody');
+      if (!body) return;
+      const c = gsPDCollect();
+      const esc = tsEscHtml;
+
+      const row = (kind, value, title, sub, checked) => `
+        <label class="flex items-center gap-3 min-h-[52px] px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200/80 cursor-pointer">
+          <input type="checkbox" ${checked ? 'checked' : ''} data-pd-kind="${kind}" data-pd-value="${esc(value)}" onchange="gsPDToggle(this)"
+            class="w-[18px] h-[18px] shrink-0" style="accent-color:#e11d48;">
+          <span class="min-w-0 flex-1">
+            <span class="block text-[12px] font-extrabold text-slate-800 truncate">${esc(title)}</span>
+            <span class="block text-[10px] text-slate-500 truncate">${esc(sub)}</span>
+          </span>
+        </label>`;
+
+      const chip = (label, fn) => `<button type="button" onclick="${fn}" class="chip-btn px-2.5 h-7 rounded-full border border-slate-300 text-[10px] font-extrabold text-slate-700 bg-white">${label}</button>`;
+
+      const section = (title, hint, chips, rowsHtml, empty) => `
+        <section class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 truncate">${title}</div>
+              <div class="text-[10px] text-slate-400 truncate">${hint}</div>
+            </div>
+            ${empty ? '' : `<div class="flex items-center gap-1.5 shrink-0">${chips}</div>`}
+          </div>
+          ${empty ? `<div class="text-center py-4 text-[11px] text-slate-400 rounded-2xl bg-white border border-dashed border-slate-200">Tidak ada data</div>` : `<div class="flex flex-col gap-2">${rowsHtml}</div>`}
+        </section>`;
+
+      const datesHtml = c.dates.map(d => row('dates', d.key, gsPDDateLabel(d.key), d.total.toLocaleString('id-ID') + 'x dzikir', gsPD.dates.has(d.key))).join('');
+      const wiridHtml = c.wirids.map(w => row('wirids', w.id, w.name, w.total.toLocaleString('id-ID') + ' total \u2022 ' + w.rounds + ' putaran', gsPD.wirids.has(w.id))).join('');
+      const notesHtml = c.notes.map(n => row('notes', n.key, n.label, n.n + ' catatan', gsPD.notes.has(n.key))).join('');
+
+      body.innerHTML =
+        section('Riwayat Harian Dzikir', 'Catatan jumlah dzikir per hari',
+          chip('Lama (>30 hari)', "gsPDSelectOld()") + chip('Semua', "gsPDSelectAll('dates')") + chip('Kosongkan', "gsPDClear('dates')"),
+          datesHtml, c.dates.length === 0) +
+        section('Hitungan Wirid', 'Hitungan, putaran, dan total per wirid (diatur ulang ke 0)',
+          chip('Semua', "gsPDSelectAll('wirids')") + chip('Kosongkan', "gsPDClear('wirids')"),
+          wiridHtml, c.wirids.length === 0) +
+        section('Catatan Bacaan', 'Catatan di Al-Qur\u2019an dan buku',
+          chip('Semua', "gsPDSelectAll('notes')") + chip('Kosongkan', "gsPDClear('notes')"),
+          notesHtml, c.notes.length === 0);
+
+      gsPDUpdateFooter();
+    }
+
+    function gsPDUpdateFooter() {
+      const n = gsPD.dates.size + gsPD.wirids.size + gsPD.notes.size;
+      const sum = document.getElementById('gs-pdSummary');
+      const btn = document.getElementById('gs-pdDeleteBtn');
+      if (sum) sum.textContent = n ? n + ' item dipilih' : 'Belum ada yang dipilih';
+      if (btn) { btn.disabled = n === 0; btn.style.opacity = n ? '1' : '.4'; }
+    }
+
+    function gsPDToggle(el) {
+      const set = gsPD[el.dataset.pdKind];
+      if (!set) return;
+      if (el.checked) set.add(el.dataset.pdValue); else set.delete(el.dataset.pdValue);
+      gsPDUpdateFooter();
+    }
+
+    function gsPDSelectAll(kind) {
+      const c = gsPDCollect();
+      const set = gsPD[kind];
+      if (kind === 'dates') c.dates.forEach(d => set.add(d.key));
+      else if (kind === 'wirids') c.wirids.forEach(w => set.add(w.id));
+      else if (kind === 'notes') c.notes.forEach(n => set.add(n.key));
+      gsPDRender();
+    }
+
+    function gsPDClear(kind) {
+      gsPD[kind].clear();
+      gsPDRender();
+    }
+
+    function gsPDSelectOld() {
+      const limit = new Date();
+      limit.setHours(0, 0, 0, 0);
+      limit.setDate(limit.getDate() - 30);
+      gsPDCollect().dates.forEach(d => {
+        const parts = d.key.split('-').map(Number);
+        const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+        if (!isNaN(dt) && dt < limit) gsPD.dates.add(d.key);
+      });
+      gsPDRender();
+    }
+
+    function openGlobalPartialDelete() {
+      const sheet = document.getElementById('globalPartialDeleteSheet');
+      if (!sheet) return;
+      gsPD = { dates: new Set(), wirids: new Set(), notes: new Set() };
+      gsPDRender();
+      sheet.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        sheet.querySelector('.mt-sheet-backdrop').classList.remove('opacity-0');
+        sheet.querySelector('.mt-sheet-panel').classList.remove('translate-y-full');
+      });
+    }
+
+    function closeGlobalPartialDelete() {
+      const sheet = document.getElementById('globalPartialDeleteSheet');
+      if (!sheet) return;
+      sheet.querySelector('.mt-sheet-backdrop').classList.add('opacity-0');
+      sheet.querySelector('.mt-sheet-panel').classList.add('translate-y-full');
+      setTimeout(() => sheet.classList.add('hidden'), 260);
+    }
+
+    function closeGlobalPartialDeleteModal() {
+      const m = document.getElementById('globalPartialDeleteModal');
+      if (m) m.classList.add('hidden');
+    }
+
+    function gsPDAskConfirm() {
+      const c = gsPDCollect();
+      const lines = [];
+      if (gsPD.dates.size) lines.push(gsPD.dates.size + ' hari riwayat dzikir');
+      if (gsPD.wirids.size) lines.push('Hitungan ' + gsPD.wirids.size + ' wirid');
+      if (gsPD.notes.size) {
+        let total = 0;
+        c.notes.forEach(n => { if (gsPD.notes.has(n.key)) total += n.n; });
+        lines.push(total + ' catatan bacaan (' + gsPD.notes.size + ' sumber)');
+      }
+      if (!lines.length) return;
+      document.getElementById('gs-pdConfirmList').innerHTML = lines.map(l => '<p>\u2022 ' + tsEscHtml(l) + '</p>').join('');
+      document.getElementById('globalPartialDeleteModal').classList.remove('hidden');
+    }
+
+    function gsPDExecute() {
+      try {
+        gsPD.dates.forEach(k => {
+          if (tsState.historyLogs) delete tsState.historyLogs[k];
+          if (tsState.selectedChartDate === k) tsState.selectedChartDate = null;
+        });
+        gsPD.wirids.forEach(id => { tsState.counters[id] = { count: 0, rounds: 0, total: 0 }; });
+        gsPD.notes.forEach(k => {
+          if (k === 'quran') { if (mtState.quran) mtState.quran.notes = []; }
+          else if (k.indexOf('book:') === 0) {
+            const b = (mtState.books || []).find(x => x.id === k.slice(5));
+            if (b) b.notes = [];
+          }
+        });
+        if (gsPD.dates.size || gsPD.wirids.size) tsSaveState();
+        if (gsPD.notes.size) mtSaveState();
+      } catch (e) {
+        closeGlobalPartialDeleteModal();
+        gsToast('Gagal menghapus data');
+        return;
+      }
+      closeGlobalPartialDeleteModal();
+      closeGlobalPartialDelete();
+      gsToast('Data terpilih dihapus, memuat ulang\u2026');
+      setTimeout(() => location.reload(), 900);
     }
 
     function openGlobalFactoryResetModal() {
@@ -6327,7 +7235,7 @@
             <div class="text-[11px] text-slate-400 mt-0.5">Jaga streak tetap aman saat jeda</div>
           </div>
           <button onclick="mtTogglePauseMode()" role="switch" aria-checked="${on}" aria-label="Mode Jeda Haid / Berhalangan"
-            class="relative w-12 h-7 rounded-full shrink-0 transition" style="background-color:${on ? c.theme.accent : '#CBD5E1'}">
+            class="relative w-12 h-7 rounded-full shrink-0 transition" style="background-color:${on ? c.theme.accent : 'var(--theme-surface-3)'}">
             <span class="absolute top-0.5 w-6 h-6 rounded-full bg-white shadow transition-all" style="left:${on ? '22px' : '2px'}"></span>
           </button>
         </section>`;
@@ -6640,9 +7548,17 @@
         dockStyle: 'pill',
         dockSize: 'medium',
         dockLayout: 'center_fab',
-        showWiridBanner: false,
+        showWiridBanner: true,
         showStatsRow: true,
         showStopwatch: true,
+        showRounds: true,
+        showTotalStopwatch: true,
+        dockShowPlus: true,
+        dockShowMinus: true,
+        dockShowWirid: true,
+        dockShowHistory: true,
+        dockShowReset: true,
+        dockShowMenu: true,
         stopwatchSize: 'medium',
         tapFreeScreen: true,
         hapticMode: 'medium',
@@ -6903,7 +7819,7 @@
       const swDisplay = document.getElementById('ts-swDisplay');
       const btnSwToggle = document.getElementById('ts-btnSwToggle');
       const btnSwReset = document.getElementById('ts-btnSwReset');
-      swPill.classList.toggle('hidden', !s.showStopwatch);
+      swPill.classList.toggle('hidden', s.showTotalStopwatch === false);
 
       swPill.classList.remove('px-1.5', 'py-1', 'gap-1', 'px-2', 'py-1.5', 'gap-2', 'px-3', 'py-2', 'gap-3');
       swDisplay.classList.remove('text-[11px]', 'text-xs', 'text-sm');
@@ -6936,8 +7852,10 @@
       document.getElementById('ts-cardLatinPreview').classList.toggle('hidden', !s.showWiridBanner);
       document.getElementById('ts-vertArabicPreview').classList.toggle('hidden', !s.showWiridBanner);
 
-      document.getElementById('ts-statsIndicatorRow').classList.toggle('hidden', !s.showStatsRow);
-      document.getElementById('ts-statsIndicatorRow').classList.toggle('flex', s.showStatsRow);
+      document.getElementById('ts-statsIndicatorRow').classList.remove('hidden');
+      document.getElementById('ts-statsIndicatorRow').classList.add('flex');
+      document.getElementById('ts-statRoundsWrap').classList.toggle('hidden', s.showRounds === false);
+      document.getElementById('ts-statTotalWrap').classList.toggle('hidden', s.showTotalStopwatch === false);
     }
 
     function tsApplyGlobalIcons() {
@@ -7045,6 +7963,23 @@
         dock.innerHTML = '';
         secBtns.forEach(b => dock.appendChild(b));
         wrapper.append(dock, plusBtn);
+      }
+
+      /* Tombol Custom di Dock: sembunyikan tombol yang dinonaktifkan (elemen tetap di DOM) */
+      const resetBtn = document.getElementById('ts-dockBtnReset');
+      if (resetBtn) resetBtn.classList.toggle('hidden', s.dockShowReset === false);
+      secBtns[1].classList.toggle('hidden', s.dockShowHistory === false);
+      secBtns[2].classList.toggle('hidden', s.dockShowWirid === false);
+      secBtns[4].classList.toggle('hidden', s.dockShowMinus === false);
+      plusBtn.classList.toggle('hidden', s.dockShowPlus === false);
+      const menuBtn = document.getElementById('ts-btnUnifiedTrigger');
+      if (menuBtn) {
+        const hideMenu = s.dockShowMenu === false;
+        menuBtn.classList.toggle('invisible', hideMenu);
+        menuBtn.classList.toggle('pointer-events-none', hideMenu);
+        menuBtn.setAttribute('aria-hidden', hideMenu ? 'true' : 'false');
+        menuBtn.tabIndex = hideMenu ? -1 : 0;
+        if (hideMenu && typeof tsCloseQuickPopover === 'function') tsCloseQuickPopover();
       }
     }
 
@@ -7211,16 +8146,24 @@
     }
 
     function tsTriggerCelebrationEffects(event) {
+      /* Perayaan SELALU spawn dari tengah elemen lingkaran/kartu tasbih,
+         BUKAN dari titik ketukan (clientX/clientY). Animasi Ketuk dipisah:
+         ia memakai clientX/clientY sendiri lewat listener global. */
+      const originEl = tsGetActiveDisplayElement();
+      gsPauseTapAnimation(GS_TAP_PAUSE_MS); /* Animasi Ketuk berhenti 600ms, lalu otomatis jalan lagi */
       let x = null;
       let y = null;
-      if (event && typeof event.clientX === 'number' && event.clientX > 0) {
-        x = event.clientX;
-        y = event.clientY;
+      if (originEl) {
+        const rect = originEl.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          x = rect.left + rect.width / 2;
+          y = rect.top + rect.height / 2;
+        }
       }
       triggerUnifiedTargetCelebration({
         x,
         y,
-        originEl: tsGetActiveDisplayElement(),
+        originEl,
         badgeEl: document.getElementById('ts-activeWiridChip')
       });
     }
@@ -7828,7 +8771,7 @@
           btn.classList.add('shadow-2xs');
         } else {
           btn.style.backgroundColor = 'transparent';
-          btn.style.color = '#475569';
+          btn.style.color = 'var(--theme-muted)';
           btn.classList.remove('shadow-2xs');
         }
       });
@@ -7839,7 +8782,7 @@
           dot.classList.remove('w-2');
           dot.classList.add('w-5');
         } else {
-          dot.style.backgroundColor = '#CBD5E1';
+          dot.style.backgroundColor = 'var(--theme-surface-3)';
           dot.classList.remove('w-5');
           dot.classList.add('w-2');
         }
@@ -7873,8 +8816,7 @@
         { id: 'squircle', label: 'Squircle' },
         { id: 'capsule', label: 'Kapsul' },
         { id: 'octagon', label: 'Oktagon' },
-        { id: 'dome', label: 'Kubah' },
-        { id: 'number', label: 'Tanpa Bingkai' }
+        { id: 'dome', label: 'Kubah' }
       ];
 
       const dockStyles = [
@@ -7891,10 +8833,9 @@
       ];
 
       const dockLayouts = [
-        { id: 'right_fab', label: 'FAB Kanan' },
-        { id: 'center_fab', label: 'FAB Tengah' },
-        { id: 'left_fab', label: 'FAB Kiri' },
-        { id: 'compact_single', label: 'Ringkas' }
+        { id: 'right_fab', label: 'Tombol + di Kanan' },
+        { id: 'left_fab', label: 'Tombol + di Kiri' },
+        { id: 'center_fab', label: 'Tombol + di Tengah' }
       ];
 
       const hapticOptions = [
@@ -7927,8 +8868,9 @@
               <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-slate-100 text-slate-600">1 / 2</span>
             </div>
 
-            <div class="space-y-2">
-              <div class="text-[11px] font-bold text-slate-700">Gaya Tampilan Tasbih</div>
+            <!-- GRUP A: GAYA TASBIH -->
+            <div class="space-y-2.5">
+              <div class="text-xs font-extrabold text-slate-900">A. Gaya Tasbih</div>
               <div class="grid grid-cols-2 gap-1.5">
                 ${displayStyles.map(ds => {
                   const active = s.displayStyle === ds.id;
@@ -7942,28 +8884,30 @@
                   `;
                 }).join('')}
               </div>
-
-              ${s.displayStyle === 'orb' ? `
-                <div class="pt-1.5">
-                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Bentuk Bingkai Orb</div>
-                  <div class="grid grid-cols-3 gap-1.5">
-                    ${orbShapes.map(sh => {
-                      const active = s.orbShape === sh.id;
-                      return `
-                        <button type="button" onclick="tsSetOrbShape('${sh.id}')"
-                          style="${active ? `background-color:${accent};color:${contrast};border-color:${accent};` : ''}"
-                          class="chip-btn chip-sm py-1.5 px-2 rounded-xl border text-[11px] font-bold transition ${active ? 'shadow-2xs' : 'bg-slate-50 border-slate-200 text-slate-600'}">
-                          ${sh.label}
-                        </button>
-                      `;
-                    }).join('')}
-                  </div>
-                </div>
-              ` : ''}
             </div>
 
-            <div class="pt-2 border-t border-slate-100 space-y-2.5">
-              <div class="text-[11px] font-bold text-slate-700">Bentuk, Ukuran & Posisi Dock</div>
+            ${s.displayStyle === 'orb' ? `
+              <!-- GRUP B: BENTUK ORB -->
+              <div class="pt-4 border-t border-slate-100 space-y-2.5">
+                <div class="text-xs font-extrabold text-slate-900">B. Bentuk Orb</div>
+                <div class="grid grid-cols-3 gap-1.5">
+                  ${orbShapes.map(sh => {
+                    const active = s.orbShape === sh.id;
+                    return `
+                      <button type="button" onclick="tsSetOrbShape('${sh.id}')"
+                        style="${active ? `background-color:${accent};color:${contrast};border-color:${accent};` : ''}"
+                        class="chip-btn chip-sm py-1.5 px-2 rounded-xl border text-[11px] font-bold transition ${active ? 'shadow-2xs' : 'bg-slate-50 border-slate-200 text-slate-600'}">
+                        ${sh.label}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- GRUP C: DOCK & TOMBOL + -->
+            <div class="pt-4 border-t border-slate-100 space-y-2.5">
+              <div class="text-xs font-extrabold text-slate-900">C. Dock & Tombol +</div>
               <div class="grid grid-cols-2 gap-1.5">
                 ${dockStyles.map(ds => {
                   const active = s.dockStyle === ds.id;
@@ -7987,40 +8931,53 @@
                   const active = s.dockLayout === ly.id;
                   return `<button type="button" onclick="tsSetDockLayout('${ly.id}')"
                     style="${active ? `border-color:${accent};background-color:${accentTint};` : ''}"
-                    class="chip-btn chip-sm py-1.5 px-2.5 rounded-xl border text-[11px] font-bold transition ${active ? 'border-2 text-slate-900' : 'bg-slate-50 border-slate-200 text-slate-600'}">${ly.label}</button>`;
+                    class="chip-btn chip-sm ${ly.id === 'center_fab' ? 'col-span-2 w-full' : ''} py-1.5 px-2.5 rounded-xl border text-[11px] font-bold transition ${active ? 'border-2 text-slate-900' : 'bg-slate-50 border-slate-200 text-slate-600'}">${ly.label}</button>`;
                 }).join('')}
+              </div>
+
+              <div class="pt-2 space-y-2">
+                <div class="text-[11px] font-bold text-slate-700">Tombol Custom di Dock</div>
+                <label class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70 cursor-pointer">
+                  <span class="font-bold text-[11px] text-slate-700">Tampilkan Tombol +</span>
+                  <input type="checkbox" ${s.dockShowPlus !== false ? 'checked' : ''} onchange="tsToggleDockBtn('dockShowPlus')" class="w-4 h-4 rounded accent-slate-800" />
+                </label>
+                <label class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70 cursor-pointer">
+                  <span class="font-bold text-[11px] text-slate-700">Tampilkan Tombol -</span>
+                  <input type="checkbox" ${s.dockShowMinus !== false ? 'checked' : ''} onchange="tsToggleDockBtn('dockShowMinus')" class="w-4 h-4 rounded accent-slate-800" />
+                </label>
+                <label class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70 cursor-pointer">
+                  <span class="font-bold text-[11px] text-slate-700">Tampilkan Daftar Bacaan Wirid</span>
+                  <input type="checkbox" ${s.dockShowWirid !== false ? 'checked' : ''} onchange="tsToggleDockBtn('dockShowWirid')" class="w-4 h-4 rounded accent-slate-800" />
+                </label>
+                <label class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70 cursor-pointer">
+                  <span class="font-bold text-[11px] text-slate-700">Tampilkan Riwayat & Progress Dzikir</span>
+                  <input type="checkbox" ${s.dockShowHistory !== false ? 'checked' : ''} onchange="tsToggleDockBtn('dockShowHistory')" class="w-4 h-4 rounded accent-slate-800" />
+                </label>
+                <label class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70 cursor-pointer">
+                  <span class="font-bold text-[11px] text-slate-700">Tampilkan Tombol Reset</span>
+                  <input type="checkbox" ${s.dockShowReset !== false ? 'checked' : ''} onchange="tsToggleDockBtn('dockShowReset')" class="w-4 h-4 rounded accent-slate-800" />
+                </label>
               </div>
             </div>
 
             <div class="pt-2 border-t border-slate-100 space-y-2">
               <div class="text-[11px] font-bold text-slate-700">Elemen Layar Tasbih</div>
               <label class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70 cursor-pointer">
+                <span class="font-bold text-[11px] text-slate-700">Tampilkan Tombol Menu</span>
+                <input type="checkbox" ${s.dockShowMenu !== false ? 'checked' : ''} onchange="tsToggleDockBtn('dockShowMenu')" class="w-4 h-4 rounded accent-slate-800" />
+              </label>
+              <label class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70 cursor-pointer">
                 <span class="font-bold text-[11px] text-slate-700">Tampilkan Kartu Bacaan Wirid</span>
-                <input type="checkbox" ${s.showWiridBanner ? 'checked' : ''} onchange="tsToggleSettingBool('showWiridBanner')" class="w-4 h-4 rounded accent-slate-800" />
+                <input type="checkbox" ${s.showWiridBanner !== false ? 'checked' : ''} onchange="tsToggleSettingBool('showWiridBanner')" class="w-4 h-4 rounded accent-slate-800" />
               </label>
               <label class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70 cursor-pointer">
-                <span class="font-bold text-[11px] text-slate-700">Tampilkan Indikator Rounds & Total</span>
-                <input type="checkbox" ${s.showStatsRow ? 'checked' : ''} onchange="tsToggleSettingBool('showStatsRow')" class="w-4 h-4 rounded accent-slate-800" />
+                <span class="font-bold text-[11px] text-slate-700">Tampilkan Round</span>
+                <input type="checkbox" ${s.showRounds !== false ? 'checked' : ''} onchange="tsToggleSettingBool('showRounds')" class="w-4 h-4 rounded accent-slate-800" />
               </label>
               <label class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70 cursor-pointer">
-                <span class="font-bold text-[11px] text-slate-700">Tampilkan Stopwatch Atas</span>
-                <input type="checkbox" ${s.showStopwatch ? 'checked' : ''} onchange="tsToggleSettingBool('showStopwatch')" class="w-4 h-4 rounded accent-slate-800" />
+                <span class="font-bold text-[11px] text-slate-700">Tampilkan Total & Stopwatch</span>
+                <input type="checkbox" ${s.showTotalStopwatch !== false ? 'checked' : ''} onchange="tsToggleSettingBool('showTotalStopwatch')" class="w-4 h-4 rounded accent-slate-800" />
               </label>
-
-              ${s.showStopwatch ? `
-                <div class="flex items-center justify-between px-3 py-2 rounded-2xl bg-slate-50 border border-slate-200/70">
-                  <span class="font-bold text-[11px] text-slate-600">Ukuran Stopwatch</span>
-                  <div class="flex gap-1">
-                    ${['small', 'medium', 'large'].map(sz => {
-                      const active = s.stopwatchSize === sz;
-                      const lbl = sz === 'small' ? 'Kecil' : sz === 'medium' ? 'Sedang' : 'Besar';
-                      return `<button type="button" onclick="tsSetStopwatchSize('${sz}')"
-                        style="${active ? `background-color:${accent};color:${contrast};` : ''}"
-                        class="chip-btn chip-xs px-2.5 py-1 rounded-full text-[10px] font-bold transition ${active ? '' : 'bg-white border border-slate-200 text-slate-600'}">${lbl}</button>`;
-                    }).join('')}
-                  </div>
-                </div>
-              ` : ''}
             </div>
           </div>
         </div>
@@ -8139,6 +9096,13 @@
 
     function tsSetDockLayout(layout) {
       tsState.settings.dockLayout = layout;
+      tsSaveState();
+      tsApplyDockLayout();
+      tsRenderSettingsModalBody();
+    }
+
+    function tsToggleDockBtn(key) {
+      tsState.settings[key] = tsState.settings[key] === false;
       tsSaveState();
       tsApplyDockLayout();
       tsRenderSettingsModalBody();
