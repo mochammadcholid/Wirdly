@@ -622,6 +622,115 @@
     .ts-dock-sec-btn, .ts-stab-pill { transition: transform .18s var(--ux-ease), background-color .2s ease, color .2s ease; }
     #globalBottomNavBar { bottom: max(1rem, calc(env(safe-area-inset-bottom, 0px) + .5rem)); }
 
+    /* =========================================================================
+       GAYA DOCK ATAS & BAWAH — html[data-dock="A|B|C|D"]
+       A Kapsul seragam (bawaan) · B Dock ikon, label hanya di tab aktif
+       C Bar penuh menempel di tepi · D Kotak membulat, tab aktif lembut
+       ========================================================================= */
+    #globalDockRow .dk-set-label { display: none; }
+    html[data-dock="B"] #globalStudioAccentDot, html[data-dock="C"] #globalStudioAccentDot { display: none; }
+
+    /* ---- B · Dock ikon ---- */
+    html[data-dock="B"] #globalDockRow {
+      width: fit-content; max-width: 100%; margin-inline: auto; padding: 6px; gap: 2px;
+      pointer-events: auto; background: var(--m3-surface-high); border: 1px solid var(--m3-outline-variant);
+      border-radius: 9999px; box-shadow: var(--ux-sh-2, 0 4px 14px rgba(0,0,0,.12));
+      backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
+    }
+    html[data-dock="B"] #m3BottomFloatingToolbar {
+      background: transparent !important; border: 0 !important; box-shadow: none !important;
+      backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+      padding: 0 !important; flex: 0 0 auto !important; gap: 2px !important;
+    }
+    html[data-dock="B"] #globalBtnStudioSettings {
+      background: transparent !important; border: 0 !important; box-shadow: none !important;
+      backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+      width: 40px !important; height: 40px !important;
+    }
+    html[data-dock="B"] [data-dk-tab] { flex: 0 0 auto !important; }
+    html[data-dock="B"] [data-dk-tab]:not([data-on="1"]) { width: 40px; padding: 0 !important; }
+    html[data-dock="B"] [data-dk-tab]:not([data-on="1"]) .dk-label { display: none; }
+    html[data-dock="B"] #mt-hdr-row { justify-content: flex-start; }
+    html[data-dock="B"] #mt-hdr-tabs { flex: 0 0 auto !important; margin-right: auto; gap: 2px; }
+    html[data-dock="B"] #mt-cal-chip { width: 44px; padding: 0 !important; justify-content: center; }
+    html[data-dock="B"] #mt-cal-chip .dk-label { display: none; }
+    html[data-dock="B"] #mt-fab-add-book { border-radius: 9999px !important; }
+
+    /* ---- C · Bar penuh menempel di tepi ---- */
+    html[data-dock="C"] #globalBottomNavBar { bottom: 0 !important; padding: 0 !important; }
+    html[data-dock="C"] #globalDockRow {
+      max-width: none; width: 100%; gap: 0; align-items: stretch; justify-content: space-around;
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); pointer-events: auto;
+      background: var(--m3-surface-high); border-top: 1px solid var(--m3-outline-variant);
+      backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
+    }
+    html[data-dock="C"] #m3BottomFloatingToolbar { display: contents !important; }
+    html[data-dock="C"] #globalDockRow [data-dk-tab], html[data-dock="C"] #globalBtnStudioSettings {
+      flex: 1 1 0 !important; width: auto !important; height: auto !important; min-height: 48px; min-width: 0;
+      flex-direction: column; gap: 2px !important; padding: 6px 4px !important; border-radius: 12px !important;
+      background: transparent !important; border: 0 !important; box-shadow: none !important;
+      backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+      color: var(--theme-muted) !important; font-size: 11.5px; font-weight: 600;
+    }
+    html[data-dock="C"] #globalDockRow [data-dk-tab][data-on="1"] { color: var(--dk-ac, var(--accent)) !important; font-weight: 800; }
+    html[data-dock="C"] #globalBtnStudioSettings .dk-set-label { display: block; }
+    html[data-dock="C"] #mt-hdr {
+      top: 0 !important; margin-inline: -1rem; padding: 0 !important;
+      background: var(--m3-surface-high); border-bottom: 1px solid var(--m3-outline-variant);
+      backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
+    }
+    html[data-dock="C"] #mt-hdr-row { padding: 0 1rem; gap: 2px; align-items: stretch; }
+    html[data-dock="C"] #mt-hdr-tabs {
+      background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+      backdrop-filter: none !important; -webkit-backdrop-filter: none !important; padding: 0 !important; gap: 4px; flex: 1 1 auto;
+      justify-content: flex-start;
+    }
+    html[data-dock="C"] #mt-hdr-tabs [data-dk-tab] {
+      flex: 0 0 auto !important; height: 46px !important; padding: 0 12px !important; border-radius: 0 !important;
+      background: transparent !important; box-shadow: none !important; color: var(--theme-muted) !important;
+      border-bottom: 2px solid transparent;
+    }
+    html[data-dock="C"] #mt-hdr-tabs [data-dk-tab][data-on="1"] { color: var(--theme-text) !important; border-bottom-color: var(--dk-ac, var(--accent)); }
+    html[data-dock="C"] #mt-hdr-tabs [data-dk-tab] > span:first-child { display: none; }
+    html[data-dock="C"] #mt-cal-chip, html[data-dock="C"] #mt-fab-add-book {
+      background: transparent !important; border: 0 !important; box-shadow: none !important;
+      backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+      width: 44px; height: 46px; padding: 0 !important; border-radius: 0 !important; justify-content: center;
+    }
+    html[data-dock="C"] #mt-cal-chip .dk-label { display: none; }
+    html[data-dock="C"] #mt-active-book-bar { padding: 0 1rem 8px; }
+    @media (max-width: 380px) { html[data-dock="C"] #mt-hdr { margin-inline: -.75rem; } }
+
+    /* ---- D · Kotak membulat, tab aktif lembut ---- */
+    html[data-dock="D"] #m3BottomFloatingToolbar, html[data-dock="D"] #mt-hdr-tabs { border-radius: 18px !important; }
+    html[data-dock="D"] #globalBtnStudioSettings, html[data-dock="D"] #mt-cal-chip, html[data-dock="D"] #mt-fab-add-book { border-radius: 16px !important; }
+    html[data-dock="D"] [data-dk-tab] { border-radius: 14px !important; }
+    html[data-dock="D"] [data-dk-tab][data-on="1"] {
+      background: color-mix(in srgb, var(--dk-ac, var(--accent)) 22%, transparent) !important;
+      color: var(--theme-text) !important; box-shadow: none !important;
+    }
+
+    /* ---- Ukuran Dock Atas & Bawah — html[data-dock-top|data-dock-bottom = S|M|L] ---- */
+    html[data-dock-top="S"] { --dkt-tab: 30px; --dkt-btn: 36px; --dkt-fs: 11px; --dkt-ic: .85; }
+    html[data-dock-top="L"] { --dkt-tab: 44px; --dkt-btn: 52px; --dkt-fs: 14px; --dkt-ic: 1.2; }
+    html[data-dock-bottom="S"] { --dkb-tab: 34px; --dkb-btn: 44px; --dkb-fs: 11px; --dkb-ic: .9; }
+    html[data-dock-bottom="L"] { --dkb-tab: 48px; --dkb-btn: 60px; --dkb-fs: 14px; --dkb-ic: 1.2; }
+    html:is([data-dock-top="S"],[data-dock-top="L"]):not([data-dock="C"]) #mt-hdr [data-dk-tab] { height: var(--dkt-tab) !important; font-size: var(--dkt-fs) !important; }
+    html:is([data-dock-top="S"],[data-dock-top="L"]):not([data-dock="C"]) #mt-cal-chip { height: var(--dkt-btn) !important; font-size: var(--dkt-fs) !important; }
+    html:is([data-dock-top="S"],[data-dock-top="L"]):not([data-dock="C"]) #mt-fab-add-book { width: var(--dkt-btn) !important; height: var(--dkt-btn) !important; }
+    html:is([data-dock-top="S"],[data-dock-top="L"])[data-dock="B"] #mt-cal-chip { width: var(--dkt-btn) !important; }
+    html:is([data-dock-top="S"],[data-dock-top="L"]) #mt-hdr [data-mt-pack-icon] { zoom: var(--dkt-ic); }
+    html[data-dock="C"]:is([data-dock-top="S"],[data-dock-top="L"]) #mt-hdr-tabs [data-dk-tab],
+    html[data-dock="C"]:is([data-dock-top="S"],[data-dock-top="L"]) #mt-cal-chip,
+    html[data-dock="C"]:is([data-dock-top="S"],[data-dock-top="L"]) #mt-fab-add-book { height: calc(var(--dkt-tab) + 10px) !important; font-size: var(--dkt-fs) !important; }
+    html:is([data-dock-bottom="S"],[data-dock-bottom="L"]):not([data-dock="C"]) #globalDockRow [data-dk-tab] { height: var(--dkb-tab) !important; font-size: var(--dkb-fs) !important; }
+    html:is([data-dock-bottom="S"],[data-dock-bottom="L"]):not([data-dock="C"]) #globalBtnStudioSettings { width: var(--dkb-btn) !important; height: var(--dkb-btn) !important; }
+    html:is([data-dock-bottom="S"],[data-dock-bottom="L"])[data-dock="B"] #globalDockRow [data-dk-tab]:not([data-on="1"]) { width: var(--dkb-tab) !important; }
+    html:is([data-dock-bottom="S"],[data-dock-bottom="L"])[data-dock="B"] #globalBtnStudioSettings { width: var(--dkb-tab) !important; height: var(--dkb-tab) !important; }
+    html:is([data-dock-bottom="S"],[data-dock-bottom="L"]) #globalDockRow :is([id^="globalTabIcon"], #globalStudioGearIcon) { zoom: var(--dkb-ic); }
+    html[data-dock="C"]:is([data-dock-bottom="S"],[data-dock-bottom="L"]) #globalDockRow [data-dk-tab],
+    html[data-dock="C"]:is([data-dock-bottom="S"],[data-dock-bottom="L"]) #globalBtnStudioSettings { min-height: calc(var(--dkb-tab) + 8px) !important; font-size: var(--dkb-fs) !important; }
+
     /* Dock disembunyikan otomatis saat ada bottom sheet / modal / overlay terbuka */
     #globalBottomNavBar { transition: all .3s ease !important; }
     .dock-hidden,
@@ -675,7 +784,7 @@
     /* Sketch icon labels */
     .sk-lbl { display: inline-flex; align-items: center; justify-content: center; gap: 8px; line-height: 1; max-width: 100%; }
     .sk-lbl > span { line-height: 1.15; text-align: center; min-width: 0; }
-    .sk-ico { width: 18px; height: 18px; flex: none; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .sk-ico { width: 18px; height: 18px; flex: none; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
     /* Chip / pill buttons (Pengaturan, Tasbih, Tilawah): ikon + teks rata tengah, tinggi seragam */
     button.chip-btn, button.gs-tab-btn, button.ts-stab-pill,
@@ -747,101 +856,86 @@
     body #globalStudioAccentDot { --tw-ring-color: var(--m3-surface-high); }
 
     /* =========================================================================
-       GAYA KARTU (SURFACE) — html[data-surface]: plain | polkadot | glass | sticker
+       GAYA KARTU (SURFACE) — html[data-surface]:
+       none | plain | tint | outline | paper | cloud | polaroid | ticket | aurora
        Berlaku ke semua kartu (.mt-app-card dan .surface). Polos = tampilan bawaan.
+       Emoji kartu (maks. 4) tampil di semua gaya lewat html[data-sf-emo].
        ========================================================================= */
-    html[data-surface="polkadot"] :is(.mt-app-card, .surface),
-    html[data-surface="glass"] :is(.mt-app-card, .surface),
-    html[data-surface="sticker"] :is(.mt-app-card, .surface) { position: relative; }
-
-    /* 2. Polkadot Lucu — warna dari tema aktif (--accent / --mt-card-bg) */
-    html[data-surface="polkadot"] :is(.mt-app-card, .surface) {
-      background-color: color-mix(in srgb, var(--accent) 12%, var(--mt-card-bg));
-      background-image: radial-gradient(circle at 6px 6px, color-mix(in srgb, var(--accent) 34%, transparent) 2px, transparent 2.6px);
-      background-size: 16px 16px;
+    html[data-surface="none"] :is(.mt-app-card, .surface, #ts-tasbihCardButton, #ts-tasbihVerticalButton) {
+      background: transparent; border: 0; border-radius: 0; box-shadow: none;
+      border-bottom: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+      -webkit-backdrop-filter: none; backdrop-filter: none;
+    }
+    html[data-surface="tint"] :is(.mt-app-card, .surface, #ts-tasbihCardButton, #ts-tasbihVerticalButton) {
+      background-color: color-mix(in srgb, var(--accent) 10%, var(--mt-card-bg));
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+      box-shadow: none;
+    }
+    html[data-surface="outline"] :is(.mt-app-card, .surface, #ts-tasbihCardButton, #ts-tasbihVerticalButton) {
+      background: transparent; border: 1.5px solid var(--accent); box-shadow: none;
+    }
+    html[data-surface="paper"] :is(.mt-app-card, .surface, #ts-tasbihCardButton, #ts-tasbihVerticalButton) {
+      background-color: color-mix(in srgb, #C9A253 14%, var(--mt-card-bg));
+      border: 1px solid color-mix(in srgb, #C9A253 38%, transparent);
+      box-shadow: none;
+    }
+    html[data-surface="cloud"] :is(.mt-app-card, .surface, #ts-tasbihCardButton, #ts-tasbihVerticalButton) {
+      background-color: color-mix(in srgb, var(--accent) 8%, var(--mt-card-bg));
       border: 3px solid var(--mt-card-bg);
-      box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--accent) 40%, transparent);
+      border-radius: max(var(--ui-card-radius), 30px);
+      box-shadow: 0 6px 0 color-mix(in srgb, var(--accent) 28%, transparent);
     }
+    html[data-surface="polaroid"] :is(.mt-app-card, .surface, #ts-tasbihCardButton, #ts-tasbihVerticalButton) {
+      background-color: color-mix(in srgb, var(--accent) 6%, var(--mt-card-bg));
+      border: 6px solid var(--mt-card-bg); border-bottom-width: 14px;
+      border-radius: 6px;
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent), 0 8px 16px -6px rgba(0, 0, 0, .25);
+    }
+    html[data-surface="polaroid"] :is(.mt-app-card, .surface, #ts-tasbihCardButton, #ts-tasbihVerticalButton):nth-child(odd) { rotate: -.5deg; }
+    html[data-surface="polaroid"] :is(.mt-app-card, .surface, #ts-tasbihCardButton, #ts-tasbihVerticalButton):nth-child(even) { rotate: .5deg; }
+    html[data-surface="ticket"] :is(.mt-app-card, .surface, #ts-tasbihCardButton, #ts-tasbihVerticalButton) {
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+      border-radius: 14px; box-shadow: none;
+      -webkit-mask: radial-gradient(circle 9px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+      mask: radial-gradient(circle 9px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+    }
+    html[data-surface="aurora"] :is(.mt-app-card, .surface, #ts-tasbihCardButton, #ts-tasbihVerticalButton) {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 18%, var(--mt-card-bg)), color-mix(in srgb, #F2C46D 14%, var(--mt-card-bg)) 50%, color-mix(in srgb, #7FB2FF 16%, var(--mt-card-bg)));
+      border: 2px solid color-mix(in srgb, var(--mt-card-bg) 80%, transparent);
+      box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+    /* Emoji kartu: sampai 4 emoji, 2 di kanan atas dan 2 di kiri bawah */
+    html[data-sf-emo="1"] :is(.mt-app-card, .surface, #ts-tasbihCardButton, #ts-tasbihVerticalButton, #ts-tasbihOrbButton) { position: relative; }
+    html[data-sf-emo="1"] :is(.mt-app-card, .surface, #ts-tasbihCardButton, #ts-tasbihVerticalButton, #ts-tasbihOrbButton)::before {
+      content: var(--sf-emo-a, ""); position: absolute; top: 5px; right: 12px;
+      font-size: 14px; line-height: 1; letter-spacing: 2px; pointer-events: none; z-index: 2;
+    }
+    html[data-sf-emo="1"] :is(.mt-app-card, .surface, #ts-tasbihCardButton, #ts-tasbihVerticalButton, #ts-tasbihOrbButton)::after {
+      content: var(--sf-emo-b, ""); position: absolute; bottom: 5px; left: 12px;
+      font-size: 13px; line-height: 1; letter-spacing: 2px; pointer-events: none; z-index: 2;
+    }
+    html[data-sf-emo="1"] #ts-tasbihOrbButton::before { top: 11%; right: 17%; font-size: 18px; }
+    html[data-sf-emo="1"] #ts-tasbihOrbButton::after { bottom: 11%; left: 17%; font-size: 16px; }
 
-    /* 3. Kaca / Glass */
-    html[data-surface="glass"] :is(.mt-app-card, .surface) {
-      background-color: color-mix(in srgb, var(--mt-card-bg) 55%, transparent);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
-      backdrop-filter: blur(14px) saturate(160%);
-      border: 1.5px solid color-mix(in srgb, var(--accent) 38%, transparent);
-      box-shadow: 0 8px 24px -10px color-mix(in srgb, var(--accent) 35%, transparent), inset 0 1px 0 color-mix(in srgb, var(--mt-card-bg) 70%, transparent);
-    }
-    html[data-surface="glass"] :is(.mt-app-card, .surface)::after {
-      content: "\2605"; position: absolute; top: 6px; right: 10px;
-      font-size: 11px; line-height: 1; color: color-mix(in srgb, var(--accent) 65%, transparent);
-      text-shadow: 0 0 6px color-mix(in srgb, var(--accent) 55%, transparent);
-      pointer-events: none;
-    }
-    html[data-surface="glass"] :is(.mt-app-card, .surface)::before {
-      content: "\2726"; position: absolute; top: 15px; right: 24px;
-      font-size: 7px; line-height: 1; color: color-mix(in srgb, var(--accent) 40%, transparent); pointer-events: none;
-    }
+    /* Tasbih: bulatan hitungan (bentuk tetap) dan pil (stopwatch, chip wirid, dock) ikut gaya kartu,
+       tanpa mengubah radius, mask, atau rotasi supaya bentuknya tidak rusak */
+    html[data-surface="none"] #ts-tasbihOrbButton:not(.ts-shape-number) { background: transparent; border-color: transparent; box-shadow: none; }
+    html[data-surface="tint"] #ts-tasbihOrbButton:not(.ts-shape-number) { background: color-mix(in srgb, var(--accent) 10%, var(--mt-card-bg)); border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent); box-shadow: none; }
+    html[data-surface="outline"] #ts-tasbihOrbButton:not(.ts-shape-number) { background: transparent; border: 1.5px solid var(--accent); box-shadow: none; }
+    html[data-surface="paper"] #ts-tasbihOrbButton:not(.ts-shape-number) { background: color-mix(in srgb, #C9A253 14%, var(--mt-card-bg)); border: 1px solid color-mix(in srgb, #C9A253 38%, transparent); box-shadow: none; }
+    html[data-surface="cloud"] #ts-tasbihOrbButton:not(.ts-shape-number) { background: color-mix(in srgb, var(--accent) 8%, var(--mt-card-bg)); border: 3px solid var(--mt-card-bg); box-shadow: 0 6px 0 color-mix(in srgb, var(--accent) 28%, transparent); }
+    html[data-surface="polaroid"] #ts-tasbihOrbButton:not(.ts-shape-number) { background: color-mix(in srgb, var(--accent) 6%, var(--mt-card-bg)); border: 6px solid var(--mt-card-bg); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent), 0 8px 16px -6px rgba(0, 0, 0, .25); }
+    html[data-surface="ticket"] #ts-tasbihOrbButton:not(.ts-shape-number) { background: var(--mt-card-bg); border: 2px dashed color-mix(in srgb, var(--accent) 45%, transparent); box-shadow: none; }
+    html[data-surface="aurora"] #ts-tasbihOrbButton:not(.ts-shape-number) { background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 18%, var(--mt-card-bg)), color-mix(in srgb, #F2C46D 14%, var(--mt-card-bg)) 50%, color-mix(in srgb, #7FB2FF 16%, var(--mt-card-bg))); border: 2px solid color-mix(in srgb, var(--mt-card-bg) 80%, transparent); box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--accent) 45%, transparent); }
 
-    /* 4. Stiker */
-    html[data-surface="sticker"] :is(.mt-app-card, .surface) {
-      background-color: color-mix(in srgb, var(--accent) 7%, var(--mt-card-bg));
-      border: 2px dashed color-mix(in srgb, var(--accent) 60%, transparent);
-      box-shadow: 0 4px 12px -6px color-mix(in srgb, var(--accent) 35%, transparent);
-    }
-    html[data-surface="sticker"] :is(.mt-app-card, .surface)::before {
-      content: ""; position: absolute; top: -7px; left: 50%;
-      width: 34px; height: 12px; transform: translateX(-50%);
-      background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent) 70%, var(--mt-card-bg)) 0 6px, color-mix(in srgb, var(--accent) 35%, var(--mt-card-bg)) 6px 12px);
-      border-radius: 3px; box-shadow: 0 1px 2px color-mix(in srgb, var(--accent) 40%, transparent);
-      opacity: .92; pointer-events: none; z-index: 1;
-    }
-
-    /* GAYA KARTU -> TASBIH: lingkaran/kartu/kolom tasbih (.ts-orb-shell) ikut html[data-surface].
-       Hanya menimpa background/border/shadow; bentuk (border-radius), ukuran & isi tidak disentuh. */
-    html[data-surface="polkadot"] .ts-orb-shell,
-    html[data-surface="glass"] .ts-orb-shell,
-    html[data-surface="sticker"] .ts-orb-shell { position: relative; }
-
-    html[data-surface="polkadot"] .ts-orb-shell {
-      background-color: color-mix(in srgb, var(--accent) 12%, var(--mt-card-bg));
-      background-image: radial-gradient(circle at 6px 6px, color-mix(in srgb, var(--accent) 34%, transparent) 2px, transparent 2.6px);
-      background-size: 16px 16px;
-      border: 3px solid var(--mt-card-bg);
-      box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--accent) 40%, transparent);
-    }
-    html[data-surface="glass"] .ts-orb-shell {
-      background-color: color-mix(in srgb, var(--mt-card-bg) 55%, transparent);
-      background-image: none;
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
-      backdrop-filter: blur(14px) saturate(160%);
-      border: 1.5px solid color-mix(in srgb, var(--accent) 38%, transparent);
-      box-shadow: 0 8px 24px -10px color-mix(in srgb, var(--accent) 35%, transparent), inset 0 1px 0 color-mix(in srgb, var(--mt-card-bg) 70%, transparent);
-    }
-    html[data-surface="glass"] .ts-orb-shell::after {
-      content: "\2605"; position: absolute; top: 6px; right: 10px;
-      font-size: 11px; line-height: 1; color: color-mix(in srgb, var(--accent) 65%, transparent);
-      text-shadow: 0 0 6px color-mix(in srgb, var(--accent) 55%, transparent);
-      pointer-events: none;
-    }
-    html[data-surface="glass"] .ts-orb-shell::before {
-      content: "\2726"; position: absolute; top: 15px; right: 24px;
-      font-size: 7px; line-height: 1; color: color-mix(in srgb, var(--accent) 40%, transparent); pointer-events: none;
-    }
-    html[data-surface="sticker"] .ts-orb-shell {
-      background-color: color-mix(in srgb, var(--accent) 7%, var(--mt-card-bg));
-      background-image: none;
-      border: 2px dashed color-mix(in srgb, var(--accent) 60%, transparent);
-      box-shadow: 0 4px 12px -6px color-mix(in srgb, var(--accent) 35%, transparent);
-    }
-    html[data-surface="sticker"] .ts-orb-shell::before {
-      content: ""; position: absolute; top: -7px; left: 50%;
-      width: 34px; height: 12px; transform: translateX(-50%);
-      background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent) 70%, var(--mt-card-bg)) 0 6px, color-mix(in srgb, var(--accent) 35%, var(--mt-card-bg)) 6px 12px);
-      border-radius: 3px; box-shadow: 0 1px 2px color-mix(in srgb, var(--accent) 40%, transparent);
-      opacity: .92; pointer-events: none; z-index: 1;
-    }
-    /* Kartu & kolom punya overflow-hidden: geser selotip ke dalam agar tidak terpotong */
-    html[data-surface="sticker"] :is(#ts-tasbihCardButton, #ts-tasbihVerticalButton)::before { top: 0; border-radius: 0 0 3px 3px; }
+    html[data-surface="none"] :is(#ts-stopwatchPill, #ts-floatingDock, #ts-activeWiridChip) { background: transparent; box-shadow: none; border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+    html[data-surface="tint"] :is(#ts-stopwatchPill, #ts-floatingDock, #ts-activeWiridChip) { background: color-mix(in srgb, var(--accent) 10%, var(--mt-card-bg)); border-color: color-mix(in srgb, var(--accent) 28%, transparent); box-shadow: none; }
+    html[data-surface="outline"] :is(#ts-stopwatchPill, #ts-floatingDock, #ts-activeWiridChip) { background: transparent; border: 1.5px solid var(--accent); box-shadow: none; }
+    html[data-surface="paper"] :is(#ts-stopwatchPill, #ts-floatingDock, #ts-activeWiridChip) { background: color-mix(in srgb, #C9A253 14%, var(--mt-card-bg)); border-color: color-mix(in srgb, #C9A253 38%, transparent); box-shadow: none; }
+    html[data-surface="cloud"] :is(#ts-stopwatchPill, #ts-floatingDock, #ts-activeWiridChip) { background: color-mix(in srgb, var(--accent) 8%, var(--mt-card-bg)); border: 3px solid var(--mt-card-bg); box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 28%, transparent); }
+    html[data-surface="polaroid"] :is(#ts-stopwatchPill, #ts-floatingDock, #ts-activeWiridChip) { background: color-mix(in srgb, var(--accent) 6%, var(--mt-card-bg)); border: 4px solid var(--mt-card-bg); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent), 0 6px 12px -5px rgba(0, 0, 0, .25); }
+    html[data-surface="ticket"] :is(#ts-stopwatchPill, #ts-floatingDock, #ts-activeWiridChip) { border: 1.5px dashed color-mix(in srgb, var(--accent) 45%, transparent); box-shadow: none; }
+    html[data-surface="aurora"] :is(#ts-stopwatchPill, #ts-floatingDock, #ts-activeWiridChip) { background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 18%, var(--mt-card-bg)), color-mix(in srgb, #F2C46D 14%, var(--mt-card-bg)) 50%, color-mix(in srgb, #7FB2FF 16%, var(--mt-card-bg))); border: 2px solid color-mix(in srgb, var(--mt-card-bg) 80%, transparent); box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--accent) 45%, transparent); }
 
     /* =========================================================================
        BENTUK WADAH IKON (global) — satu variabel mengatur semua wadah ikon
@@ -857,6 +951,30 @@
     .ic-prev[data-shape="rounded"] { border-radius: 22%; }
     .ic-prev[data-shape="circle"] { border-radius: 50%; }
     .ic-prev[data-shape="squircle"] { border-radius: 0; clip-path: url(#ic-clip-squircle); }
+    /* Tanpa wadah: semua ikon polos tanpa latar/garis/bayangan (termasuk yang berlatar inline) */
+    html[data-ic-shape="none"] { --ic-radius: 0px; --ic-clip: none; }
+    html[data-ic-shape="none"] body .ic-box.ic-box:not(#_) {
+      background: transparent !important; background-image: none !important;
+      border-color: transparent !important; box-shadow: none !important;
+      backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+      color: var(--theme-text) !important;
+    }
+    html[data-ic-shape="none"] .ic-box * { color: inherit !important; }
+    /* Garis tepi: wadah hanya berupa garis berwarna (Warna Wadah Ikon), tanpa isi */
+    html[data-ic-oshape="square"], .ic-prev[data-oshape="square"] { --ic-o-radius: 0px; }
+    html[data-ic-oshape="rounded"], .ic-prev[data-oshape="rounded"] { --ic-o-radius: 22%; }
+    html[data-ic-oshape="squircle"], .ic-prev[data-oshape="squircle"] { --ic-o-radius: 34%; }
+    html[data-ic-oshape="circle"], .ic-prev[data-oshape="circle"] { --ic-o-radius: 50%; }
+    html[data-ic-shape="outline"] { --ic-radius: var(--ic-o-radius, 22%); --ic-clip: none; }
+    html[data-ic-shape="outline"] body .ic-box.ic-box:not(#_) {
+      background: transparent !important; background-image: none !important;
+      border: 1.5px solid var(--ic-bg, #475569) !important; box-shadow: none !important;
+      backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+      color: var(--ic-bg, #475569) !important;
+    }
+    html[data-ic-shape="outline"] .ic-box * { color: inherit !important; }
+    .ic-prev[data-shape="outline"] { border-radius: var(--ic-o-radius, 22%); background: transparent !important; color: var(--ic-bg, #475569) !important; border: 1.5px solid var(--ic-bg, #475569); }
+    .ic-prev[data-shape="none"] { border-radius: 10px; background: transparent !important; color: #475569 !important; border: 1.5px dashed rgba(100,116,139,.55); }
 
     /* =========================================================================
        WARNA WADAH IKON (global) — Slate = bawaan; warna lain menimpa semua .ic-box.
@@ -1107,6 +1225,77 @@
       transform: translateX(-50%) !important;
       transition: none !important;
     }
+
+    /* Notif Tasbih: memanjang satu baris (tidak terlipat jadi dua baris) */
+    #ts-toastPill {
+      width: max-content;
+      max-width: calc(100vw - 24px);
+      white-space: nowrap;
+    }
+    #ts-toastPill #ts-toastDot { flex-shrink: 0; }
+    #ts-toastPill #ts-toastText {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  
+    /* =========================================================================
+       KALENDER POPUP (Masehi + Hijriyah + Pasaran Jawa + hari besar)
+       Seluruh warna dari token tema global, jadi otomatis ikut tema aktif.
+       Id "cal-modal" membuat dock bawah tersembunyi otomatis saat terbuka.
+       ========================================================================= */
+    #cal-modal { --cal-red: #DC2626; position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    body.theme-is-dark #cal-modal { --cal-red: #F87171; color-scheme: dark; }
+    #cal-modal.hidden { display: none; }
+    #cal-modal .cal-backdrop { position: absolute; inset: 0; background: rgba(15, 23, 42, .45); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); opacity: 0; transition: opacity .25s ease; }
+    #cal-modal .cal-panel { position: relative; width: min(332px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; background: var(--theme-surface); color: var(--theme-text); border: 1px solid var(--theme-border); border-radius: 24px; padding: 14px; box-shadow: var(--m3-elevation-3); opacity: 0; transform: translateY(8px) scale(.98); transition: opacity .22s ease, transform .22s cubic-bezier(.2, 0, 0, 1); }
+    #cal-modal.cal-open .cal-backdrop { opacity: 1; }
+    #cal-modal.cal-open .cal-panel { opacity: 1; transform: none; }
+    #cal-modal button { font-family: inherit; cursor: pointer; }
+    #cal-modal .cal-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    #cal-modal .cal-ic { width: 36px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0; background: var(--theme-surface); border: 1px solid var(--theme-border); color: var(--theme-text); }
+    #cal-modal .cal-title { background: transparent; border: none; padding: 0; color: var(--theme-text); text-align: center; line-height: 1.3; }
+    #cal-modal .cal-ttl { font-size: 15px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; }
+    #cal-modal .cal-sub { font-size: 12px; color: var(--theme-muted); font-weight: 600; }
+    #cal-modal .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+    #cal-modal .cal-wk { font-size: 11px; font-weight: 600; color: var(--theme-muted); text-align: center; padding-bottom: 2px; }
+    #cal-modal .cal-wk.cal-sun, #cal-modal .cal-cell.cal-sun .cn { color: var(--cal-red); }
+    #cal-modal .cal-cell { position: relative; height: 44px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1.1; padding: 0; background: transparent; border: 1px solid var(--theme-border); color: var(--theme-text); }
+    #cal-modal .cal-cell .cn { font-size: 14px; font-weight: 700; }
+    #cal-modal .cal-cell .cp { font-size: 11px; font-weight: 600; color: var(--theme-muted); }
+    #cal-modal .cal-cell.cal-today:not(.cal-sel) { border: 2px solid var(--theme-accent); }
+    #cal-modal .cal-cell.cal-sel { background: var(--theme-accent); border-color: var(--theme-accent); }
+    #cal-modal .cal-cell.cal-sel .cn, #cal-modal .cal-cell.cal-sel .cp { color: var(--theme-accent-contrast); }
+    #cal-modal .cal-dot { position: absolute; top: 5px; right: 7px; width: 5px; height: 5px; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--theme-surface); }
+    #cal-modal .cal-detail { background: var(--theme-surface-2); border-radius: 14px; padding: 10px 12px; margin-top: 10px; line-height: 1.5; }
+    #cal-modal .cal-day { font-size: 16px; font-weight: 800; }
+    #cal-modal .cal-meta { font-size: 13px; font-weight: 600; color: var(--theme-muted); }
+    #cal-modal .cal-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    #cal-modal .cal-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; background: var(--theme-surface); border: 1px solid var(--theme-border); border-radius: 999px; padding: 2px 9px; }
+    #cal-modal .cal-badge i, #cal-modal .cal-key i { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+    #cal-modal .cal-bar { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+    #cal-modal .cal-bar > div { display: flex; align-items: center; gap: 8px; }
+    #cal-modal .cal-btn { height: 38px; border-radius: 12px; font-size: 13px; font-weight: 700; padding: 0 16px; background: var(--theme-surface); border: 1px solid var(--theme-border); color: var(--theme-text); }
+    #cal-modal .cal-btn.cal-sq { width: 38px; padding: 0; display: flex; align-items: center; justify-content: center; }
+    #cal-modal .cal-btn.cal-on { border: 2px solid var(--theme-accent); color: var(--theme-accent); }
+    #cal-modal .cal-btn.cal-go { background: var(--theme-accent); border-color: var(--theme-accent); color: var(--theme-accent-contrast); }
+    #cal-modal .cal-chip { height: 32px; border-radius: 999px; font-size: 13px; font-weight: 700; padding: 0 14px; background: transparent; border: 1px solid var(--theme-border); color: var(--theme-text); }
+    #cal-modal .cal-chip.cal-on { background: var(--theme-accent); border-color: var(--theme-accent); color: var(--theme-accent-contrast); }
+    #cal-modal .cal-lbl { font-size: 13px; font-weight: 600; color: var(--theme-muted); margin-bottom: 6px; }
+    #cal-modal .cal-in { height: 40px; border-radius: 12px; min-width: 0; font-size: 13px; font-weight: 600; padding: 0 10px; background: var(--theme-surface-2); border: 1px solid var(--theme-border); color: var(--theme-text); }
+    #cal-modal .cal-row { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: transparent; border: none; border-bottom: 1px solid var(--theme-border); padding: 9px 2px; color: var(--theme-text); line-height: 1.4; }
+    #cal-modal .cal-row .rd { width: 58px; font-size: 13px; font-weight: 800; flex-shrink: 0; }
+    #cal-modal .cal-row .rn { font-size: 14px; font-weight: 600; }
+    #cal-modal .cal-key { display: flex; gap: 14px; margin-top: 10px; font-size: 12px; font-weight: 600; color: var(--theme-muted); }
+    #cal-modal .cal-key i { margin-right: 5px; }
+    #cal-modal .cal-err { font-size: 13px; font-weight: 600; color: var(--cal-red); min-height: 20px; margin-top: 6px; }
+    @media (prefers-reduced-motion: reduce) { #cal-modal .cal-backdrop, #cal-modal .cal-panel { transition: none; } }
+
+    /* Header Tilawah: beri ruang untuk chip tanggal di layar sempit */
+    @media (max-width: 400px) {
+      #mt-tab-mode-quran, #mt-tab-mode-book { padding-left: .5rem; padding-right: .5rem; }
+      #mt-tab-mode-quran [data-mt-pack-icon], #mt-tab-mode-book [data-mt-pack-icon] { display: none; }
+    }
   </style>
 </head>
 <body class="w-full m-0 p-0">
@@ -1119,29 +1308,29 @@
        SINGLE BOTTOM FLOATING NAVIGATION BAR
        ========================================================================= -->
   <nav id="globalBottomNavBar" aria-label="Navigasi Utama" class="fixed bottom-4 left-0 right-0 z-[45] pointer-events-none px-4 transition-all duration-300">
-    <div class="max-w-[460px] mx-auto flex items-center justify-center gap-2">
+    <div id="globalDockRow" class="max-w-[460px] mx-auto flex items-center justify-center gap-2">
       <!-- Material 3 Floating Pill Switcher -->
       <div id="m3BottomFloatingToolbar" class="pointer-events-auto m3-floating-pill p-1.5 flex items-center gap-1 flex-1 min-w-0">
         <!-- Tab 1: Maktabah & Tilawah -->
-        <button type="button" id="globalTabMaktabah" onclick="switchGlobalApp('maktabah')"
+        <button type="button" id="globalTabMaktabah" data-dk-tab="1" onclick="switchGlobalApp('maktabah')"
           class="flex-1 h-10 px-3 rounded-full text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all duration-200 bg-slate-900 text-white shadow-xs min-w-0">
           <span id="globalTabIconMaktabah" class="w-4 h-4 flex items-center justify-center shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2V4zm20 0h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7V4z"/>
             </svg>
           </span>
-          <span class="truncate tracking-tight">Tilawah & Buku</span>
+          <span class="truncate tracking-tight dk-label">Bacaan</span>
         </button>
 
         <!-- Tab 2: Tasbih Digital -->
-        <button type="button" id="globalTabTasbih" onclick="switchGlobalApp('tasbih')"
+        <button type="button" id="globalTabTasbih" data-dk-tab="1" onclick="switchGlobalApp('tasbih')"
           class="flex-1 h-10 px-3 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 transition-all duration-200 text-slate-600 hover:bg-slate-500/10 min-w-0">
           <span id="globalTabIconTasbih" class="w-4 h-4 flex items-center justify-center shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>
             </svg>
           </span>
-          <span class="truncate tracking-tight">Tasbih Digital</span>
+          <span class="truncate tracking-tight dk-label">Tasbih</span>
         </button>
       </div>
 
@@ -1156,6 +1345,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
           </svg>
         </span>
+        <span class="dk-set-label">Pengaturan</span>
         <span id="globalStudioAccentDot" class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full ring-2 ring-white" style="background-color: var(--accent);"></span>
       </button>
     </div>
@@ -1168,25 +1358,30 @@
     <div id="mt-app-shell" class="w-full max-w-[480px] mx-auto px-4 pt-1 pb-32 flex flex-col relative">
 
       <!-- Sub-Toolbar Maktabah & Tilawah -->
-      <header class="w-full sticky top-2.5 z-20 pt-0.5 pb-1.5 pointer-events-none">
-        <div class="flex items-center justify-between gap-2 pointer-events-auto">
-          <div class="flex-1 m3-floating-pill p-1 flex items-center relative min-w-0">
-            <button onclick="mtSwitchMode('quran')" id="mt-tab-mode-quran"
+      <header id="mt-hdr" class="w-full sticky top-2.5 z-20 pt-0.5 pb-1.5 pointer-events-none">
+        <div id="mt-hdr-row" class="flex items-center justify-between gap-2 pointer-events-auto">
+          <div id="mt-hdr-tabs" class="flex-1 m3-floating-pill p-1 flex items-center relative min-w-0">
+            <button onclick="mtSwitchMode('quran')" id="mt-tab-mode-quran" data-dk-tab="1"
               class="flex-1 h-9 px-3 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 transition-all duration-200 truncate">
               <span data-mt-pack-icon="book-open"></span>
-              <span>Tilawah Al-Qur'an</span>
+              <span class="dk-label">Al-Qur'an</span>
             </button>
-            <button onclick="mtSwitchMode('book')" id="mt-tab-mode-book"
+            <button onclick="mtSwitchMode('book')" id="mt-tab-mode-book" data-dk-tab="1"
               class="flex-1 h-9 px-3 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 transition-all duration-200 truncate">
               <span data-mt-pack-icon="library"></span>
-              <span>Buku Bacaan</span>
+              <span class="dk-label">Buku</span>
             </button>
           </div>
 
-          <button onclick="mtOpenBookSurface('add')" title="Tambah & Kelola Koleksi Buku" id="mt-fab-add-book"
-            class="h-11 px-4 rounded-2xl bg-white border border-slate-200/80 shadow-m3-toolbar text-slate-800 flex items-center gap-1.5 text-xs font-extrabold m3-fab-btn transition shrink-0">
-            <span data-mt-pack-icon="plus" data-size="15"></span>
-            <span>Buku</span>
+          <button onclick="calOpen()" id="mt-cal-chip" title="Kalender" aria-label="Buka kalender"
+            class="m3-floating-pill h-11 px-3.5 flex items-center gap-1.5 text-xs font-extrabold shrink-0 transition">
+            <span data-mt-pack-icon="calendar" data-size="16"></span>
+            <span id="mt-cal-chip-label" class="dk-label"></span>
+          </button>
+
+          <button onclick="mtOpenBookSurface('add')" title="Tambah & Kelola Koleksi Buku" aria-label="Tambah buku" id="mt-fab-add-book"
+            class="w-11 h-11 rounded-2xl bg-white border border-slate-200/80 shadow-m3-toolbar text-slate-800 flex items-center justify-center m3-fab-btn transition shrink-0">
+            <span data-mt-pack-icon="plus" data-size="18"></span>
           </button>
         </div>
 
@@ -1216,9 +1411,9 @@
           <!-- Header Bersih Sesuai Referensi -->
           <div class="flex items-start justify-between gap-2 mb-3.5 shrink-0">
             <div>
-              <span class="inline-block px-2.5 py-0.5 rounded-full bg-slate-100 text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">TAMPILAN KARTU</span>
-              <h2 class="text-base font-extrabold text-slate-900 leading-tight">Tata Letak Kartu Bacaan</h2>
-              <p class="text-[11px] text-slate-500 mt-0.5">Pilih 4 gaya susunan kartu tilawah & buku</p>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-slate-100 text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">AL-QUR'AN &amp; BUKU</span>
+              <h2 class="text-base font-extrabold text-slate-900 leading-tight">Pengaturan Bacaan</h2>
+              <p class="text-[11px] text-slate-500 mt-0.5">Tata letak kartu & fitur yang tampil di Al-Qur'an & Buku</p>
             </div>
             <button onclick="mtCloseSheet('mt-sheet-layout')" aria-label="Tutup" class="ic-box w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 shrink-0 transition">
               <span data-mt-pack-icon="x" data-size="16"></span>
@@ -1227,6 +1422,37 @@
 
           <!-- Grid 2 Kolom Tata Letak Kartu -->
           <div id="mt-layout-sheet-body" class="flex-1 overflow-y-auto clean-scroll pr-0.5 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- KALENDER POPUP: Masehi, Hijriyah, Pasaran Jawa, hari besar -->
+      <div id="cal-modal" class="hidden">
+        <div class="cal-backdrop" onclick="calClose()"></div>
+        <div class="cal-panel" role="dialog" aria-modal="true" aria-label="Kalender">
+          <div id="cal-nv" class="cal-nav">
+            <button type="button" id="cal-pv" class="cal-ic" aria-label="Bulan sebelumnya"><span data-mt-pack-icon="chevron-left" data-size="18"></span></button>
+            <button type="button" id="cal-tt" class="cal-title" aria-label="Daftar hari besar bulan ini">
+              <div class="cal-ttl"><span id="cal-ttl"></span><span id="cal-chv" style="display:inline-flex;color:var(--theme-muted)"></span></div>
+              <div id="cal-sub" class="cal-sub"></div>
+            </button>
+            <button type="button" id="cal-nx" class="cal-ic" aria-label="Bulan berikutnya"><span data-mt-pack-icon="chevron-right" data-size="18"></span></button>
+          </div>
+          <div id="cal-gb">
+            <div class="cal-grid" style="margin-bottom:3px">
+              <div class="cal-wk cal-sun">Min</div><div class="cal-wk">Sen</div><div class="cal-wk">Sel</div><div class="cal-wk">Rab</div><div class="cal-wk">Kam</div><div class="cal-wk">Jum</div><div class="cal-wk">Sab</div>
+            </div>
+            <div id="cal-g" class="cal-grid"></div>
+            <div id="cal-d" class="cal-detail"></div>
+          </div>
+          <div id="cal-hv" style="display:none"></div>
+          <div id="cal-sv" style="display:none"></div>
+          <div class="cal-bar">
+            <div>
+              <button type="button" id="cal-td" class="cal-btn">Hari ini</button>
+              <button type="button" id="cal-sb" class="cal-btn cal-sq" aria-label="Cari tanggal"><span data-mt-pack-icon="search" data-size="18"></span></button>
+            </div>
+            <button type="button" class="cal-btn" onclick="calClose()">Tutup</button>
+          </div>
         </div>
       </div>
 
@@ -1293,12 +1519,12 @@
             <div>
               <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Warna Sampul Buku</label>
               <div class="flex items-center gap-2.5">
-                <button type="button" onclick="mtSelectBookCoverColor('#4F46E5')" data-cover="#4F46E5" class="mt-cover-swatch w-7 h-7 rounded-full bg-[#4F46E5] ring-2 ring-offset-2 ring-slate-800 transition"></button>
-                <button type="button" onclick="mtSelectBookCoverColor('#059669')" data-cover="#059669" class="mt-cover-swatch w-7 h-7 rounded-full bg-[#059669] transition"></button>
-                <button type="button" onclick="mtSelectBookCoverColor('#D97706')" data-cover="#D97706" class="mt-cover-swatch w-7 h-7 rounded-full bg-[#D97706] transition"></button>
-                <button type="button" onclick="mtSelectBookCoverColor('#E11D48')" data-cover="#E11D48" class="mt-cover-swatch w-7 h-7 rounded-full bg-[#E11D48] transition"></button>
-                <button type="button" onclick="mtSelectBookCoverColor('#0284C7')" data-cover="#0284C7" class="mt-cover-swatch w-7 h-7 rounded-full bg-[#0284C7] transition"></button>
-                <button type="button" onclick="mtSelectBookCoverColor('#334155')" data-cover="#334155" class="mt-cover-swatch w-7 h-7 rounded-full bg-[#334155] transition"></button>
+                <button type="button" onclick="mtSelectBookCoverColor('#A5B4FC')" data-cover="#A5B4FC" class="mt-cover-swatch w-7 h-7 rounded-full bg-[#A5B4FC] ring-2 ring-offset-2 ring-slate-800 transition"></button>
+                <button type="button" onclick="mtSelectBookCoverColor('#86D9B5')" data-cover="#86D9B5" class="mt-cover-swatch w-7 h-7 rounded-full bg-[#86D9B5] transition"></button>
+                <button type="button" onclick="mtSelectBookCoverColor('#FCD38D')" data-cover="#FCD38D" class="mt-cover-swatch w-7 h-7 rounded-full bg-[#FCD38D] transition"></button>
+                <button type="button" onclick="mtSelectBookCoverColor('#F9A8B8')" data-cover="#F9A8B8" class="mt-cover-swatch w-7 h-7 rounded-full bg-[#F9A8B8] transition"></button>
+                <button type="button" onclick="mtSelectBookCoverColor('#8FD0F0')" data-cover="#8FD0F0" class="mt-cover-swatch w-7 h-7 rounded-full bg-[#8FD0F0] transition"></button>
+                <button type="button" onclick="mtSelectBookCoverColor('#B8C2D0')" data-cover="#B8C2D0" class="mt-cover-swatch w-7 h-7 rounded-full bg-[#B8C2D0] transition"></button>
               </div>
             </div>
 
@@ -1393,6 +1619,19 @@
             </button>
           </div>
           <div id="mt-history-list-container" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- BOTTOM SHEET: FITUR BARU (statistik, susulan, timer, target tahunan) -->
+      <div id="mt-sheet-feat" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center">
+        <div onclick="mtCloseFeat()" class="mt-sheet-backdrop fixed inset-0 bg-slate-900/45 backdrop-blur-[2px] opacity-0"></div>
+        <div class="mt-sheet-panel relative w-full max-w-[480px] bg-white text-slate-800 rounded-t-[32px] sm:rounded-[32px] shadow-sheet px-5 pt-3 pb-8 max-h-[88dvh] flex flex-col overflow-hidden translate-y-full">
+          <div class="w-10 h-1.5 bg-slate-300 rounded-full mx-auto mb-3 sm:hidden shrink-0"></div>
+          <div class="flex items-start justify-between gap-2 mb-4 shrink-0">
+            <div class="min-w-0"><h2 id="mt-feat-title" class="text-base font-extrabold text-slate-900 leading-tight"></h2><p id="mt-feat-sub" class="text-[11px] text-slate-500 mt-0.5"></p></div>
+            <button onclick="mtCloseFeat()" aria-label="Tutup" class="ic-box w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 shrink-0"><span data-mt-pack-icon="x" data-size="16"></span></button>
+          </div>
+          <div id="mt-feat-body" class="flex-1 overflow-y-auto clean-scroll pr-0.5 text-xs"></div>
         </div>
       </div>
     </div>
@@ -1620,7 +1859,7 @@
             <span class="opacity-60">Total: </span>
             <strong id="ts-statTotal" class="font-bold tabular-nums">0</strong>
           </div>
-          <div>
+          <div id="ts-statCountWrap">
             <span class="opacity-60">Count: </span>
             <strong id="ts-statCountTarget" class="font-bold tabular-nums">0 / 100</strong>
           </div>
@@ -2031,25 +2270,36 @@
       iconPack: 'line_art',
       iconPackColor: 'auto',
       iconShape: 'squircle',
+      iconOutlineShape: 'rounded',
       iconBg: '#475569',
       bgAnim: 'none',
       bgAnimColor: 'colorful',
+      bgAnimCustom: '#F472B6',
       cardRadius: 'standard',
       layoutDensity: 'normal',
-      cardSurface: 'glass',
+      cardSurface: 'plain',
+      dockStyle: 'A',
+      dockTop: 'M',
+      dockBottom: 'M',
+      cardEmoji: '',
       fontId: 'jakarta',
       appTheme: '',
       appCustom: { bg: '#F5F7F9', accent: '#475569', text: '#1E293B' },
-      tapAnim: 'sparkle_star',
+      tapAnim: 'custom_sketch',
+      tapSketch: ['heart', 'star', 'leaf'],
       tapCustomText: 'سُبْحَانَ اللَّهِ',
       tapTextMode: 'scatter',
       tapCustomEmoji: '✨ 🌙 📿 🌿 🤍',
       tapColorMode: 'colorful',
+      tapCustomColor: '#F472B6',
       tapDensity: 'medium',
       tapSpread: 'normal',
+      tapRange: 100,
       tapSway: 'float',
       // Pengaturan Perayaan Target Terpadu (Tilawah/Maktabah & Tasbih Digital)
-      celebStyle: 'sparkle',
+      celebStyle: 'custom_sketch',
+      celebSketch: ['heart', 'star', 'leaf'],
+      celebCustomColor: '#F472B6',
       celebLocation: 'origin',
       celebSound: 'chime',
       customCelebAudioData: null,
@@ -2076,7 +2326,14 @@
         }
         const parsed = JSON.parse(raw);
         const merged = { ...GLOBAL_STUDIO_DEFAULTS, ...parsed };
-        if (!merged.tapAnim) merged.tapAnim = GLOBAL_STUDIO_DEFAULTS.tapAnim;
+        if (!merged.tapAnim || ['sparkle_star', 'sketch_heart', 'sketch_petal'].includes(merged.tapAnim)) merged.tapAnim = GLOBAL_STUDIO_DEFAULTS.tapAnim;
+        if (merged.tapColorMode === 'monochrome') merged.tapColorMode = 'colorful';
+        if (['sparkle', 'sketch_heart', 'petal'].includes(merged.celebStyle)) merged.celebStyle = 'custom_sketch';
+        if (merged.celebColorMode === 'monochrome') merged.celebColorMode = 'colorful';
+        if (!/^#[0-9a-fA-F]{6}$/.test(merged.celebCustomColor || '')) merged.celebCustomColor = GLOBAL_STUDIO_DEFAULTS.celebCustomColor;
+        if (!Array.isArray(merged.celebSketch)) merged.celebSketch = GLOBAL_STUDIO_DEFAULTS.celebSketch.slice();
+        if (!/^#[0-9a-fA-F]{6}$/.test(merged.tapCustomColor || '')) merged.tapCustomColor = GLOBAL_STUDIO_DEFAULTS.tapCustomColor;
+        if (!Array.isArray(merged.tapSketch)) merged.tapSketch = GLOBAL_STUDIO_DEFAULTS.tapSketch.slice();
         if (merged.iconPack === 'soft_pill') merged.iconPack = GLOBAL_STUDIO_DEFAULTS.iconPack;
         if (merged.theme === 'dark_forest') merged.theme = 'clean_white';
         if (!['off', 'soft', 'strong'].includes(merged.glassLevel)) merged.glassLevel = 'off';
@@ -2086,13 +2343,20 @@
           const dc = GLOBAL_STUDIO_DEFAULTS.appCustom;
           merged.appCustom = { bg: okHex(ac.bg, dc.bg), accent: okHex(ac.accent, dc.accent), text: okHex(ac.text, dc.text) };
         }
-        if (!['square', 'rounded', 'squircle', 'circle'].includes(merged.iconShape)) merged.iconShape = GLOBAL_STUDIO_DEFAULTS.iconShape;
+        if (!['square', 'rounded', 'squircle', 'circle', 'none', 'outline'].includes(merged.iconShape)) merged.iconShape = GLOBAL_STUDIO_DEFAULTS.iconShape;
+        if (!['square', 'rounded', 'squircle', 'circle'].includes(merged.iconOutlineShape)) merged.iconOutlineShape = GLOBAL_STUDIO_DEFAULTS.iconOutlineShape;
         if (!/^#[0-9a-fA-F]{6}$/.test(merged.iconBg || '')) merged.iconBg = GLOBAL_STUDIO_DEFAULTS.iconBg;
         merged.iconBg = merged.iconBg.toUpperCase();
-        if (!['plain', 'polkadot', 'glass', 'sticker'].includes(merged.cardSurface)) merged.cardSurface = GLOBAL_STUDIO_DEFAULTS.cardSurface;
+        if (!['none', 'plain', 'tint', 'outline', 'paper', 'cloud', 'polaroid', 'ticket', 'aurora'].includes(merged.cardSurface)) merged.cardSurface = GLOBAL_STUDIO_DEFAULTS.cardSurface;
+        if (!['A', 'B', 'C', 'D'].includes(merged.dockStyle)) merged.dockStyle = 'A';
+        if (!['S', 'M', 'L'].includes(merged.dockTop)) merged.dockTop = 'M';
+        if (!['S', 'M', 'L'].includes(merged.dockBottom)) merged.dockBottom = 'M';
+        merged.cardEmoji = gsEmoGraphemes(merged.cardEmoji).join('');
         if (typeof merged.fontId !== 'string' || !/^(jakarta|inter|lora|merriweather|poppins|c_[a-z0-9]+)$/.test(merged.fontId)) merged.fontId = 'jakarta';
-        if (!['none', 'gradient', 'bubbles', 'stars', 'petals', 'ripple', 'hearts', 'custom_emoji', 'custom_text'].includes(merged.bgAnim)) merged.bgAnim = GLOBAL_STUDIO_DEFAULTS.bgAnim;
-        if (!['colorful', 'bw', 'accent', 'gold'].includes(merged.bgAnimColor)) merged.bgAnimColor = GLOBAL_STUDIO_DEFAULTS.bgAnimColor;
+        if (!['none', 'gradient', 'custom_emoji', 'custom_sketch', 'custom_text'].includes(merged.bgAnim)) merged.bgAnim = GLOBAL_STUDIO_DEFAULTS.bgAnim;
+        if (!['colorful', 'custom', 'accent', 'gold'].includes(merged.bgAnimColor)) merged.bgAnimColor = GLOBAL_STUDIO_DEFAULTS.bgAnimColor;
+        if (!/^#[0-9a-fA-F]{6}$/.test(merged.bgAnimCustom || '')) merged.bgAnimCustom = GLOBAL_STUDIO_DEFAULTS.bgAnimCustom;
+        { const tr = Number(merged.tapRange); merged.tapRange = Number.isFinite(tr) ? Math.min(200, Math.max(40, tr)) : 100; }
         if (!['tight', 'normal', 'wide', 'natural'].includes(merged.tapSpread)) merged.tapSpread = GLOBAL_STUDIO_DEFAULTS.tapSpread;
         if (!['rigid', 'float', 'flow'].includes(merged.tapSway)) merged.tapSway = GLOBAL_STUDIO_DEFAULTS.tapSway;
         if ('motionIntensity' in merged || 'tapExitStyle' in merged) {
@@ -2604,7 +2868,9 @@
           ctx.translate(-12, -12);
           ctx.lineCap = 'round';
           ctx.lineJoin = 'round';
-          if (p.kind === 'star') {
+          if (p.kind === 'sketch') {
+            if (p.img && p.img.complete && p.img.naturalWidth) ctx.drawImage(p.img, 0, 0, 24, 24);
+          } else if (p.kind === 'star') {
             ctx.fillStyle = p.color;
             ctx.fill(paths.star);
           } else if (p.kind === 'heart') {
@@ -2649,7 +2915,8 @@
 
     function triggerUnifiedTargetCelebration(options = {}) {
       const gs = gsReadCelebSettings();
-      const style = gs.celebStyle || 'sparkle';
+      let style = gs.celebStyle || 'custom_sketch';
+      if (['sparkle', 'sketch_heart', 'petal'].includes(style)) style = 'custom_sketch';
       const customAudio = gs.customCelebAudioData || customAudioMemoryCache.global.dataUrl;
 
       if (!options.skipAudio) {
@@ -2694,8 +2961,9 @@
       const ease = gsParseEase(easingFn);
 
       let palette = uxThemePalette() || ['#F97316', '#10B981', '#3B82F6', '#EC4899', '#8B5CF6', '#F59E0B'];
-      if (colorMode === 'monochrome') {
-        palette = isDark ? ['#FFFFFF', '#E2E8F0', '#94A3B8'] : ['#0F172A', '#334155', '#64748B'];
+      if (colorMode === 'custom') {
+        const ch = /^#[0-9a-fA-F]{6}$/.test(gs.celebCustomColor || '') ? gs.celebCustomColor : '#F472B6';
+        palette = [ch, tsAdjustHexBrightness(ch, 28), tsAdjustHexBrightness(ch, -22)];
       } else if (colorMode === 'accent') {
         palette = [accent, tsAdjustHexBrightness(accent, 25), tsAdjustHexBrightness(accent, -20)];
       } else if (colorMode === 'gold') {
@@ -2761,12 +3029,12 @@
           p.kind = 'emoji';
           p.text = emojiList[i % emojiList.length];
           p.font = `${20 + Math.round(Math.random() * 8)}px sans-serif`;
-        } else if (style === 'sketch_heart') {
-          p.kind = 'heart'; p.size = 22;
-        } else if (style === 'petal') {
-          p.kind = 'petal'; p.size = 22;
         } else {
-          p.kind = 'star'; p.size = 22;
+          const selS = (Array.isArray(gs.celebSketch) ? gs.celebSketch : []).filter(id => BGA_SKETCH[id]);
+          if (!selS.length) return;
+          const sid = selS[Math.floor(Math.random() * selS.length)];
+          p.kind = 'sketch'; p.size = 20 + Math.round(Math.random() * 8);
+          p.img = gsSketchImg(sid, color);
         }
 
         /* Spawn: VX acak -4..+4, VY acak -6..+2 (px/frame @60fps); Cincin Target menyembur 360° */
@@ -2806,6 +3074,7 @@
       sparkle_star: 'Kilau Bintang',
       custom_text: 'Huruf / Teks Custom',
       custom_emoji: 'Emoji Custom',
+      custom_sketch: 'Sketsa Custom',
       sketch_heart: 'Hati Sketsa',
       sketch_ripple: 'Riak Air Sketsa',
       sketch_petal: 'Kelopak Sketsa',
@@ -2817,10 +3086,9 @@
       if (mode === 'colorful') { const tp = uxThemePalette(); if (tp) return tp; }
       const accent = globalStudio.accent || '#475569';
       const isDark = document.body.classList.contains('theme-is-dark');
-      if (mode === 'monochrome') {
-        return isDark
-          ? ['#FFFFFF', '#E2E8F0', '#94A3B8', '#CBD5E1']
-          : ['#0F172A', '#334155', '#475569', '#64748B'];
+      if (mode === 'custom') {
+        const h = /^#[0-9a-fA-F]{6}$/.test(globalStudio.tapCustomColor || '') ? globalStudio.tapCustomColor : '#F472B6';
+        return [h, tsAdjustHexBrightness(h, 28), tsAdjustHexBrightness(h, -22)];
       }
       if (mode === 'accent') {
         return [accent, tsAdjustHexBrightness(accent, 28), tsAdjustHexBrightness(accent, -22)];
@@ -2909,7 +3177,8 @@
     function startTapNaturalPhysics(p, x0, y0) {
       const C = TAP_NATURAL;
       const angle = Math.random() * Math.PI * 2;
-      const speed = C.speedMin + Math.random() * (C.speedMax - C.speedMin);
+      const rangeK = Math.min(200, Math.max(40, Number(globalStudio.tapRange) || 100)) / 100;
+      const speed = (C.speedMin + Math.random() * (C.speedMax - C.speedMin)) * rangeK;
       let vx = Math.cos(angle) * speed;
       let vy = Math.sin(angle) * speed + C.vyBias;
       const life = C.lifeMin + Math.random() * (C.lifeMax - C.lifeMin);
@@ -3014,6 +3283,12 @@
         } else if (styleType === 'custom_emoji') {
           p.textContent = emojiTokens[i % emojiTokens.length];
           p.style.fontSize = `${18 + Math.round(Math.random() * 8)}px`;
+        } else if (styleType === 'custom_sketch') {
+          const sel = tapSketchSel();
+          if (!sel.length) return;
+          const size = 18 + Math.round(Math.random() * 10);
+          p.style.color = color;
+          p.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="overflow:visible;display:block">${BGA_SKETCH[sel[Math.floor(Math.random() * sel.length)]].p}</svg>`;
         } else {
           const size = 16 + Math.round(Math.random() * 9);
           p.innerHTML = buildTapParticleGraphic(styleType, color, size);
@@ -3027,9 +3302,10 @@
 
         const baseAngle = (Math.PI * 2 * i) / count;
         const angle = baseAngle + (Math.random() - 0.5) * 0.52;
-        const dist = (38 + Math.random() * 48) * distScale;
+        const rangeK = Math.min(200, Math.max(40, Number(globalStudio.tapRange) || 100)) / 100;
+        const dist = (38 + Math.random() * 48) * distScale * rangeK;
         const vx = (Math.random() * 2 - 1) * spreadVX;
-        const dx = Math.cos(angle) * dist + vx * TAP_SPREAD_PX_PER_VX;
+        const dx = Math.cos(angle) * dist + vx * TAP_SPREAD_PX_PER_VX * rangeK;
         const dyBias = (styleType === 'sketch_petal' || styleType === 'custom_text') ? -20 : -8;
         const dy = Math.sin(angle) * dist + dyBias;
         const rot = `${Math.round((Math.random() - 0.5) * 95)}deg`;
@@ -3091,7 +3367,7 @@
 
     function gsTriggerTestTapAnimation() {
       if (globalStudio.tapAnim === 'none') {
-        globalStudio.tapAnim = 'sparkle_star';
+        globalStudio.tapAnim = 'custom_sketch';
         saveGlobalStudio();
         renderGlobalStudioBody();
       }
@@ -3107,7 +3383,7 @@
 
     function gsTriggerTestCelebration() {
       if (globalStudio.celebStyle === 'none') {
-        globalStudio.celebStyle = 'sparkle';
+        globalStudio.celebStyle = 'custom_sketch';
         saveGlobalStudio();
         renderGlobalStudioBody();
       }
@@ -3309,28 +3585,29 @@
 
     /* ---- Sketch (pen line-art) icon set, 1.6px stroke ---- */
     const SK_PATHS = {
-      star: 'M12 3.2c.5 4.6 2.2 7 8.6 8.8-6.4 1.7-8.1 4.2-8.6 8.9-.6-4.7-2.3-7.2-8.6-8.9 6.4-1.8 8.1-4.2 8.6-8.8z',
-      letters: 'M4.6 18.4c1.6-4 3-8.8 4.7-12.6 1.3 3.5 2.9 8.2 4.6 12.4|M6.9 13.6c2-.4 4-.4 6.2.1|M17 8.4c1.3 1.8 2.5 3.6 3.2 5.6-.8 1.9-2.2 2.8-4.1 3',
-      smile: 'M12 3.4c4.8-.1 8.7 3.7 8.6 8.5-.1 4.8-3.8 8.6-8.6 8.6S3.3 16.7 3.4 12 7.3 3.5 12 3.4z|M9 10v.7|M15 10v.7|M8.6 14.2c1.8 2.2 4.9 2.2 6.8 0',
-      heart: 'M12 20c-5-3.6-8.3-6.6-8.3-10.4C3.7 7 5.6 5.2 8 5.3c1.6.1 3 1 4 2.5 1-1.5 2.4-2.4 4-2.5 2.4-.1 4.3 1.7 4.3 4.3C20.3 13.4 17 16.4 12 20z',
-      ripple: 'M12 9.2c1.6 0 2.9 1.2 2.8 2.8-.1 1.6-1.3 2.8-2.8 2.8s-2.8-1.3-2.8-2.8S10.4 9.2 12 9.2z|M12 5.2c3.9 0 6.9 3 6.8 6.8-.1 3.8-3 6.8-6.8 6.8S5.2 15.9 5.2 12c0-3.8 3-6.8 6.8-6.8z|M3.6 12c0-4.7 3.7-8.4 8.4-8.4',
-      petal: 'M12 11c-1.8-2-1.9-5.3 0-7.4 1.9 2.1 1.8 5.4 0 7.4z|M13 12.2c2.7-.3 5.3 1.4 6.2 4.1-2.8.9-5.4-.6-6.2-4.1z|M11 12.2c-2.7-.3-5.3 1.4-6.2 4.1 2.8.9 5.4-.6 6.2-4.1z|M12 13.4c1.6 2.2 1.4 4.9 0 7-1.4-2.1-1.6-4.8 0-7z',
-      confetti: 'M4.5 19.5l3.4-10.2 6.8 6.8-10.2 3.4z|M13.5 5.4c.6-1.2 1.6-1.8 2.8-1.7|M16.5 10c1-.6 2.2-.7 3.3-.2|M12 3.2v1.4|M19.4 5.2l-1 1',
-      ring: 'M12 4.2c4.3 0 7.8 3.5 7.8 7.8s-3.5 7.8-7.8 7.8S4.2 16.3 4.2 12 7.7 4.2 12 4.2z|M12 8.5c2 0 3.5 1.5 3.5 3.5s-1.5 3.5-3.5 3.5-3.5-1.5-3.5-3.5 1.5-3.5 3.5-3.5z|M12 1.8v1.4|M12 20.8v1.4|M1.8 12h1.4|M20.8 12h1.4',
-      target: 'M12 3.5a8.5 8.5 0 1 1-.1 0z|M12 7.6a4.4 4.4 0 1 1-.1 0z|M12 11.4v1.2',
-      center: 'M12 4v5|M12 15v5|M4 12h5|M15 12h5|M12 11.2v1.6',
-      up: 'M12 19V6|M6.8 11.2L12 5.8l5.2 5.4|M5 20.4h14',
-      sides: 'M4 20l6.5-6.5|M6.6 14.2l3.9-.7-.7 3.9|M20 20l-6.5-6.5|M17.4 14.2l-3.9-.7.7 3.9|M12 3.8v3.6',
-      down: 'M12 5v13|M6.8 12.8l5.2 5.4 5.2-5.4|M5 3.8h14',
-      expand: 'M4 9V4.4h4.6|M20 9V4.4h-4.6|M4 15v4.6h4.6|M20 15v4.6h-4.6',
-      bell: 'M6.4 17.2c1.2-1.4 1.6-3 1.6-5.4a4 4 0 0 1 8 0c0 2.4.4 4 1.6 5.4z|M10.4 20c.9.9 2.3.9 3.2 0|M12 4.2V3',
-      notes: 'M9 17.5V6.2l9-2v11.3|M9 17.5a2.4 2.1 0 1 1-4.8 0 2.4 2.1 0 0 1 4.8 0z|M18 15.5a2.4 2.1 0 1 1-4.8 0 2.4 2.1 0 0 1 4.8 0z',
-      note: 'M10 18V5.5c3.5.4 6 1.6 7 4.5|M10 18a2.6 2.2 0 1 1-5.2 0 2.6 2.2 0 0 1 5.2 0z',
-      gem: 'M7 4.6h10l3.6 4.8L12 20 3.4 9.4z|M3.4 9.4h17.2|M9 4.6L8 9.4l4 10.6|M15 4.6l1 4.8-4 10.6',
-      mosque: 'M4 20v-6.4h16V20|M6.4 13.6c0-3.4 2.4-5.4 5.6-5.4s5.6 2 5.6 5.4|M12 8.2V4.6|M11 4.6h2|M2.8 20h18.4|M10 20v-3.4a2 2 0 0 1 4 0V20',
-      mute: 'M4.6 9.8h3.2L12 6.2v11.6l-4.2-3.6H4.6z|M16 9.6l4 4.8|M20 9.6l-4 4.8'
+      star: 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z',
+      letters: 'M4 7V4h16v3|M9 20h6|M12 4v16',
+      smile: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z|M8 14s1.5 2 4 2 4-2 4-2|M9 9h.01|M15 9h.01',
+      heart: 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z',
+      ripple: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z|M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',
+      petal: 'M12 7.5a4.5 4.5 0 1 1 4.5 4.5M12 7.5A4.5 4.5 0 1 0 7.5 12M12 7.5V9M7.5 12H9m7.5 0H15m-3 4.5a4.5 4.5 0 1 1-4.5-4.5m4.5 4.5a4.5 4.5 0 1 0 4.5-4.5m-4.5 4.5V15|M12 12h.01',
+      confetti: 'M5.8 11.3L2 22l10.7-3.79|M4 3h.01|M22 8h.01|M15 2h.01|M22 20h.01|M22 2l-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10|M22 13l-.82-.33c-.86-.34-1.82.2-1.98 1.11-.11.7-.72 1.22-1.43 1.22H17|M11 2l.33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7|M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2z',
+      ring: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z|M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+      target: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z|M12 12h.01|M22 12h-3|M5 12H2|M12 5V2|M12 22v-3',
+      center: 'M12 3v4|M12 17v4|M3 12h4|M17 12h4|M12 12h.01',
+      up: 'M12 19V5|M5 12l7-7 7 7',
+      sides: 'M7 8l-4 4 4 4|M17 8l4 4-4 4|M3 12h18',
+      down: 'M12 5v14|M19 12l-7 7-7-7',
+      expand: 'M8 3H5a2 2 0 0 0-2 2v3|M21 8V5a2 2 0 0 0-2-2h-3|M3 16v3a2 2 0 0 0 2 2h3|M16 21h3a2 2 0 0 0 2-2v-3',
+      bell: 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9|M10.3 21a1.94 1.94 0 0 0 3.4 0',
+      notes: 'M9 18V5l12-2v13|M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0z|M21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
+      note: 'M9 18V5l12-2v13|M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0z|M21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
+      gem: 'M6 3h12l4 6-10 13L2 9z|M11 3L8 9l4 13 4-13-3-6|M2 9h20',
+      pencil: 'M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z|M15 5l4 4',
+      mosque: 'M4 21V12h16v9|M6 12a6 6 0 0 1 12 0|M12 6V2|M2 21h20|M10 21v-3a2 2 0 0 1 4 0v3',
+      mute: 'M11 5L6 9H2v6h4l5 4V5z|M22 9l-6 6|M16 9l6 6'
     };
-    const SK_MAP = [[/Kilau Bintang/,'star'],[/Huruf/,'letters'],[/Emoji/,'smile'],[/Hati/,'heart'],[/Riak/,'ripple'],[/Kelopak/,'petal'],[/Konfeti/,'confetti'],[/Cincin Cahaya/,'ring'],[/Cincin Target/,'target'],[/Kiri/,'sides'],[/Tengah/,'center'],[/Bawah/,'up'],[/Atas/,'down'],[/Seluruh/,'expand'],[/Lonceng/,'bell'],[/Takbir/,'notes'],[/Kristal/,'gem'],[/Masjid/,'mosque'],[/Audio/,'note'],[/Senyap/,'mute']];
+    const SK_MAP = [[/Sketsa Custom/,'pencil'],[/Kilau Bintang/,'star'],[/Huruf/,'letters'],[/Emoji/,'smile'],[/Hati/,'heart'],[/Riak/,'ripple'],[/Kelopak/,'petal'],[/Konfeti/,'confetti'],[/Cincin Cahaya/,'ring'],[/Cincin Target/,'target'],[/Kiri/,'sides'],[/Tengah/,'center'],[/Bawah/,'up'],[/Atas/,'down'],[/Seluruh/,'expand'],[/Lonceng/,'bell'],[/Takbir/,'notes'],[/Kristal/,'gem'],[/Masjid/,'mosque'],[/Audio/,'note'],[/Senyap/,'mute']];
     function skLabel(label) {
       const t = String(label).replace(/^[^A-Za-z]+/, '');
       const m = SK_MAP.find(([r]) => r.test(t));
@@ -3659,9 +3936,24 @@
         spacious: '1.25rem'
       };
       root.style.setProperty('--ui-gap', gapMap[gs.layoutDensity] || gapMap.normal);
-      root.setAttribute('data-ic-shape', ['square', 'rounded', 'squircle', 'circle'].includes(gs.iconShape) ? gs.iconShape : 'squircle');
+      root.setAttribute('data-ic-shape', ['square', 'rounded', 'squircle', 'circle', 'none', 'outline'].includes(gs.iconShape) ? gs.iconShape : 'squircle');
+      root.setAttribute('data-ic-oshape', ['square', 'rounded', 'squircle', 'circle'].includes(gs.iconOutlineShape) ? gs.iconOutlineShape : 'rounded');
       root.setAttribute('data-ic-pack', gs.iconPack || 'line_art');
-      root.setAttribute('data-surface', ['plain', 'polkadot', 'glass', 'sticker'].includes(gs.cardSurface) ? gs.cardSurface : 'glass');
+      root.setAttribute('data-dock', ['A', 'B', 'C', 'D'].includes(gs.dockStyle) ? gs.dockStyle : 'A');
+      root.setAttribute('data-dock-top', ['S', 'M', 'L'].includes(gs.dockTop) ? gs.dockTop : 'M');
+      root.setAttribute('data-dock-bottom', ['S', 'M', 'L'].includes(gs.dockBottom) ? gs.dockBottom : 'M');
+      if (typeof gsDockSync === 'function') gsDockSync();
+      root.setAttribute('data-surface', ['none', 'plain', 'tint', 'outline', 'paper', 'cloud', 'polaroid', 'ticket', 'aurora'].includes(gs.cardSurface) ? gs.cardSurface : 'plain');
+      {
+        const emo = gsEmoGraphemes(gs.cardEmoji);
+        if (emo.length) {
+          root.setAttribute('data-sf-emo', '1');
+          root.style.setProperty('--sf-emo-a', '"' + emo.slice(0, 2).join('') + '"');
+          root.style.setProperty('--sf-emo-b', '"' + emo.slice(2).join('') + '"');
+        } else {
+          root.removeAttribute('data-sf-emo');
+        }
+      }
 
       // Warna Wadah Ikon: Slate (#475569) = tampilan bawaan, warna lain menimpa semua wadah ikon
       const icBg = /^#[0-9a-fA-F]{6}$/.test(gs.iconBg || '') ? gs.iconBg.toUpperCase() : '#475569';
@@ -3802,6 +4094,7 @@
         tabTasbih.style.backgroundColor = 'transparent';
         tabTasbih.style.color = '';
       }
+      gsDockSync();
     }
 
     function switchGlobalApp(appName) {
@@ -3908,6 +4201,11 @@
 
       const body = document.getElementById('globalStudioScrollBody');
       if (!body) return;
+
+      if (currentStudioTab === 'mtfeat') {
+        body.innerHTML = mtRenderFeatSettings();
+        return;
+      }
 
       if (currentStudioTab === 'data') {
         body.innerHTML = `
@@ -4216,19 +4514,31 @@
 
             <div class="space-y-2 pt-1 border-t border-slate-100">
               <div class="text-[11px] font-bold text-slate-700">Gaya Kartu (Surface)</div>
-              <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-100">
+              <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-slate-100">
                 ${[
+                  { id: 'none', label: 'Tanpa Surface' },
                   { id: 'plain', label: 'Polos' },
-                  { id: 'polkadot', label: 'Polkadot Lucu' },
-                  { id: 'glass', label: 'Kaca / Glass' },
-                  { id: 'sticker', label: 'Stiker' }
+                  { id: 'tint', label: 'Wash Warna' },
+                  { id: 'outline', label: 'Outline' },
+                  { id: 'paper', label: 'Kertas Halus' },
+                  { id: 'cloud', label: 'Awan Pastel' },
+                  { id: 'polaroid', label: 'Polaroid' },
+                  { id: 'ticket', label: 'Tiket' },
+                  { id: 'aurora', label: 'Aurora Pastel' }
                 ].map(sf => {
-                  const active = (gs.cardSurface || 'glass') === sf.id;
+                  const active = (gs.cardSurface || 'plain') === sf.id;
                   return `<button type="button" onclick="gsSetCardSurface('${sf.id}')"
-                    style="${active ? `background-color:${accent};color:${contrast};` : ''}"
+                    style="${active ? `background-color:${accent};color:${contrast};border:1px solid ${accent};` : `border:1px solid color-mix(in srgb, ${accent} 28%, transparent);`}"
                     class="chip-btn py-2 px-1.5 rounded-xl text-[10px] font-extrabold transition ${active ? 'shadow-2xs' : 'text-slate-600'}">${sf.label}</button>`;
                 }).join('')}
               </div>
+            </div>
+
+            <div class="space-y-2 pt-1 border-t border-slate-100">
+              <div class="text-[11px] font-bold text-slate-700">Emoji Kartu <span class="font-semibold text-slate-400">(maks. 4, tampil di semua gaya)</span></div>
+              <input type="text" value="${gsEmoGraphemes(gs.cardEmoji).join('').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')}" placeholder="Ketik emoji sendiri, mis. ⭐🌸" aria-label="Emoji kartu"
+                oninput="gsSetCardEmoji(this.value, false)"
+                class="w-full px-3 py-2.5 rounded-xl bg-slate-100 border border-slate-200/80 text-base outline-none">
             </div>
 
             <div class="space-y-2 pt-1 border-t border-slate-100">
@@ -4246,6 +4556,45 @@
                 }).join('')}
               </div>
             </div>
+          </div>
+
+          <div class="bg-white border border-slate-200/80 rounded-3xl p-4 shadow-2xs space-y-3">
+            <div>
+              <div class="font-extrabold text-slate-900">Tampilan Dock Atas & Bawah</div>
+              <div class="text-[10px] text-slate-500">Bentuk tab Al-Qur'an/Buku di atas dan Bacaan/Tasbih di bawah</div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              ${[
+                { id: 'A', name: 'A · Kapsul seragam' },
+                { id: 'B', name: 'B · Dock ikon' },
+                { id: 'C', name: 'C · Bar penuh di tepi' },
+                { id: 'D', name: 'D · Kotak membulat' }
+              ].map(dk => {
+                const active = (gs.dockStyle || 'A') === dk.id;
+                return `<button type="button" onclick="gsSetDockStyle('${dk.id}')" aria-pressed="${active}"
+                  style="${active ? `border:2px solid ${accent};` : 'border:2px solid transparent;'}"
+                  class="p-1.5 rounded-2xl text-left transition bg-slate-50 ${active ? 'shadow-xs' : ''}">
+                  ${gsDockPreviewHTML(dk.id, accent)}
+                  <div class="text-[10px] font-extrabold mt-1.5 px-1 leading-tight ${active ? 'text-slate-900' : 'text-slate-600'}">${dk.name}</div>
+                </button>`;
+              }).join('')}
+            </div>
+            ${[
+              { key: 'dockTop', title: 'Ukuran Dock Atas', sub: "Tab Al-Qur'an/Buku, kalender, dan tombol +" },
+              { key: 'dockBottom', title: 'Ukuran Dock Bawah', sub: 'Tab Bacaan/Tasbih dan tombol pengaturan' }
+            ].map(r => `
+              <div>
+                <div class="text-[11px] font-extrabold text-slate-800">${r.title}</div>
+                <div class="text-[10px] text-slate-500 mb-1.5">${r.sub}</div>
+                <div class="grid grid-cols-3 gap-2">
+                  ${[{ id: 'S', label: 'Kecil' }, { id: 'M', label: 'Sedang' }, { id: 'L', label: 'Besar' }].map(o => {
+                    const active = (gs[r.key] || 'M') === o.id;
+                    return `<button type="button" onclick="gsSetDockSize('${r.key}','${o.id}')" aria-pressed="${active}"
+                      style="${active ? `background-color:${accent};color:${contrast};` : ''}"
+                      class="chip-btn py-2 px-1.5 rounded-xl text-[11px] font-extrabold transition ${active ? 'shadow-2xs' : 'text-slate-600'}">${o.label}</button>`;
+                  }).join('')}
+                </div>
+              </div>`).join('')}
           </div>
 
           ${gsFontCardHTML(accent, contrast)}
@@ -4280,7 +4629,9 @@
                 { id: 'square', label: 'Square' },
                 { id: 'rounded', label: 'Rounded Square' },
                 { id: 'squircle', label: 'Squircle' },
-                { id: 'circle', label: 'Circle' }
+                { id: 'circle', label: 'Circle' },
+                { id: 'none', label: 'Tanpa Wadah' },
+                { id: 'outline', label: 'Garis Tepi' }
               ].map(sh => {
                 const active = (gs.iconShape || 'squircle') === sh.id;
                 return `
@@ -4295,6 +4646,33 @@
                 `;
               }).join('')}
             </div>
+
+            ${(gs.iconShape === 'outline') ? `
+            <div class="pt-3 border-t border-slate-100 space-y-2.5">
+              <div>
+                <div class="font-extrabold text-slate-900">Bentuk Garis Tepi</div>
+                <div class="text-[10px] text-slate-500">Pilih bentuk untuk wadah garis tepi</div>
+              </div>
+              <div class="grid grid-cols-4 gap-2">
+                ${[
+                  { id: 'square', label: 'Kotak' },
+                  { id: 'rounded', label: 'Melengkung' },
+                  { id: 'squircle', label: 'Squircle' },
+                  { id: 'circle', label: 'Bulat' }
+                ].map(o => {
+                  const act = (gs.iconOutlineShape || 'rounded') === o.id;
+                  return `
+                  <button type="button" onclick="gsSetIconOutlineShape('${o.id}')" aria-pressed="${act}"
+                    style="${act ? `border-color:${accent};background-color:${accentSoft};` : ''}"
+                    class="py-2 px-1 rounded-2xl border flex flex-col items-center gap-1.5 transition ${act ? 'border-2 text-slate-900' : 'bg-slate-50 border-slate-200 text-slate-700'}">
+                    <span class="ic-prev w-10 h-10 shrink-0 flex items-center justify-center" data-shape="outline" data-oshape="${o.id}">
+                      <svg class="sk-ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="${SK_PATHS.star}"/></svg>
+                    </span>
+                    <span class="font-extrabold text-[10px] leading-tight text-center">${o.label}</span>
+                  </button>`;
+                }).join('')}
+              </div>
+            </div>` : ''}
 
             <div class="pt-3 border-t border-slate-100 space-y-2.5">
               <div>
@@ -4333,12 +4711,8 @@
               const styles = [
                 { id: 'none', label: 'Tanpa Animasi', icon: '<circle cx="12" cy="12" r="9"></circle><path d="M5.6 5.6l12.8 12.8"></path>' },
                 { id: 'gradient', label: 'Gradient Bergerak', icon: '<path d="M3 7c2-2 4-2 6 0s4 2 6 0 4-2 6 0"></path><path d="M3 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"></path><path d="M3 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"></path>' },
-                { id: 'bubbles', label: 'Gelembung Naik', icon: '<circle cx="8" cy="15.5" r="4"></circle><circle cx="16.5" cy="9" r="3"></circle><circle cx="15" cy="18.5" r="1.6"></circle>' },
-                { id: 'stars', label: 'Bintang Jatuh', icon: '<polygon points="12 3 14.8 9 21.3 9.8 16.5 14.3 17.8 20.8 12 17.5 6.2 20.8 7.5 14.3 2.7 9.8 9.2 9"></polygon>' },
-                { id: 'petals', label: 'Kelopak Jatuh', icon: '<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15"></path><path d="M5 19c3-5 6-8 10-10"></path>' },
-                { id: 'ripple', label: 'Riak Air', icon: '<path d="M12 3.5s6 6.3 6 10.5a6 6 0 0 1-12 0C6 9.8 12 3.5 12 3.5z"></path>' },
-                { id: 'hearts', label: 'Hati Melayang', icon: '<path d="M12 20s-7.5-4.6-9.2-9.4C1.6 7.4 3.4 4.5 6.5 4.5c2 0 3.5 1.1 5.5 3.2 2-2.1 3.5-3.2 5.5-3.2 3.1 0 4.9 2.9 3.7 6.1C19.5 15.4 12 20 12 20z"></path>' },
                 { id: 'custom_emoji', label: 'Emoji Custom', icon: '<circle cx="12" cy="12" r="9"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><path d="M9 9.5h.01M15 9.5h.01"></path>' },
+                { id: 'custom_sketch', label: 'Sketsa Custom', icon: '<path d=\"M4 20l4-1 11-11-3-3L5 16z\"></path><path d=\"M14 7l3 3\"></path>' },
                 { id: 'custom_text', label: 'Huruf Custom', icon: '<polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line>' }
               ];
               const pillIc = (o, active, fn, full, extra) => `
@@ -4355,7 +4729,7 @@
               ];
               const colors = [
                 { id: 'colorful', label: 'Warna-Warni' },
-                { id: 'bw', label: 'Hitam Putih' },
+                { id: 'custom', label: 'Warna Custom' },
                 { id: 'accent', label: 'Ikuti Aksen' },
                 { id: 'gold', label: 'Emas Hangat' }
               ];
@@ -4370,39 +4744,41 @@
                   <div class="text-[10px] text-slate-500">Animasi lembut di latar belakang aplikasi</div>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
-                  ${styles.map(o => pillIc(o, curS === o.id, 'gsSetBgAnim', o.id === 'hearts')).join('')}
+                  ${styles.map(o => pillIc(o, curS === o.id, 'gsSetBgAnim', o.id === 'custom_text')).join('')}
                 </div>
-                ${curS === 'custom_emoji' ? `
-                  <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-2">
-                    <div class="text-[11px] font-bold text-slate-700">Pilih Emoji untuk Animasi</div>
-                    <div class="flex items-start gap-2">
-                      <button type="button" onclick="document.getElementById('gs-custom-emoji').focus()" aria-label="Buka papan emoji"
-                        class="w-10 h-10 shrink-0 rounded-xl bg-white border border-slate-200 text-slate-600 flex items-center justify-center">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><path d="M9 9.5h.01M15 9.5h.01"></path></svg>
-                      </button>
-                      <textarea id="gs-custom-emoji" rows="2" oninput="gsSetCustomEmoji(this)"
-                        autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Emoji animasi"
-                        class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-slate-200 text-base text-slate-800 outline-none focus:border-slate-400 resize-none"
-                        style="height:4.5rem;overflow-y:auto;">${bgaEsc(cu.emoji)}</textarea>
+                ${curS === 'custom_sketch' ? (() => {
+                  const sel = bgaSketchSel();
+                  const ico = id => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BGA_SKETCH[id].p}</svg>`;
+                  return `
+                  <div class="space-y-2">
+                    <div class="text-[11px] text-slate-500">Pilih ikon sketsa (boleh lebih dari satu)</div>
+                    <div class="grid grid-cols-6 gap-1.5">
+                      ${Object.keys(BGA_SKETCH).map(id => `<button type="button" onclick="gsToggleSketch('${id}')" aria-pressed="${sel.indexOf(id) >= 0}" aria-label="${BGA_SKETCH[id].n}" class="gs-pill gs-pill-ic ${sel.indexOf(id) >= 0 ? 'gs-pill-active' : ''}" style="height:2.75rem;padding:0">${ico(id)}</button>`).join('')}
                     </div>
-                    <div class="text-[10px] text-slate-400">Bebas, isi sebanyak yang kamu mau</div>
+                    <div class="text-[11px] text-slate-500">Terpilih (${sel.length}), tap untuk menghapus</div>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${sel.map(id => `<button type="button" onclick="gsToggleSketch('${id}')" aria-label="Hapus ${BGA_SKETCH[id].n}" class="gs-pill gs-pill-ic" style="height:2.25rem;width:2.25rem;padding:0">${ico(id)}</button>`).join('')}
+                    </div>
+                  </div>`;
+                })() : ''}
+                ${curS === 'custom_emoji' ? `
+                  <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3">
+                    <input type="text" id="gs-custom-emoji" oninput="gsSetCustomEmoji(this)" value="${bgaEsc(cu.emoji)}" placeholder="Isi emoji sebanyak yang kamu mau"
+                      autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Emoji animasi"
+                      class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-base text-slate-800 outline-none focus:border-slate-400" />
                   </div>` : ''}
                 ${curS === 'custom_text' ? `
                   <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-2.5">
-                    <div>
-                      <div class="text-[11px] font-bold text-slate-700">Huruf / Kalimat Custom</div>
-                      <textarea id="gs-custom-text" rows="3" oninput="gsSetCustomText(this)" placeholder="Contoh: Allah"
-                        autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Huruf atau kalimat custom"
-                        class="mt-1.5 w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-base text-slate-800 outline-none focus:border-slate-400 resize-none"
-                        style="height:5.75rem;overflow-y:auto;">${bgaEsc(cu.text)}</textarea>
-                    </div>
-                    <div class="space-y-1.5">
-                      <div class="text-[11px] font-bold text-slate-700">Mode</div>
-                      <div class="grid grid-cols-2 gap-2">
-                        <button type="button" onclick="gsSetCustomTextMode('letters')" aria-pressed="${cu.mode === 'letters'}" class="gs-pill ${cu.mode === 'letters' ? 'gs-pill-active' : ''}">Huruf Acak</button>
-                        <button type="button" onclick="gsSetCustomTextMode('whole')" aria-pressed="${cu.mode === 'whole'}" class="gs-pill ${cu.mode === 'whole' ? 'gs-pill-active' : ''}">Kalimat Utuh</button>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[11px] font-bold text-slate-700">Mode Tampilan Teks</span>
+                      <div class="flex gap-1 p-1 rounded-xl bg-slate-200/70 text-[10px]">
+                        <button type="button" onclick="gsSetCustomTextMode('letters')" aria-pressed="${cu.mode === 'letters'}" style="${cu.mode === 'letters' ? `background-color:${accent};color:${contrast};` : ''}" class="chip-btn chip-xs px-2.5 py-1 rounded-lg font-bold transition ${cu.mode === 'letters' ? '' : 'text-slate-600'}">Huruf Acak</button>
+                        <button type="button" onclick="gsSetCustomTextMode('whole')" aria-pressed="${cu.mode === 'whole'}" style="${cu.mode === 'whole' ? `background-color:${accent};color:${contrast};` : ''}" class="chip-btn chip-xs px-2.5 py-1 rounded-lg font-bold transition ${cu.mode === 'whole' ? '' : 'text-slate-600'}">Kalimat Utuh</button>
                       </div>
                     </div>
+                    <input type="text" id="gs-custom-text" oninput="gsSetCustomText(this)" value="${bgaEsc(cu.text)}" placeholder="Contoh: Allah"
+                      autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Huruf atau kalimat custom"
+                      class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm font-bold text-slate-800 outline-none focus:border-slate-400" />
                   </div>` : ''}
                 ${curS !== 'none' ? `
                 <div class="pt-3 border-t border-slate-100 space-y-2.5">
@@ -4422,24 +4798,32 @@
                   <div class="grid grid-cols-2 gap-2">
                     ${colors.map((o, i) => pill(o, curC === o.id, 'gsSetBgAnimColor', colors.length % 2 === 1 && i === colors.length - 1)).join('')}
                   </div>
+                  ${curC === 'custom' ? `
+                  <label class="flex items-center gap-3 rounded-2xl bg-slate-50 border border-slate-200 p-3 cursor-pointer">
+                    <span class="relative w-10 h-10 rounded-full shrink-0 border border-slate-200" style="background:${bgaCustomHex()}">
+                      <input type="color" value="${bgaCustomHex().toLowerCase()}" oninput="gsSetBgAnimCustom(this.value); this.parentNode.style.background=this.value" aria-label="Pilih warna animasi" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+                    </span>
+                    <span class="min-w-0">
+                      <span class="block text-[11px] font-bold text-slate-700">Pilih warna sendiri</span>
+                      <span id="gs-bga-custom-hex" class="block text-[10px] text-slate-500">${bgaCustomHex()}</span>
+                    </span>
+                  </label>` : ''}
                 </div>`;
             })()}
           </div>
         `;
       } else if (currentStudioTab === 'motion') {
         const tapAnimOptions = [
-          { id: 'sparkle_star', label: '✦ Kilau Bintang' },
           { id: 'custom_text', label: 'ا ب ت Huruf Custom' },
           { id: 'custom_emoji', label: '✨ Emoji Custom' },
-          { id: 'sketch_heart', label: '♡ Hati Sketsa' },
+          { id: 'custom_sketch', label: '✎ Sketsa Custom' },
           { id: 'sketch_ripple', label: '◎ Riak Air Sketsa' },
-          { id: 'sketch_petal', label: '✿ Kelopak Sketsa' },
           { id: 'none', label: 'Tanpa Efek Ketuk' }
         ];
 
         const colorModes = [
           { id: 'colorful', label: 'Warna-Warni', dot: 'background:linear-gradient(135deg,#F97316,#10B981);' },
-          { id: 'monochrome', label: 'Hitam Putih', dot: 'background:#0F172A;' },
+          { id: 'custom', label: 'Warna Custom', dot: `background:${gs.tapCustomColor || '#F472B6'};` },
           { id: 'accent', label: 'Ikuti Aksen', dot: `background:${accent};` },
           { id: 'gold', label: 'Emas Hangat', dot: 'background:#F59E0B;' }
         ];
@@ -4490,14 +4874,29 @@
                 <input type="text" value="${gs.tapCustomText}" oninput="gsUpdateTapCustomText(this.value)"
                   placeholder="Ketik dzikir atau huruf Arab/Latin..."
                   class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-800 focus:outline-none" />
-                <div class="flex flex-wrap gap-1.5 text-[10px]">
-                  ${textPresets.map(tp => `
-                    <button type="button" onclick="gsApplyTapTextPreset('${tp.replace(/'/g, "\\'")}')"
-                      class="chip-btn chip-xs px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 font-arabic font-bold text-slate-700 transition">${tp}</button>
-                  `).join('')}
-                </div>
               </div>
             ` : ''}
+
+            ${gs.tapAnim === 'custom_sketch' ? (() => {
+              const sel = tapSketchSel();
+              const ico = id => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BGA_SKETCH[id].p}</svg>`;
+              return `
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                <div class="text-[11px] text-slate-500">Pilih ikon sketsa (boleh lebih dari satu)</div>
+                <div class="grid grid-cols-6 gap-1.5">
+                  ${Object.keys(BGA_SKETCH).map(id => {
+                    const on = sel.indexOf(id) >= 0;
+                    return `<button type="button" onclick="gsToggleTapSketch('${id}')" aria-pressed="${on}" aria-label="${BGA_SKETCH[id].n}"
+                      style="height:2.75rem;${on ? `background-color:${accent};color:${contrast};border-color:${accent};` : ''}"
+                      class="chip-btn flex items-center justify-center rounded-xl border ${on ? 'shadow-xs' : 'bg-white border-slate-200 text-slate-700'}">${ico(id)}</button>`;
+                  }).join('')}
+                </div>
+                <div class="text-[11px] text-slate-500">Terpilih (${sel.length}), tap untuk menghapus</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${sel.map(id => `<button type="button" onclick="gsToggleTapSketch('${id}')" aria-label="Hapus ${BGA_SKETCH[id].n}" style="height:2.25rem;width:2.25rem;" class="chip-btn flex items-center justify-center rounded-xl border bg-white border-slate-200 text-slate-700">${ico(id)}</button>`).join('')}
+                </div>
+              </div>`;
+            })() : ''}
 
             ${gs.tapAnim === 'custom_emoji' ? `
               <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
@@ -4527,6 +4926,16 @@
                     `;
                   }).join('')}
                 </div>
+                ${gs.tapColorMode === 'custom' ? `
+                <label class="flex items-center gap-3 rounded-2xl bg-slate-50 border border-slate-200 p-3 cursor-pointer">
+                  <span class="relative w-10 h-10 rounded-full shrink-0 border border-slate-200" style="background:${gs.tapCustomColor}">
+                    <input type="color" value="${String(gs.tapCustomColor).toLowerCase()}" oninput="gsSetTapCustomColor(this.value); this.parentNode.style.background=this.value" aria-label="Pilih warna partikel" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+                  </span>
+                  <span class="min-w-0">
+                    <span class="block text-[11px] font-bold text-slate-700">Pilih warna sendiri</span>
+                    <span id="gs-tap-custom-hex" class="block text-[10px] text-slate-500">${String(gs.tapCustomColor).toUpperCase()}</span>
+                  </span>
+                </label>` : ''}
               </div>
 
               <div class="pt-2 border-t border-slate-100 space-y-2">
@@ -4562,6 +4971,17 @@
                 </div>
               </div>
 
+              <div class="pt-2 border-t border-slate-100 space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-slate-700">Batas Jangkauan</span>
+                  <span id="gs-tap-range-val" class="text-[10px] font-extrabold text-slate-500">${Math.round(gs.tapRange || 100)}%</span>
+                </div>
+                <input type="range" min="40" max="200" step="10" value="${Math.round(gs.tapRange || 100)}"
+                  oninput="gsUpdateTapRange(this.value)" onchange="gsCommitTapRange()"
+                  style="accent-color:${accent};" class="w-full" />
+                <div class="flex items-center justify-between text-[9px] text-slate-400"><span>Dekat</span><span>Jauh</span></div>
+              </div>
+
               <div class="pt-2 border-t border-slate-100 space-y-2">
                 <div class="text-[11px] font-bold text-slate-700">Goyangan / Aliran</div>
                 <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-slate-100">
@@ -4583,13 +5003,11 @@
       } else {
         // TAB 4: PERAYAAN TERPADU (BERLAKU UNTUK TILAWAH/MAKTABAH & TASBIH DIGITAL)
         const celebStyles = [
-          { id: 'sparkle', label: '✦ Kilau Bintang' },
           { id: 'custom_text', label: 'ا ب ت Huruf Custom' },
           { id: 'custom_emoji', label: '✨ Emoji Custom' },
           { id: 'confetti', label: '🎊 Konfeti Meriah' },
           { id: 'pulse_ring', label: '◎ Cincin Cahaya' },
-          { id: 'sketch_heart', label: '♡ Hati Sketsa' },
-          { id: 'petal', label: '✿ Kelopak Bunga' },
+          { id: 'custom_sketch', label: '✎ Sketsa Custom' },
           { id: 'none', label: 'Tanpa Efek' }
         ];
 
@@ -4611,7 +5029,7 @@
 
         const colorModes = [
           { id: 'colorful', label: 'Warna-Warni', dot: 'background:linear-gradient(135deg,#F97316,#10B981);' },
-          { id: 'monochrome', label: 'Hitam Putih', dot: 'background:#0F172A;' },
+          { id: 'custom', label: 'Warna Custom', dot: `background:${gs.celebCustomColor || '#F472B6'};` },
           { id: 'accent', label: 'Ikuti Aksen', dot: `background:${accent};` },
           { id: 'gold', label: 'Emas Hangat', dot: 'background:#F59E0B;' }
         ];
@@ -4674,14 +5092,29 @@
                 <input type="text" value="${gs.celebCustomText}" oninput="gsUpdateCelebCustomText(this.value)"
                   placeholder="Ketik teks Arab/Latin..."
                   class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-800 focus:outline-none" />
-                <div class="flex flex-wrap gap-1.5 text-[10px]">
-                  ${textPresets.map(tp => `
-                    <button type="button" onclick="gsApplyCelebTextPreset('${tp.replace(/'/g, "\\'")}')"
-                      class="chip-btn chip-xs px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 font-arabic font-bold text-slate-700 transition">${tp}</button>
-                  `).join('')}
-                </div>
               </div>
             ` : ''}
+
+            ${gs.celebStyle === 'custom_sketch' ? (() => {
+              const sel = celebSketchSel();
+              const ico = id => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BGA_SKETCH[id].p}</svg>`;
+              return `
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                <div class="text-[11px] text-slate-500">Pilih ikon sketsa (boleh lebih dari satu)</div>
+                <div class="grid grid-cols-6 gap-1.5">
+                  ${Object.keys(BGA_SKETCH).map(id => {
+                    const on = sel.indexOf(id) >= 0;
+                    return `<button type="button" onclick="gsToggleCelebSketch('${id}')" aria-pressed="${on}" aria-label="${BGA_SKETCH[id].n}"
+                      style="height:2.75rem;${on ? `background-color:${accent};color:${contrast};border-color:${accent};` : ''}"
+                      class="chip-btn flex items-center justify-center rounded-xl border ${on ? 'shadow-xs' : 'bg-white border-slate-200 text-slate-700'}">${ico(id)}</button>`;
+                  }).join('')}
+                </div>
+                <div class="text-[11px] text-slate-500">Terpilih (${sel.length}), tap untuk menghapus</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${sel.map(id => `<button type="button" onclick="gsToggleCelebSketch('${id}')" aria-label="Hapus ${BGA_SKETCH[id].n}" style="height:2.25rem;width:2.25rem;" class="chip-btn flex items-center justify-center rounded-xl border bg-white border-slate-200 text-slate-700">${ico(id)}</button>`).join('')}
+                </div>
+              </div>`;
+            })() : ''}
 
             ${gs.celebStyle === 'custom_emoji' ? `
               <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
@@ -4766,6 +5199,16 @@
                     `;
                   }).join('')}
                 </div>
+                ${gs.celebColorMode === 'custom' ? `
+                <label class="mt-1.5 flex items-center gap-3 rounded-2xl bg-slate-50 border border-slate-200 p-3 cursor-pointer">
+                  <span class="relative w-10 h-10 rounded-full shrink-0 border border-slate-200" style="background:${gs.celebCustomColor}">
+                    <input type="color" value="${String(gs.celebCustomColor).toLowerCase()}" oninput="gsSetCelebCustomColor(this.value); this.parentNode.style.background=this.value" aria-label="Pilih warna partikel perayaan" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+                  </span>
+                  <span class="min-w-0">
+                    <span class="block text-[11px] font-bold text-slate-700">Pilih warna sendiri</span>
+                    <span id="gs-celeb-custom-hex" class="block text-[10px] text-slate-500">${String(gs.celebCustomColor).toUpperCase()}</span>
+                  </span>
+                </label>` : ''}
               </div>
 
               <!-- 5. FISIKA & KEHALUSAN -->
@@ -4866,17 +5309,19 @@
        ========================================================================= */
     var BGA_PALETTES = {
       colorful: ['#F472B6', '#FBBF24', '#34D399', '#60A5FA', '#A78BFA', '#FB7185', '#F59E0B'],
-      bw: ['#0F172A', '#FFFFFF', '#475569', '#F8FAFC'],
       accent: ['var(--accent)'],
       gold: ['#D4A017', '#F5C84C', '#FFE08A', '#E8B04B', '#C98B12']
     };
     var BGA_GRAD = {
       colorful: ['#FBCFE8', '#BFDBFE', '#BBF7D0', '#FDE68A'],
-      bw: ['#FFFFFF', '#9CA3AF', '#1F2937', '#E5E7EB'],
       accent: ['var(--accent)', 'rgba(255,255,255,0)', 'var(--accent)', 'rgba(255,255,255,0)'],
       gold: ['#FDE68A', '#F5C84C', '#FFF7D6', '#E8B04B']
     };
 
+    function bgaCustomHex() {
+      const h = (globalStudio && globalStudio.bgAnimCustom) || '#F472B6';
+      return /^#[0-9a-fA-F]{6}$/.test(h) ? h : '#F472B6';
+    }
     function bgaRand(a, b) { return a + Math.random() * (b - a); }
 
     /* ---- Emoji / huruf custom (localStorage: customEmoji, customText, customTextMode) ---- */
@@ -4905,7 +5350,7 @@
     /* ---- Arah gerak (localStorage: animationDirection = { <gaya>: <arah> }) ---- */
     var BGA_DIRS = ['up', 'down', 'diagonal', 'wave', 'breathe', 'scatter'];
     /* default = perilaku gaya lama (Riak: cincin diam di tempat -> Zoom Napas; Gradient: geser diagonal lama) */
-    var BGA_DIR_DEFAULT = { gradient: 'scatter', bubbles: 'up', stars: 'down', petals: 'down', ripple: 'breathe', hearts: 'up', custom_emoji: 'down', custom_text: 'up' };
+    var BGA_DIR_DEFAULT = { gradient: 'scatter', bubbles: 'up', stars: 'down', petals: 'down', ripple: 'breathe', hearts: 'up', custom_emoji: 'down', custom_sketch: 'down', custom_text: 'up' };
     var BGA_GRAD_MOVES = {
       up:       ['0%', '8%', '0%', '-8%'],
       down:     ['0%', '-8%', '0%', '8%'],
@@ -5019,15 +5464,78 @@
       return html;
     }
 
+    /* ---- Sketsa Custom: ikon garis (localStorage: customSketch = ["heart","star",...]) ---- */
+    var BGA_SKETCH = {
+      heart:{n:'Hati',p:'<path d="M12 20c-5-3.6-8.3-6.6-8.3-10.4C3.7 7 5.6 5.2 8 5.3c1.6.1 3 1 4 2.5 1-1.5 2.4-2.4 4-2.5 2.4-.1 4.3 1.7 4.3 4.3C20.3 13.4 17 16.4 12 20z"/>'},
+      star:{n:'Bintang',p:'<path d="M12 3.2l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.5l6-.7z"/>'},
+      moon:{n:'Bulan',p:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'},
+      cloud:{n:'Awan',p:'<path d="M7 18a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 8.5 4.8 4.8 0 0 1 17 18z"/>'},
+      leaf:{n:'Daun',p:'<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15"/><path d="M5 19c3-5 6-8 10-10"/>'},
+      drop:{n:'Tetes',p:'<path d="M12 3.5s6 6.3 6 10.5a6 6 0 0 1-12 0C6 9.8 12 3.5 12 3.5z"/>'},
+      bolt:{n:'Petir',p:'<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>'},
+      flower:{n:'Bunga',p:'<circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="6" r="2.6"/><circle cx="12" cy="18" r="2.6"/><circle cx="6.2" cy="9" r="2.6"/><circle cx="17.8" cy="9" r="2.6"/><circle cx="6.2" cy="15" r="2.6"/><circle cx="17.8" cy="15" r="2.6"/>'},
+      circle:{n:'Lingkaran',p:'<circle cx="12" cy="12" r="8"/>'},
+      sparkle:{n:'Kilau',p:'<path d="M10 4l1.6 4.4L16 10l-4.4 1.6L10 16l-1.6-4.4L4 10l4.4-1.6z"/><path d="M18 14l.8 2.2L21 17l-2.2.8L18 20l-.8-2.2L15 17l2.2-.8z"/>'},
+      sun:{n:'Matahari',p:'<circle cx="12" cy="12" r="3.6"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>'},
+      snow:{n:'Salju',p:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.5 4.5L12 6.5l2.5-2M9.5 19.5L12 17.5l2.5 2"/>'},
+      flame:{n:'Api',p:'<path d="M12 21a6 6 0 0 0 6-6c0-3.5-2.5-5-3.5-8-2 1-3 3-3 4.5-1.5-.5-2-2-2-3.5C7.5 9 6 11.5 6 15a6 6 0 0 0 6 6z"/>'},
+      feather:{n:'Bulu',p:'<path d="M20 4c-8 0-14 5-14 12v3h3c7 0 11-6 11-15z"/><path d="M5 20L15 10"/>'},
+      sprout:{n:'Tunas',p:'<path d="M12 21v-9"/><path d="M12 12c0-4-2.5-6-7-6 0 4 2.5 6 7 6z"/><path d="M12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/>'},
+      clover:{n:'Semanggi',p:'<circle cx="9" cy="9" r="3.2"/><circle cx="15" cy="9" r="3.2"/><circle cx="9" cy="15" r="3.2"/><circle cx="15" cy="15" r="3.2"/>'},
+      gem:{n:'Permata',p:'<path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9.5 4L8 9l4 11 4-11-1.5-5"/>'},
+      hexagon:{n:'Segi enam',p:'<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/>'},
+      triangle:{n:'Segitiga',p:'<path d="M12 4l9 15H3z"/>'},
+      butterfly:{n:'Kupu-kupu',p:'<path d="M12 8v11"/><path d="M12 12c-1-5-4-7-8-6 0 4 2 8 8 6z"/><path d="M12 12c1-5 4-7 8-6 0 4-2 8-8 6z"/><path d="M12 14c-4-1-6 1-6 4 3 1 6-1 6-4z"/><path d="M12 14c4-1 6 1 6 4-3 1-6-1-6-4z"/>'},
+      wave:{n:'Gelombang',p:'<path d="M3 12c2.2-4 4.2-4 6 0s3.8 4 6 0 4-4 6 0"/>'},
+      wind:{n:'Angin',p:'<path d="M3 9h10a3 3 0 1 0-3-3"/><path d="M3 14h14a3 3 0 1 1-3 3"/><path d="M3 19h6"/>'},
+      rainbow:{n:'Pelangi',p:'<path d="M3 18a9 9 0 0 1 18 0"/><path d="M7 18a5 5 0 0 1 10 0"/>'},
+      bell:{n:'Lonceng',p:'<path d="M6 17c1-1.5 1.5-3 1.5-6a4.5 4.5 0 0 1 9 0c0 3 .5 4.5 1.5 6z"/><path d="M10 20a2 2 0 0 0 4 0"/>'}
+    };
+    function bgaSketchSel() {
+      let a = null;
+      try { a = JSON.parse(localStorage.getItem('customSketch')); } catch (e) { a = null; }
+      if (!Array.isArray(a)) a = ['heart', 'star', 'leaf'];
+      return a.filter(id => BGA_SKETCH[id]);
+    }
+    function gsToggleSketch(id) {
+      if (!BGA_SKETCH[id]) return;
+      const sel = bgaSketchSel();
+      const i = sel.indexOf(id);
+      if (i >= 0) sel.splice(i, 1); else sel.push(id);
+      try { localStorage.setItem('customSketch', JSON.stringify(sel)); } catch (e) {}
+      bgAnimApply();
+      renderGlobalStudioBody();
+    }
+    function bgaBuildSketch(color, pick, dir) {
+      const sel = bgaSketchSel();
+      if (!sel.length) return '';
+      let html = '';
+      for (let i = 0; i < 16; i++) {
+        const size = bgaRand(16, 30);
+        const p = bgaPath(dir, size);
+        const ic = BGA_SKETCH[sel[Math.floor(Math.random() * sel.length)]];
+        html += '<i class="bga-p bga-free bga-glyph' + (p.cls ? ' ' + p.cls : '') + '" style="' + bgaVars(p, size, bgaRand(0.3, 0.55), pick()) + '">' +
+          '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:block">' + ic.p + '</svg></i>';
+      }
+      return html;
+    }
+
     function bgaBuild(style, color) {
-      const pal = BGA_PALETTES[color] || BGA_PALETTES.colorful;
+      let pal = BGA_PALETTES[color] || BGA_PALETTES.colorful;
+      let customGrad = null;
+      if (color === 'custom') {
+        const h = bgaCustomHex();
+        pal = [h, 'color-mix(in srgb, ' + h + ' 70%, #fff)', 'color-mix(in srgb, ' + h + ' 82%, #000)'];
+        customGrad = [h, 'color-mix(in srgb, ' + h + ' 45%, #fff)', 'color-mix(in srgb, ' + h + ' 80%, #000)', 'color-mix(in srgb, ' + h + ' 25%, #fff)'];
+      }
       const pick = () => pal[Math.floor(Math.random() * pal.length)];
       if (style === 'none') return '';
       const dir = bgaDirFor(style);
+      if (style === 'custom_sketch') return bgaBuildSketch(color, pick, dir);
       if (style === 'custom_emoji' || style === 'custom_text') return bgaBuildCustom(style, color, pick, dir);
 
       if (style === 'gradient') {
-        const g = BGA_GRAD[color] || BGA_GRAD.colorful;
+        const g = customGrad || BGA_GRAD[color] || BGA_GRAD.colorful;
         const lin = 'linear-gradient(120deg,' + g.concat([g[0]]).join(',') + ')';
         const rad = 'radial-gradient(circle at 25% 30%,' + g[0] + ' 0%,transparent 45%),radial-gradient(circle at 75% 70%,' + g[2] + ' 0%,transparent 45%)';
         let gm = '';
@@ -5074,7 +5582,8 @@
         const cu = bgaCustom();
         extra = style === 'custom_emoji' ? cu.emoji : cu.mode + '|' + cu.text;
       }
-      const sig = 'v5|' + style + '|' + color + '|' + (style === 'none' ? '' : bgaDirFor(style)) + '|' + extra;
+      if (style === 'custom_sketch') extra = bgaSketchSel().join(',');
+      const sig = 'v5|' + style + '|' + color + (color === 'custom' ? bgaCustomHex() : '') + '|' + (style === 'none' ? '' : bgaDirFor(style)) + '|' + extra;
       ['module-maktabah', 'module-tasbih'].forEach(id => {
         const mod = document.getElementById(id);
         if (!mod) return;
@@ -5128,6 +5637,15 @@
       try { localStorage.setItem('customTextMode', mode === 'whole' ? 'whole' : 'letters'); } catch (e) {}
       bgAnimApply();
       renderGlobalStudioBody();
+    }
+
+    function gsSetBgAnimCustom(hex) {
+      if (!/^#[0-9a-fA-F]{6}$/.test(hex || '')) return;
+      globalStudio.bgAnimCustom = hex.toUpperCase();
+      saveGlobalStudio();
+      bgAnimApply();
+      const sw = document.getElementById('gs-bga-custom-hex');
+      if (sw) sw.textContent = hex.toUpperCase();
     }
 
     function gsSetBgAnimColor(id) {
@@ -5191,6 +5709,14 @@
       renderGlobalStudioBody();
     }
 
+    function gsSetIconOutlineShape(key) {
+      if (!['square', 'rounded', 'squircle', 'circle'].includes(key)) return;
+      globalStudio.iconOutlineShape = key;
+      saveGlobalStudio();
+      applyGlobalStudioVariables();
+      renderGlobalStudioBody();
+    }
+
     function gsSetCardRadius(radKey) {
       globalStudio.cardRadius = radKey;
       saveGlobalStudio();
@@ -5198,8 +5724,83 @@
       renderGlobalStudioBody();
     }
 
+    function gsEmoGraphemes(v) {
+      const t = String(v || '').replace(/[\s"'\\<>&]/g, '');
+      try { return Array.from(new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(t), x => x.segment).slice(0, 4); }
+      catch (e) { return Array.from(t).slice(0, 4); }
+    }
+
+    function gsSetCardEmoji(val, rerender) {
+      globalStudio.cardEmoji = gsEmoGraphemes(val).join('');
+      saveGlobalStudio();
+      applyGlobalStudioVariables();
+      if (rerender) renderGlobalStudioBody();
+    }
+
+    function gsAddCardEmoji(e) {
+      const cur = gsEmoGraphemes(globalStudio.cardEmoji);
+      cur.push(e);
+      gsSetCardEmoji(cur.slice(-4).join(''), true);
+    }
+
+    /* ---------- Gaya Dock Atas & Bawah ---------- */
+    function gsDockSync() {
+      try {
+        const mark = (id, on) => { const el = document.getElementById(id); if (el) el.setAttribute('data-on', on ? '1' : '0'); };
+        mark('globalTabMaktabah', currentGlobalApp !== 'tasbih');
+        mark('globalTabTasbih', currentGlobalApp === 'tasbih');
+        const q = mtState.activeMode === 'quran';
+        mark('mt-tab-mode-quran', q);
+        mark('mt-tab-mode-book', !q);
+        const nav = document.getElementById('globalBottomNavBar');
+        if (nav) nav.style.setProperty('--dk-ac', globalStudio.accent || '#475569');
+        const hdr = document.getElementById('mt-hdr');
+        if (hdr) hdr.style.setProperty('--dk-ac', mtGetPackTheme().accent);
+      } catch (e) {}
+    }
+
+    function gsSetDockStyle(key) {
+      if (!['A', 'B', 'C', 'D'].includes(key)) return;
+      globalStudio.dockStyle = key;
+      saveGlobalStudio();
+      applyGlobalStudioVariables();
+      renderGlobalStudioBody();
+    }
+
+    function gsSetDockSize(which, val) {
+      if (!['dockTop', 'dockBottom'].includes(which) || !['S', 'M', 'L'].includes(val)) return;
+      globalStudio[which] = val;
+      saveGlobalStudio();
+      applyGlobalStudioVariables();
+      renderGlobalStudioBody();
+    }
+
+    function gsDockPreviewHTML(id, ac) {
+      const bd = '1px solid rgba(148,163,184,.65)';
+      const ln = 'rgba(148,163,184,.55)';
+      const i = (w, h, r, bg, ex) => `<i style="display:block;flex:none;width:${w};height:${h};border-radius:${r};background:${bg || 'transparent'};${ex || ''}"></i>`;
+      const row = (inner, ex) => `<div style="display:flex;align-items:center;gap:3px;${ex || ''}">${inner}</div>`;
+      const body = `<div style="display:flex;flex-direction:column;gap:3px;padding:2px 2px">${i('70%', '4px', '3px', ln)}${i('50%', '4px', '3px', ln)}</div>`;
+      const soft = `color-mix(in srgb, ${ac} 30%, transparent)`;
+      let top, bottom;
+      if (id === 'A' || id === 'D') {
+        const r = id === 'A' ? '9px' : '5px';
+        const act = id === 'A' ? ac : soft;
+        top = row(`<div style="flex:1;display:flex;border:${bd};border-radius:${r};padding:1.5px;">${i('50%', '9px', r, act)}${i('50%', '9px', r)}</div>${i('15px', '13px', r, '', 'border:' + bd)}${i('13px', '13px', id === 'A' ? '50%' : r, '', 'border:' + bd)}`);
+        bottom = row(`<div style="flex:1;display:flex;border:${bd};border-radius:${r};padding:1.5px;">${i('50%', '9px', r, act)}${i('50%', '9px', r)}</div>${i('13px', '13px', id === 'A' ? '50%' : r, '', 'border:' + bd)}`);
+      } else if (id === 'B') {
+        top = row(`<div style="display:flex;gap:2px;border:${bd};border-radius:9px;padding:1.5px;">${i('26px', '9px', '9px', ac)}${i('9px', '9px', '50%', ln)}</div><div style="flex:1"></div>${i('13px', '13px', '50%', '', 'border:' + bd)}${i('13px', '13px', '50%', '', 'border:' + bd)}`);
+        bottom = row(`<div style="display:flex;gap:3px;align-items:center;border:${bd};border-radius:9px;padding:1.5px 2px;">${i('24px', '9px', '9px', ac)}${i('8px', '8px', '50%', ln)}${i('8px', '8px', '50%', ln)}</div>`, 'justify-content:center;');
+      } else {
+        top = row(`<span style="padding-bottom:2px;border-bottom:2px solid ${ac}">${i('18px', '4px', '2px', 'rgba(100,116,139,.85)')}</span>${i('14px', '4px', '2px', ln)}<div style="flex:1"></div>${i('9px', '9px', '2px', ln)}${i('9px', '9px', '2px', ln)}`, 'border-bottom:' + bd + ';margin:0 -6px;padding:0 6px 0;');
+        const col = (c) => `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px">${i('8px', '8px', '50%', c)}${i('14px', '3px', '2px', c)}</div>`;
+        bottom = row(col(ac) + col(ln) + col(ln), 'border-top:' + bd + ';margin:0 -6px -6px;padding:4px 6px;');
+      }
+      return `<div style="display:flex;flex-direction:column;justify-content:space-between;gap:6px;height:84px;padding:6px;border-radius:10px;overflow:hidden;background:var(--mt-subcard-bg,#F8FAFC);border:1px solid rgba(148,163,184,.3)">${top}${body}${bottom}</div>`;
+    }
+
     function gsSetCardSurface(key) {
-      if (!['plain', 'polkadot', 'glass', 'sticker'].includes(key)) return;
+      if (!['none', 'plain', 'tint', 'outline', 'paper', 'cloud', 'polaroid', 'ticket', 'aurora'].includes(key)) return;
       globalStudio.cardSurface = key;
       saveGlobalStudio();
       applyGlobalStudioVariables();
@@ -5220,6 +5821,21 @@
       if (animKey !== 'none') {
         spawnGlobalTapParticles(window.innerWidth / 2, window.innerHeight * 0.36);
       }
+    }
+
+    function tapSketchSel() {
+      const a = Array.isArray(globalStudio.tapSketch) ? globalStudio.tapSketch : [];
+      return a.filter(id => BGA_SKETCH[id]);
+    }
+    function gsToggleTapSketch(id) {
+      if (!BGA_SKETCH[id]) return;
+      const sel = tapSketchSel();
+      const i = sel.indexOf(id);
+      if (i >= 0) sel.splice(i, 1); else sel.push(id);
+      globalStudio.tapSketch = sel;
+      saveGlobalStudio();
+      renderGlobalStudioBody();
+      if (sel.length) spawnGlobalTapParticles(window.innerWidth / 2, window.innerHeight * 0.36);
     }
 
     function gsSetTapTextMode(mode) {
@@ -5247,6 +5863,15 @@
       saveGlobalStudio();
     }
 
+    function gsSetTapCustomColor(hex) {
+      if (!/^#[0-9a-fA-F]{6}$/.test(hex || '')) return;
+      globalStudio.tapCustomColor = hex.toUpperCase();
+      saveGlobalStudio();
+      const el = document.getElementById('gs-tap-custom-hex');
+      if (el) el.textContent = hex.toUpperCase();
+      spawnGlobalTapParticles(window.innerWidth / 2, window.innerHeight * 0.36);
+    }
+
     function gsSetTapColorMode(mode) {
       globalStudio.tapColorMode = mode;
       saveGlobalStudio();
@@ -5258,6 +5883,17 @@
       globalStudio.tapDensity = den;
       saveGlobalStudio();
       renderGlobalStudioBody();
+      spawnGlobalTapParticles(window.innerWidth / 2, window.innerHeight * 0.36);
+    }
+
+    function gsUpdateTapRange(v) {
+      const n = Math.min(200, Math.max(40, Number(v) || 100));
+      globalStudio.tapRange = n;
+      const el = document.getElementById('gs-tap-range-val');
+      if (el) el.textContent = n + '%';
+    }
+    function gsCommitTapRange() {
+      saveGlobalStudio();
       spawnGlobalTapParticles(window.innerWidth / 2, window.innerHeight * 0.36);
     }
 
@@ -5275,6 +5911,40 @@
       saveGlobalStudio();
       renderGlobalStudioBody();
       spawnGlobalTapParticles(window.innerWidth / 2, window.innerHeight * 0.36);
+    }
+
+    /* Sketsa perayaan: ikon garis dirender sebagai gambar SVG (cache per ikon+warna) */
+    const GS_SKETCH_IMG_CACHE = {};
+    function gsSketchImg(id, color) {
+      const key = id + '|' + color;
+      if (GS_SKETCH_IMG_CACHE[key]) return GS_SKETCH_IMG_CACHE[key];
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${BGA_SKETCH[id].p}</svg>`;
+      const img = new Image();
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      GS_SKETCH_IMG_CACHE[key] = img;
+      return img;
+    }
+    function celebSketchSel() {
+      const a = Array.isArray(globalStudio.celebSketch) ? globalStudio.celebSketch : [];
+      return a.filter(id => BGA_SKETCH[id]);
+    }
+    function gsToggleCelebSketch(id) {
+      if (!BGA_SKETCH[id]) return;
+      const sel = celebSketchSel();
+      const i = sel.indexOf(id);
+      if (i >= 0) sel.splice(i, 1); else sel.push(id);
+      globalStudio.celebSketch = sel;
+      saveGlobalStudio();
+      renderGlobalStudioBody();
+      if (sel.length) triggerUnifiedTargetCelebration({ x: window.innerWidth / 2, y: window.innerHeight * 0.42, skipAudio: true });
+    }
+    function gsSetCelebCustomColor(hex) {
+      if (!/^#[0-9a-fA-F]{6}$/.test(hex || '')) return;
+      globalStudio.celebCustomColor = hex.toUpperCase();
+      saveGlobalStudio();
+      const el = document.getElementById('gs-celeb-custom-hex');
+      if (el) el.textContent = hex.toUpperCase();
+      triggerUnifiedTargetCelebration({ x: window.innerWidth / 2, y: window.innerHeight * 0.42, skipAudio: true });
     }
 
     /* Unified Celebration Setters inside General Settings */
@@ -5441,7 +6111,7 @@
     }
 
     /* ---------- Cadangkan: ekspor semua data localStorage aplikasi ke file .json ---------- */
-    const GS_BACKUP_EXTRA_KEYS = ['customEmoji', 'customText', 'customTextMode', 'animationDirection'];
+    const GS_BACKUP_EXTRA_KEYS = ['customSketch', 'customEmoji', 'customText', 'customTextMode', 'animationDirection'];
 
     function gsCollectBackupData() {
       const keys = new Set([
@@ -5852,6 +6522,10 @@
         'x': `<path d="M18 6L6 18M6 6l12 12" fill="none"/>`,
         'check': `<path d="M5 12l5 5L20 7" fill="none"/>`,
         'chevron-right': `<path d="M9 6l6 6-6 6" fill="none"/>`,
+        'chevron-left': `<path d="M15 6l-6 6 6 6" fill="none"/>`,
+        'chevron-down': `<path d="M6 9l6 6 6-6" fill="none"/>`,
+        'chevron-up': `<path d="M18 15l-6-6-6 6" fill="none"/>`,
+        'search': `<circle cx="11" cy="11" r="7" fill="${fillAttr}" fill-opacity="${fillOpacity}"/><path d="M20 20l-3.5-3.5" fill="none"/>`,
         'trash': `<path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z" fill="${fillAttr}" fill-opacity="${fillOpacity}"/>`,
         'sparkles': `<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" fill="${fillAttr}" fill-opacity="${fillOpacity}"/>`,
         'pause': `<circle cx="12" cy="12" r="9" fill="${fillAttr}" fill-opacity="${fillOpacity}"/><path d="M10 9v6m4-6v6" fill="none"/>`
@@ -5880,7 +6554,7 @@
     const MT_DEFAULT_STATE = {
       activeMode: 'quran',
       activeBookId: 'book-1',
-      selectedCoverColor: '#4F46E5',
+      selectedCoverColor: '#A5B4FC',
       confirmDeleteBookId: null,
       bookFilter: 'all',
       quran: {
@@ -5957,6 +6631,8 @@
 
     let mtState = mtLoadState();
     mtEnsureCats();
+    mtRollover();
+    mtTimerSettle();
 
     /* Kategori buku: mtState.categories = [{id, name}] (urutan = urutan di bar), book.catId = id kategori
        (null = tanpa kategori, hanya muncul di Semua). Semua tersimpan lewat mtSaveState() -> localStorage. */
@@ -6095,14 +6771,22 @@
 
       const prevToday = item.todayPages;
       item.todayPages += pagesToAdd;
+      mtLogPages(item, pagesToAdd);
       item.currentPage = Math.min(item.totalPages, item.currentPage + pagesToAdd);
 
       if (mtState.activeMode === 'quran') {
         item.currentJuz = Math.min(30, Math.max(1, Math.ceil(item.currentPage / 20)));
+        if (item.currentPage >= item.totalPages) {
+          item.khatamCount = (item.khatamCount || 0) + 1;
+          (item.khatamLog = item.khatamLog || []).push(mtDateKey());
+          item.currentPage = 0; item.currentJuz = 1; item.plan = null;
+          const kn = item.khatamCount;
+          setTimeout(() => mtShowToast('Alhamdulillah, khatam ke-' + kn + '! Putaran baru dimulai'), 800);
+        }
       } else {
         const totalChapters = Math.max(1, Math.ceil(item.totalPages / item.pagesPerChapter));
         item.currentChapter = Math.min(totalChapters, Math.max(1, Math.ceil(item.currentPage / item.pagesPerChapter)));
-        if (item.currentPage >= item.totalPages) item.status = 'finished';
+        if (item.currentPage >= item.totalPages) { item.status = 'finished'; if (!item.finishedAt) item.finishedAt = mtDateKey(); }
       }
 
       item.weekStreak[new Date().getDay()] = true;
@@ -6143,6 +6827,7 @@
       if (item.todayPages <= 0) return;
       const rollback = Math.min(item.todayPages, Math.max(1, Number(pages) || 1));
       item.todayPages = Math.max(0, item.todayPages - rollback);
+      mtLogPages(item, -rollback);
       item.currentPage = Math.max(0, item.currentPage - rollback);
       if (mtState.activeMode === 'quran') {
         item.currentJuz = Math.min(30, Math.max(1, Math.ceil(item.currentPage / 20)));
@@ -6158,6 +6843,7 @@
     function mtOpenLayoutSheet(e) {
       if (e) e.stopPropagation();
       mtOpenSheet('mt-sheet-layout');
+      const lb = document.getElementById('mt-layout-sheet-body'); if (lb) lb.innerHTML = '';
       mtRenderLayoutSheetBody();
     }
 
@@ -6165,12 +6851,14 @@
        TATA LETAK KARTU BACAAN — 4 LAYOUT BARU (berlaku untuk Tilawah & Buku)
        ========================================================================= */
     const MT_LAYOUT_KEY = 'wirdly_mt_layout_v2';
-    const MT_LAYOUTS = ['klasik', 'bento', 'zen', 'mini'];
+    const MT_LAYOUTS = ['klasik', 'bento', 'zen', 'mini', 'nocincin', 'nohead'];
     const MT_LAYOUT_NAMES = {
       klasik: 'Klasik Terstruktur',
       bento: 'Bento Ringkas',
       zen: 'Zen Fokus Utama',
-      mini: 'Mini Ringkas'
+      mini: 'Mini Ringkas',
+      nocincin: 'Tanpa Cincin',
+      nohead: 'Tanpa Header'
     };
 
     function mtGetLayout() {
@@ -6189,6 +6877,24 @@
       mtRenderMain();
       mtCloseSheet('mt-sheet-layout');
       mtShowToast('Tata letak: ' + MT_LAYOUT_NAMES[id]);
+    }
+
+    function mtLsGo(i) {
+      const sc = document.getElementById('mt-ls-scroller');
+      if (sc) sc.scrollTo({ left: i * sc.clientWidth, behavior: 'smooth' });
+    }
+    function mtLsSync() {
+      const sc = document.getElementById('mt-ls-scroller');
+      if (!sc) return;
+      const idx = sc.clientWidth ? Math.round(sc.scrollLeft / sc.clientWidth) : 0;
+      const a = mtGetPackTheme().accent;
+      [0, 1].forEach(i => {
+        const b = document.getElementById('mt-ls-tab-' + i);
+        if (!b) return;
+        const on = i === idx;
+        b.style.backgroundColor = on ? a : 'transparent';
+        b.style.color = on ? gsIconFgFor(a) : '#64748B';
+      });
     }
 
     function mtRenderLayoutSheetBody() {
@@ -6237,7 +6943,14 @@
         }
       ];
 
+      layouts.push(...mtExtraLayoutPreviews(a, box, dots));
+
+      const prevScroll = (document.getElementById('mt-ls-scroller') || {}).scrollLeft || 0;
+      const tabBtn = (i, t) => `<button type="button" id="mt-ls-tab-${i}" onclick="mtLsGo(${i})" class="flex-1 py-2 rounded-xl text-[11px] font-extrabold transition">${t}</button>`;
       container.innerHTML = `
+        <div class="flex gap-1 p-1 rounded-2xl bg-slate-100 mb-3">${tabBtn(0, 'Tata Letak')}${tabBtn(1, 'Fitur')}</div>
+        <div id="mt-ls-scroller" onscroll="mtLsSync()" class="no-scrollbar" style="display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;">
+        <div style="flex:0 0 100%;scroll-snap-align:start;max-height:58dvh;overflow-y:auto;" class="clean-scroll">
         <div class="grid grid-cols-2 gap-2.5 pb-1">
           ${layouts.map(l => {
             const active = current === l.id;
@@ -6257,7 +6970,15 @@
             `;
           }).join('')}
         </div>
+        </div>
+        <div style="flex:0 0 100%;scroll-snap-align:start;max-height:58dvh;overflow-y:auto;" class="clean-scroll">
+          ${mtRenderFeatSettings()}
+        </div>
+        </div>
       `;
+      const sc = document.getElementById('mt-ls-scroller');
+      if (sc) { sc.scrollLeft = prevScroll; }
+      mtLsSync();
     }
 
     function mtFillCategorySelect() {
@@ -6314,7 +7035,7 @@
         todayPages: 0,
         inputUnit: 'page',
         status: 'reading',
-        coverColor: mtState.selectedCoverColor || '#4F46E5',
+        coverColor: mtState.selectedCoverColor || '#A5B4FC',
         weekStreak: [false, false, false, false, false, false, false],
         notes: []
       };
@@ -6848,7 +7569,7 @@
 
       const head = `
         <div class="flex items-center gap-3 mb-4">
-          <div class="w-10 h-10 rounded-2xl shrink-0 flex items-center justify-center text-white" style="background-color:${b.coverColor}">${mtGetPackIconSVG('book-open', 18)}</div>
+          <div class="w-10 h-10 rounded-2xl shrink-0 flex items-center justify-center" style="background-color:${b.coverColor};color:${gsIconFgFor(b.coverColor)}">${mtGetPackIconSVG('book-open', 18)}</div>
           <div class="flex-1 min-w-0">
             <h2 class="text-base font-extrabold text-slate-800 truncate">${mtEsc(b.title)}</h2>
             <p class="text-[11px] text-slate-500 truncate">${mtEsc(b.author)}${b.category ? ' • ' + mtEsc(b.category) : ''}</p>
@@ -7114,6 +7835,7 @@
         mtRenderBookBar();
       }
       mtHydratePackIcons();
+      if (typeof gsDockSync === 'function') gsDockSync();
     }
 
     /* =========================================================================
@@ -7186,6 +7908,7 @@
         const done = !!c.item.weekStreak[i];
         const isToday = i === ti;
         const paused = c.isQuran && c.item.pauseMode && isToday;
+        const missed = c.isQuran && mtFeatOn('showCatchup') && i < ti && !done && !paused && mtDateKey(d) >= (mtState.firstDay || '0');
         let cls = 'bg-white border border-slate-200/80 text-slate-500';
         let st = '';
         let inner = d.getDate();
@@ -7195,6 +7918,9 @@
         } else if (done) {
           cls = 'border border-transparent';
           st = `background-color:${c.theme.accent};color:${c.contrast};`;
+        } else if (missed) {
+          cls = 'bg-white border-2 border-dashed text-slate-700';
+          st = 'border-color:#F59E0B;';
         } else if (isToday) {
           cls = 'bg-white border-2 text-slate-800';
           st = `border-color:${c.theme.accent};`;
@@ -7203,7 +7929,7 @@
           ? `<span class="ic-box absolute -right-0.5 -bottom-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 text-white flex items-center justify-center ring-2 ring-white">${MT_CHECK_SVG(8)}</span>` : '';
         return `
           <div class="flex flex-col items-center gap-1 min-w-0">
-            <div class="relative ${sq ? 'rounded-xl' : 'rounded-full'} ${cls} flex items-center justify-center font-extrabold text-[13px]" style="${st}width:${size}px;height:${size}px;">${inner}${badge}</div>
+            <div ${missed ? 'onclick="mtOpenCatchup()" role="button" aria-label="Isi susulan"' : ''} class="relative ${missed ? 'cursor-pointer ' : ''}${sq ? 'rounded-xl' : 'rounded-full'} ${cls} flex items-center justify-center font-extrabold text-[13px]" style="${st}width:${size}px;height:${size}px;">${inner}${badge}</div>
             <span class="text-[10px] ${isToday ? 'font-extrabold text-slate-800 underline decoration-2 underline-offset-4' : 'font-medium text-slate-400'}">${nm}</span>
           </div>`;
       }).join('')}</div>`;
@@ -7214,7 +7940,7 @@
       const it = c.item;
       return `
         <div class="flex items-center gap-2.5 ${line ? 'pb-3 mb-3 border-b border-slate-100' : ''}">
-          <div class="ic-box w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0" style="background-color:${it.coverColor}">${mtGetPackIconSVG('book-open', 18)}</div>
+          <div class="ic-box w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background-color:${it.coverColor};color:${gsIconFgFor(it.coverColor)}">${mtGetPackIconSVG('book-open', 18)}</div>
           <div class="flex-1 min-w-0 ${center ? 'text-center' : ''}">
             <div class="text-sm font-extrabold text-slate-800 truncate">${it.title}</div>
             <div class="text-[11px] text-slate-400 leading-tight line-clamp-2">${it.author}${it.category ? ' • ' + it.category : ''}</div>
@@ -7225,6 +7951,10 @@
     }
 
     function mtUiPauseCard(c) {
+      return mtFeatCards(c) + (c.isQuran && mtFeatOn('showPause') ? mtUiPauseCardBase(c) : '');
+    }
+
+    function mtUiPauseCardBase(c) {
       if (!c.isQuran) return '';
       const on = !!c.item.pauseMode;
       return `
@@ -7258,6 +7988,381 @@
           </div>
           <span class="text-slate-400 shrink-0">${mtGetPackIconSVG('chevron-right', 14)}</span>
         </button>`;
+    }
+
+    /* =========================================================================
+       FITUR BARU TILAWAH & BUKU: statistik, susulan, target khatam, timer baca,
+       target tahunan, riwayat & rekap. Semua data tersimpan di mtState (localStorage).
+       ========================================================================= */
+    const MT_FEAT_KEYS = ['showStats', 'showCatchup', 'showKhatamTarget', 'showPause', 'showTimer', 'showYearGoal'];
+    function mtFeatOn(k) { return mtState.settings[k] !== false; }
+    function mtDateKey(d) { const x = d || new Date(); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); }
+    function mtKeyToDate(k) { const p = k.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+    function mtWeekStart(d) { const w = new Date(d || new Date()); w.setHours(0, 0, 0, 0); w.setDate(w.getDate() - w.getDay()); return w; }
+    function mtFmtDay(d) { return new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'short' }).format(d); }
+    function mtFmtShort(d) { return new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(d); }
+    function mtFmtMin(m) { m = Math.round(m || 0); if (m < 60) return m + ' mnt'; return Math.floor(m / 60) + ' j ' + (m % 60) + ' mnt'; }
+
+    function mtEnsureFeatState() {
+      if (!mtState.log || typeof mtState.log !== 'object') mtState.log = {};
+      if (!mtState.yearGoal) mtState.yearGoal = { target: 24 };
+      if (!mtState.timer) mtState.timer = { running: false, paused: false, dur: 25, endAt: 0, leftMs: 0, itemId: null };
+      if (!mtState.firstDay) mtState.firstDay = mtDateKey(mtWeekStart());
+      const q = mtState.quran;
+      if (q.khatamCount === undefined) q.khatamCount = 0;
+      if (!q.khatamLog) q.khatamLog = [];
+      if (!q.bestStreak) q.bestStreak = 0;
+    }
+
+    /* Pergantian hari: reset capaian hari ini, reset baris pekan saat pekan baru. */
+    function mtRollover() {
+      mtEnsureFeatState();
+      const today = mtDateKey();
+      if (!mtState.lastDay) { mtState.lastDay = today; mtState.lastWeek = mtDateKey(mtWeekStart()); mtSaveState(); return; }
+      if (mtState.lastDay === today) return;
+      const wk = mtDateKey(mtWeekStart());
+      const all = [mtState.quran, ...mtState.books];
+      all.forEach(it => { it.todayPages = 0; if (mtState.lastWeek !== wk) it.weekStreak = [false, false, false, false, false, false, false]; });
+      mtState.lastDay = today; mtState.lastWeek = wk;
+      mtSaveState();
+    }
+
+    function mtLogPages(item, n, key) {
+      mtEnsureFeatState();
+      const k = key || mtDateKey();
+      const id = item === mtState.quran ? 'quran' : item.id;
+      const l = mtState.log[k] || (mtState.log[k] = { p: {}, m: {} });
+      if (!l.p) l.p = {}; if (!l.m) l.m = {};
+      l.p[id] = Math.max(0, (l.p[id] || 0) + n);
+    }
+    function mtQDayPages(k) { const l = mtState.log[k]; return (l && l.p && l.p.quran) || 0; }
+    function mtQDayDone(k) {
+      if (mtQDayPages(k) > 0) return true;
+      const d = mtKeyToDate(k), ws = mtWeekStart(), now = new Date();
+      if (d >= ws && d <= now) return !!mtState.quran.weekStreak[d.getDay()];
+      return false;
+    }
+    function mtStreak() {
+      let d = new Date(), n = 0;
+      if (!mtQDayDone(mtDateKey(d))) d.setDate(d.getDate() - 1);
+      while (n < 3650 && mtQDayDone(mtDateKey(d))) { n++; d.setDate(d.getDate() - 1); }
+      const q = mtState.quran;
+      if (n > (q.bestStreak || 0)) { q.bestStreak = n; mtSaveState(); }
+      return n;
+    }
+    function mtSumPages(from, to, id) {
+      let s = 0;
+      for (const k in mtState.log) {
+        if (k >= from && k <= to) { const p = mtState.log[k].p || {}; s += id ? (p[id] || 0) : Object.values(p).reduce((a, b) => a + b, 0); }
+      }
+      return s;
+    }
+    function mtMinutesOn(k) { const l = mtState.log[k]; return l && l.m ? Object.values(l.m).reduce((a, b) => a + b, 0) : 0; }
+
+    function mtStatsData(range) {
+      const now = new Date(); now.setHours(0, 0, 0, 0);
+      const vals = [], labels = []; let days = 7;
+      if (range === 'week') {
+        const n = ['M', 'S', 'S', 'R', 'K', 'J', 'S'];
+        for (let i = 6; i >= 0; i--) { const d = new Date(now); d.setDate(now.getDate() - i); vals.push(mtQDayPages(mtDateKey(d))); labels.push(n[d.getDay()]); }
+      } else if (range === 'month') {
+        days = 28;
+        for (let w = 3; w >= 0; w--) { const e = new Date(now); e.setDate(now.getDate() - w * 7); const s = new Date(e); s.setDate(e.getDate() - 6); vals.push(mtSumPages(mtDateKey(s), mtDateKey(e), 'quran')); labels.push('Mgg ' + (4 - w)); }
+      } else {
+        days = 365;
+        for (let m = 11; m >= 0; m--) { const s = new Date(now.getFullYear(), now.getMonth() - m, 1), e = new Date(now.getFullYear(), now.getMonth() - m + 1, 0); vals.push(mtSumPages(mtDateKey(s), mtDateKey(e), 'quran')); labels.push(new Intl.DateTimeFormat('id-ID', { month: 'short' }).format(s).slice(0, 3)); }
+      }
+      const total = vals.reduce((a, b) => a + b, 0);
+      return { vals, labels, avg: Math.round((total / days) * 10) / 10 };
+    }
+
+    /* ---------- kerangka popup umum ---------- */
+    let mtFeatTimerIv = null;
+    function mtOpenFeat(title, sub) {
+      document.getElementById('mt-feat-title').textContent = title;
+      document.getElementById('mt-feat-sub').textContent = sub || '';
+      mtOpenSheet('mt-sheet-feat');
+    }
+    function mtCloseFeat() { clearInterval(mtFeatTimerIv); mtFeatTimerIv = null; mtState.featView = null; mtCloseSheet('mt-sheet-feat'); mtRenderMain(); }
+    function mtFeatBody(html) { document.getElementById('mt-feat-body').innerHTML = html; }
+    function mtTile(label, val) { return `<div class="mt-app-subcard p-3 flex-1 min-w-0"><div class="text-[11px] text-slate-500">${label}</div><div class="text-lg font-extrabold text-slate-800 leading-tight mt-0.5">${val}</div></div>`; }
+    function mtBtnA(label, onclick, full) {
+      const th = mtGetPackTheme(); const ct = tsIsLightHex(th.accent) ? '#09090B' : '#FFFFFF';
+      return `<button onclick="${onclick}" class="${full ? 'w-full ' : ''}px-4 py-3 rounded-2xl text-sm font-extrabold mt-btn-press" style="background-color:${th.accent};color:${ct};">${label}</button>`;
+    }
+    function mtPill(label, on, onclick) {
+      const th = mtGetPackTheme(); const ct = tsIsLightHex(th.accent) ? '#09090B' : '#FFFFFF';
+      return `<button onclick="${onclick}" class="chip-btn chip-sm px-3 py-1.5 rounded-full text-xs font-extrabold border ${on ? 'border-transparent' : 'bg-slate-50 border-slate-200/80 text-slate-600'}" style="${on ? `background-color:${th.accent};color:${ct};` : ''}">${label}</button>`;
+    }
+
+    /* ---------- STATISTIK (Tilawah) ---------- */
+    function mtOpenStats(range) {
+      mtRollover();
+      const r = range || mtState.statsRange || 'week';
+      mtState.statsRange = r;
+      const d = mtStatsData(r), th = mtGetPackTheme();
+      const mx = Math.max(1, ...d.vals);
+      const bars = d.vals.map((v, i) => `<div class="flex-1 flex flex-col items-center gap-1.5 min-w-0"><div class="w-full rounded-md" style="height:${Math.max(4, Math.round((v / mx) * 84))}px;background-color:${v > 0 ? th.accent : 'rgba(148,163,184,.35)'}"></div><span class="text-[10px] text-slate-400">${d.labels[i]}</span><span class="text-[10px] font-bold text-slate-600">${v}</span></div>`).join('');
+      const q = mtState.quran, st = mtStreak();
+      mtFeatBody(`
+        <div class="flex gap-1.5 mb-4">${mtPill('Minggu', r === 'week', "mtOpenStats('week')")}${mtPill('Bulan', r === 'month', "mtOpenStats('month')")}${mtPill('Tahun', r === 'year', "mtOpenStats('year')")}</div>
+        <div class="flex items-end gap-2 h-[130px] mb-4">${bars}</div>
+        <div class="flex gap-2 mb-2">${mtTile('Streak sekarang', st + ' hari')}${mtTile('Rekor terpanjang', (q.bestStreak || st) + ' hari')}</div>
+        <div class="flex gap-2 mb-4">${mtTile('Jumlah khatam', q.khatamCount || 0)}${mtTile('Rata-rata / hari', d.avg + ' hlm')}</div>
+        ${mtBtnA('Susulan & target khatam', 'mtOpenCatchup()', true)}`);
+      mtOpenFeat('Statistik Tilawah', 'Halaman Al-Qur\'an yang kamu baca');
+    }
+
+    /* ---------- SUSULAN + TARGET KHATAM ---------- */
+    function mtMissedDays() {
+      const out = [], now = new Date(); now.setHours(0, 0, 0, 0);
+      for (let i = 1; i <= 7; i++) { const d = new Date(now); d.setDate(now.getDate() - i); const k = mtDateKey(d); if (k >= mtState.firstDay && !mtQDayDone(k)) out.push(k); }
+      return out;
+    }
+    function mtRamadanEnd() {
+      try {
+        const f = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { month: 'numeric', day: 'numeric' });
+        const d = new Date(); d.setHours(0, 0, 0, 0);
+        for (let i = 1; i < 420; i++) {
+          d.setDate(d.getDate() + 1);
+          const p = f.formatToParts(d); const m = +p.find(x => x.type === 'month').value, dd = +p.find(x => x.type === 'day').value;
+          if (m === 9 && dd === 1) { const e = new Date(d); e.setDate(e.getDate() + 29); return e; }
+        }
+      } catch (e) {}
+      return null;
+    }
+    function mtPlanOptions() {
+      const q = mtState.quran, rem = Math.max(1, q.totalPages - q.currentPage), now = new Date(); now.setHours(0, 0, 0, 0);
+      const mk = (label, end) => { const days = Math.max(1, Math.round((end - now) / 86400000)); return { label, days, per: Math.ceil(rem / days), end }; };
+      const e30 = new Date(now); e30.setDate(now.getDate() + 30);
+      const e365 = new Date(now); e365.setDate(now.getDate() + 365);
+      const opts = [mk('30 hari', e30)];
+      const ram = mtRamadanEnd(); if (ram) opts.push(mk('Hingga akhir Ramadan', ram));
+      opts.push(mk('1 tahun', e365));
+      return opts;
+    }
+    function mtOpenCatchup() {
+      mtRollover();
+      const q = mtState.quran, missed = mtMissedDays();
+      const rows = missed.length ? missed.map(k => `
+        <div class="mt-app-subcard p-3 flex items-center gap-2.5">
+          <div class="flex-1 min-w-0"><div class="text-sm font-extrabold text-slate-800">${mtFmtDay(mtKeyToDate(k))}</div><div class="text-[11px] text-slate-500">Belum terisi</div></div>
+          <button onclick="mtFillCatchup('${k}', ${q.dailyTarget})" class="px-3 py-2 rounded-xl text-xs font-extrabold mt-btn-press border border-slate-300 bg-slate-100 text-slate-800">Isi ${q.dailyTarget} hlm</button>
+        </div>`).join('') : `<div class="text-center text-xs text-slate-400 py-4">Tidak ada hari yang bolong. Alhamdulillah!</div>`;
+      const extra = missed.length ? `<div class="text-[11px] text-slate-500 mt-2">Saran: tambah ${Math.max(1, Math.ceil(missed.length * q.dailyTarget / 7))} hlm/hari selama 7 hari untuk mengejar ketertinggalan.</div>` : '';
+      const opts = mtPlanOptions().map((o, i) => `
+        <button onclick="mtApplyPlan(${i})" class="mt-app-subcard p-3 w-full text-left flex items-center gap-2.5 mt-btn-press">
+          <div class="flex-1 min-w-0"><div class="text-sm font-extrabold text-slate-800">${o.label}</div><div class="text-[11px] text-slate-500">Selesai ${mtFmtShort(o.end)}</div></div>
+          <div class="text-sm font-extrabold text-slate-800 whitespace-nowrap">${o.per} hlm/hari</div>
+        </button>`).join('');
+      const plan = q.plan ? `<div class="text-[11px] text-slate-500 mb-2">Target aktif: ${q.plan.label} (selesai ${mtFmtShort(mtKeyToDate(q.plan.end))})</div>` : '';
+      const minD = mtDateKey(new Date(Date.now() + 86400000));
+      mtFeatBody(`
+        <div class="text-[10px] font-bold tracking-wider uppercase text-slate-400 mb-2">Susulan hari bolong</div>
+        <div class="space-y-2">${rows}</div>${extra}
+        <div class="text-[10px] font-bold tracking-wider uppercase text-slate-400 mt-5 mb-2">Target khatam</div>
+        ${plan}<div class="space-y-2">${opts}</div>
+        <div class="mt-app-subcard p-3 mt-2 flex items-center gap-2.5">
+          <div class="flex-1 min-w-0 text-sm font-extrabold text-slate-800">Atur tanggal sendiri</div>
+          <input id="mt-plan-date" type="date" min="${minD}" class="text-xs rounded-xl border border-slate-300 bg-white px-2 py-1.5 text-slate-800">
+          <button onclick="mtApplyPlanDate()" class="px-3 py-2 rounded-xl text-xs font-extrabold border border-slate-300 bg-slate-100 text-slate-800">Terapkan</button>
+        </div>`);
+      mtOpenFeat('Susulan & Target Khatam', 'Isi hari yang terlewat dan atur target');
+    }
+    function mtFillCatchup(k, pages) {
+      const q = mtState.quran;
+      if (q.pauseMode) { mtShowToast('Mode jeda aktif'); return; }
+      pages = Math.max(1, pages | 0);
+      mtLogPages(q, pages, k);
+      q.currentPage = Math.min(q.totalPages, q.currentPage + pages);
+      q.currentJuz = Math.min(30, Math.max(1, Math.ceil(q.currentPage / 20)));
+      const d = mtKeyToDate(k), ws = mtWeekStart();
+      if (d >= ws) q.weekStreak[d.getDay()] = true;
+      mtSaveState(); mtShowToast(`Susulan ${pages} halaman tercatat`);
+      mtOpenCatchup();
+    }
+    function mtApplyPlanTo(label, end) {
+      const q = mtState.quran, rem = Math.max(1, q.totalPages - q.currentPage);
+      const now = new Date(); now.setHours(0, 0, 0, 0);
+      const days = Math.max(1, Math.round((end - now) / 86400000));
+      q.dailyTarget = Math.max(1, Math.ceil(rem / days));
+      q.plan = { label, end: mtDateKey(end) };
+      mtSaveState(); mtShowToast(`Target harian diatur ${q.dailyTarget} hlm`);
+      mtOpenCatchup();
+    }
+    function mtApplyPlan(i) { const o = mtPlanOptions()[i]; if (o) mtApplyPlanTo(o.label, o.end); }
+    function mtApplyPlanDate() {
+      const v = (document.getElementById('mt-plan-date') || {}).value;
+      if (!v) { mtShowToast('Pilih tanggal dulu'); return; }
+      mtApplyPlanTo('Sampai ' + mtFmtShort(mtKeyToDate(v)), mtKeyToDate(v));
+    }
+
+    /* ---------- TIMER BACA ---------- */
+    function mtTimerLeft() {
+      const t = mtState.timer;
+      if (t.running) return Math.max(0, t.endAt - Date.now());
+      return t.paused ? t.leftMs : t.dur * 60000;
+    }
+    function mtTimerFinalize(natural) {
+      const t = mtState.timer; if (!t.itemId) return;
+      const left = natural ? 0 : mtTimerLeft();
+      const mins = Math.round(((t.dur * 60000 - left) / 60000) * 10) / 10;
+      if (mins > 0) {
+        const k = mtDateKey(); const l = mtState.log[k] || (mtState.log[k] = { p: {}, m: {} });
+        if (!l.m) l.m = {}; l.m[t.itemId] = Math.round(((l.m[t.itemId] || 0) + mins) * 10) / 10;
+      }
+      mtState.timer = { running: false, paused: false, dur: t.dur, endAt: 0, leftMs: 0, itemId: null };
+      mtSaveState();
+      mtShowToast(natural ? `Sesi selesai: ${mtFmtMin(mins)} tercatat` : (mins > 0 ? `${mtFmtMin(mins)} tercatat` : 'Sesi dibatalkan'));
+    }
+    function mtTimerSettle() {
+      mtEnsureFeatState(); const t = mtState.timer;
+      if (t.running && Date.now() >= t.endAt) mtTimerFinalize(true);
+    }
+    function mtTimerFmt(ms) { const s = Math.ceil(ms / 1000); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+    function mtTimerTick() {
+      const el = document.getElementById('mt-timer-display'); if (!el) return;
+      if (mtState.timer.running && Date.now() >= mtState.timer.endAt) { mtTimerFinalize(true); mtOpenTimer(); return; }
+      el.textContent = mtTimerFmt(mtTimerLeft());
+    }
+    function mtTimerStart() {
+      const t = mtState.timer, it = mtGetActiveItem();
+      if (!t.itemId) t.itemId = it.id;
+      t.endAt = Date.now() + mtTimerLeft(); t.running = true; t.paused = false;
+      mtSaveState(); mtOpenTimer();
+    }
+    function mtTimerPause() { const t = mtState.timer; t.leftMs = mtTimerLeft(); t.running = false; t.paused = true; mtSaveState(); mtOpenTimer(); }
+    function mtTimerStop() { mtTimerFinalize(false); mtOpenTimer(); }
+    function mtTimerSetDur(m) { const t = mtState.timer; if (t.running || t.paused) return; t.dur = m; mtSaveState(); mtOpenTimer(); }
+    function mtOpenTimer() {
+      mtTimerSettle();
+      const t = mtState.timer, th = mtGetPackTheme(), idle = !t.running && !t.paused;
+      const today = mtMinutesOn(mtDateKey());
+      let wk = 0; const now = new Date(); for (let i = 0; i < 7; i++) { const d = new Date(now); d.setDate(now.getDate() - i); wk += mtMinutesOn(mtDateKey(d)); }
+      const pct = Math.round((1 - mtTimerLeft() / (t.dur * 60000)) * 100);
+      const circ = 2 * Math.PI * 54;
+      const ctl = t.running ? `<div class="flex gap-2">${mtBtnA('Jeda', 'mtTimerPause()', true)}<button onclick="mtTimerStop()" class="px-4 py-3 rounded-2xl text-sm font-extrabold border border-slate-300 bg-slate-100 text-slate-800 whitespace-nowrap">Selesai</button></div>`
+        : t.paused ? `<div class="flex gap-2">${mtBtnA('Lanjut', 'mtTimerStart()', true)}<button onclick="mtTimerStop()" class="px-4 py-3 rounded-2xl text-sm font-extrabold border border-slate-300 bg-slate-100 text-slate-800 whitespace-nowrap">Selesai</button></div>`
+        : mtBtnA('Mulai sesi', 'mtTimerStart()', true);
+      const book = mtState.books.find(b => b.id === (t.itemId || mtState.activeBookId));
+      mtFeatBody(`
+        <div class="flex justify-center my-2"><div class="relative w-[150px] h-[150px] flex items-center justify-center">
+          <svg viewBox="0 0 120 120" class="w-[150px] h-[150px] -rotate-90"><circle cx="60" cy="60" r="54" stroke="#E2E8F0" stroke-width="8" fill="none"/><circle cx="60" cy="60" r="54" stroke="${th.accent}" stroke-width="8" stroke-linecap="round" fill="none" stroke-dasharray="${circ}" stroke-dashoffset="${circ - (pct / 100) * circ}"/></svg>
+          <span id="mt-timer-display" class="absolute text-3xl font-extrabold text-slate-800 tabular-nums">${mtTimerFmt(mtTimerLeft())}</span></div></div>
+        <div class="text-center text-[11px] text-slate-500 mb-3">${book ? 'Membaca: ' + mtEsc(book.title) : ''}</div>
+        <div class="flex justify-center gap-1.5 mb-4 ${idle ? '' : 'opacity-40 pointer-events-none'}">${[15, 25, 45].map(m => mtPill(m + ' mnt', t.dur === m, `mtTimerSetDur(${m})`)).join('')}</div>
+        ${ctl}
+        <div class="flex gap-2 mt-4">${mtTile('Hari ini', mtFmtMin(today))}${mtTile('7 hari terakhir', mtFmtMin(wk))}</div>
+        <div class="text-[11px] text-slate-400 mt-3">Durasi tercatat otomatis saat sesi selesai atau kamu menekan Selesai.</div>`);
+      mtOpenFeat('Timer Baca', 'Fokus membaca dengan sesi waktu');
+      clearInterval(mtFeatTimerIv); mtFeatTimerIv = setInterval(mtTimerTick, 500);
+    }
+
+    /* ---------- TARGET TAHUNAN, RIWAYAT & REKAP ---------- */
+    function mtFinishedBooks() {
+      const y = String(new Date().getFullYear());
+      return mtState.books.filter(b => b.status === 'finished').map(b => ({ b, y: b.finishedAt ? b.finishedAt.slice(0, 4) : y }));
+    }
+    function mtAdjustYearGoal(d) { mtState.yearGoal.target = Math.max(1, Math.min(365, mtState.yearGoal.target + d)); mtSaveState(); mtOpenYear(); }
+    function mtOpenYear() {
+      mtEnsureFeatState();
+      const y = String(new Date().getFullYear()), th = mtGetPackTheme();
+      const fin = mtFinishedBooks(), thisYear = fin.filter(x => x.y === y), tg = mtState.yearGoal.target;
+      const pct = Math.min(100, Math.round((thisYear.length / tg) * 100));
+      const monthsLeft = 12 - new Date().getMonth(), need = Math.max(0, tg - thisYear.length);
+      const hint = need === 0 ? 'Target tahun ini tercapai. Alhamdulillah!' : `Perlu ${need} buku lagi, sekitar ${Math.max(1, Math.ceil(need / monthsLeft))} buku/bulan.`;
+      const pagesBook = mtSumPages(y + '-01-01', y + '-12-31', null) - mtSumPages(y + '-01-01', y + '-12-31', 'quran');
+      const pagesQ = mtSumPages(y + '-01-01', y + '-12-31', 'quran');
+      let mins = 0; for (const k in mtState.log) if (k.startsWith(y)) mins += mtMinutesOn(k);
+      const cnt = {}; thisYear.forEach(x => { const c = (x.b.category || '').trim(); if (c) cnt[c] = (cnt[c] || 0) + 1; });
+      const fav = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0] || '-';
+      const list = fin.length ? fin.sort((a, b) => (b.b.finishedAt || '').localeCompare(a.b.finishedAt || '')).map(x => `
+        <div class="mt-app-subcard p-3 flex items-center gap-2.5">
+          <div class="w-8 h-11 rounded-md shrink-0" style="background-color:${x.b.coverColor}"></div>
+          <div class="flex-1 min-w-0"><div class="text-sm font-extrabold text-slate-800 truncate">${mtEsc(x.b.title)}</div><div class="text-[11px] text-slate-500 truncate">${mtEsc(x.b.author || '')} • ${x.b.totalPages} hlm</div></div>
+          <div class="text-[11px] text-slate-500 whitespace-nowrap">${x.b.finishedAt ? mtFmtShort(mtKeyToDate(x.b.finishedAt)) : 'Selesai'}</div>
+        </div>`).join('') : `<div class="text-center text-xs text-slate-400 py-4">Belum ada buku yang selesai.</div>`;
+      mtFeatBody(`
+        <div class="mt-app-subcard p-3.5">
+          <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-bold uppercase text-slate-500">Target ${y}</span><span class="text-sm font-extrabold text-slate-800">${thisYear.length} / ${tg} buku</span></div>
+          <div class="w-full h-2.5 bg-slate-200/70 rounded-full overflow-hidden mt-2"><div class="h-full rounded-full" style="width:${pct}%;background-color:${th.accent}"></div></div>
+          <div class="text-[11px] text-slate-500 mt-2">${hint}</div>
+          <div class="flex items-center gap-2 mt-3"><span class="text-[11px] text-slate-500 flex-1">Ubah target tahunan</span>
+            <button onclick="mtAdjustYearGoal(-1)" aria-label="Kurangi" class="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-extrabold">-</button>
+            <span class="text-sm font-extrabold text-slate-800 min-w-[28px] text-center">${tg}</span>
+            <button onclick="mtAdjustYearGoal(1)" aria-label="Tambah" class="w-8 h-8 rounded-full font-extrabold" style="background-color:${th.accent};color:${tsIsLightHex(th.accent) ? '#09090B' : '#FFFFFF'}">+</button></div>
+        </div>
+        <div class="text-[10px] font-bold tracking-wider uppercase text-slate-400 mt-5 mb-2">Rekap ${y}</div>
+        <div class="flex gap-2 mb-2">${mtTile('Halaman buku', pagesBook)}${mtTile('Halaman Al-Qur\'an', pagesQ)}</div>
+        <div class="flex gap-2">${mtTile('Waktu membaca', mtFmtMin(mins))}${mtTile('Genre favorit', `<span class="text-sm">${mtEsc(fav)}</span>`)}</div>
+        <div class="text-[10px] font-bold tracking-wider uppercase text-slate-400 mt-5 mb-2">Riwayat buku selesai</div>
+        <div class="space-y-2">${list}</div>`);
+      mtOpenFeat('Target & Riwayat Buku', 'Progres tahunan dan rekap bacaan');
+    }
+
+    /* ---------- kartu di layar utama (disisipkan lewat mtUiPauseCard) ---------- */
+    function mtFeatCard(onclick, ic, title, sub, right, th) {
+      return `<button onclick="${onclick}" class="mt-app-card px-4 py-3.5 flex items-center gap-2.5 w-full text-left mt-btn-press">
+        <div class="ic-box w-10 h-10 rounded-full bg-slate-200/70 text-slate-700 flex items-center justify-center shrink-0">${ic}</div>
+        <div class="flex-1 min-w-0"><div class="text-xs font-extrabold text-slate-800 leading-tight">${title}</div><div class="text-[11px] text-slate-400 mt-0.5 truncate">${sub}</div></div>
+        <span class="text-[11px] font-extrabold text-slate-500 whitespace-nowrap">${right} ›</span></button>`;
+    }
+    const MT_IC_CHART = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>';
+    const MT_IC_TIMER = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>';
+    const MT_IC_GOAL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM8 5v14M4 9h4"/></svg>';
+    function mtFeatCards(c) {
+      mtEnsureFeatState();
+      let h = '';
+      if (c.isQuran) {
+        if (mtFeatOn('showStats')) h += mtFeatCard('mtOpenStats()', MT_IC_CHART, 'Statistik & rekap', `Streak ${mtStreak()} hari • Rekor ${mtState.quran.bestStreak || 0} • Khatam ${mtState.quran.khatamCount || 0}`, 'Lihat');
+      } else {
+        if (mtFeatOn('showTimer')) h += mtFeatCard('mtOpenTimer()', MT_IC_TIMER, 'Timer baca', mtState.timer.running ? 'Sesi sedang berjalan' : `Hari ini ${mtFmtMin(mtMinutesOn(mtDateKey()))}`, mtState.timer.running ? 'Buka' : 'Mulai');
+        if (mtFeatOn('showYearGoal')) { const n = mtFinishedBooks().filter(x => x.y === String(new Date().getFullYear())).length; h += mtFeatCard('mtOpenYear()', MT_IC_GOAL, `Target ${new Date().getFullYear()} • ${n} dari ${mtState.yearGoal.target} buku`, 'Riwayat selesai & rekap tahun', 'Buka'); }
+      }
+      return h;
+    }
+    /* Tambahkan penanda "Ubah" pada baris Perkiraan khatam (semua tata letak) */
+    function mtDecorateEst(vp) {
+      if (mtState.activeMode !== 'quran' || !mtFeatOn('showKhatamTarget')) return;
+      vp.querySelectorAll('div').forEach(el => {
+        if (el.children.length || !/^Perkiraan khatam/.test(el.textContent.trim())) return;
+        const row = el.parentElement && el.parentElement.parentElement;
+        if (!row || row.dataset.mtEst) return;
+        row.dataset.mtEst = '1'; row.style.cursor = 'pointer';
+        row.setAttribute('role', 'button'); row.setAttribute('aria-label', 'Atur target khatam');
+        row.addEventListener('click', mtOpenCatchup);
+        const tag = document.createElement('span');
+        tag.className = 'ml-auto text-[11px] font-extrabold text-slate-500 whitespace-nowrap shrink-0';
+        tag.textContent = 'Ubah ›'; row.appendChild(tag);
+      });
+    }
+
+    /* ---------- tab pengaturan: Tilawah & Buku ---------- */
+    function mtSetFeat(k, v) { mtState.settings[k] = !!v; if (k === 'showPause' && !v) mtState.quran.pauseMode = false; mtSaveState(); mtRenderMain(); renderGlobalStudioBody(); mtRenderLayoutSheetBody(); }
+    function mtResetFeat() { ['showStats', 'showCatchup', 'showKhatamTarget', 'showTimer', 'showYearGoal'].forEach(k => mtState.settings[k] = false); mtState.settings.showPause = true; mtSaveState(); mtRenderMain(); renderGlobalStudioBody(); mtRenderLayoutSheetBody(); }
+    function mtRenderFeatSettings() {
+      const accent = (globalStudio && globalStudio.accent) || '#475569';
+      const row = (k, t, d) => { const on = mtFeatOn(k); return `
+        <div class="flex items-center gap-3 py-3 border-b border-slate-100 last:border-0">
+          <div class="flex-1 min-w-0"><div class="text-[12px] font-extrabold text-slate-800">${t}</div><div class="text-[10px] text-slate-500 leading-snug">${d}</div></div>
+          <button type="button" role="switch" aria-checked="${on}" aria-label="${t}" onclick="mtSetFeat('${k}', ${!on})" class="relative w-12 h-7 rounded-full shrink-0 transition" style="background-color:${on ? accent : 'var(--theme-surface-3)'}"><span class="absolute top-0.5 w-6 h-6 rounded-full bg-white shadow transition-all" style="left:${on ? '22px' : '2px'}"></span></button>
+        </div>`; };
+      return `<div class="space-y-3">
+        <div class="px-1"><div class="text-[13px] font-extrabold text-slate-900">Fitur Al-Qur'an & Buku</div><div class="text-[11px] text-slate-500 leading-snug">Pilih fitur yang tampil di layar utama. Data tetap tersimpan walau fitur disembunyikan.</div></div>
+        <div><div class="text-[10px] font-bold tracking-wider uppercase text-slate-400 px-1 mb-1.5">Tilawah Al-Qur'an</div>
+          <div class="bg-white border border-slate-200/80 rounded-3xl px-4">
+            ${row('showStats', 'Statistik & rekap', 'Kartu streak, rekor, jumlah khatam, grafik')}
+            ${row('showCatchup', 'Susulan hari bolong', 'Hari terlewat ditandai dan bisa diisi susulan')}
+            ${row('showKhatamTarget', 'Target khatam fleksibel', 'Tombol "Ubah" pada perkiraan khatam')}
+            ${row('showPause', 'Mode Jeda Haid / Berhalangan', 'Kartu untuk menjaga streak saat jeda')}
+          </div></div>
+        <div><div class="text-[10px] font-bold tracking-wider uppercase text-slate-400 px-1 mb-1.5">Buku Bacaan</div>
+          <div class="bg-white border border-slate-200/80 rounded-3xl px-4">
+            ${row('showTimer', 'Timer baca', 'Kartu timer dan pencatatan durasi')}
+            ${row('showYearGoal', 'Target tahunan & riwayat', 'Progres target, buku selesai, rekap tahun')}
+          </div></div>
+        <button type="button" onclick="mtResetFeat()" class="w-full py-3 rounded-2xl border border-slate-300 bg-white text-xs font-extrabold text-slate-700">Kembalikan ke tampilan awal</button>
+      </div>`;
     }
 
     /* ---------- LAYOUT 1: KLASIK TERSTRUKTUR (default) ---------- */
@@ -7504,11 +8609,106 @@
         ${mtUiPauseCard(c)}`;
     }
 
+
+    /* =========================================================================
+       6 MODEL STRUKTUR TAMBAHAN (memakai komponen bersama yang sama)
+       ========================================================================= */
+    function mtExtraLayoutPreviews(a, box, dots) {
+      const ac = `style="background-color:${a};"`;
+      const seg = Array.from({ length: 10 }, (_, i) => `<div class="h-1.5 rounded-full ${i < 6 ? '' : 'bg-slate-200'}" ${i < 6 ? ac : ''}></div>`).join('');
+      const wk = Array.from({ length: 7 }, (_, i) => `<div class="h-2.5 rounded-full ${i < 4 ? '' : 'bg-slate-200'}" ${i < 4 ? ac : ''}></div>`).join('');
+      return [
+        { id: 'nocincin', desc: 'Angka besar + bar segmen',
+          preview: `<div class="${box}"><div class="h-1.5 w-2/5 rounded-full bg-slate-300"></div><div class="h-2.5 w-1/4 rounded" ${ac}></div><div class="grid grid-cols-10 gap-0.5">${seg}</div></div>` },
+        { id: 'nohead', desc: 'Langsung ke isi, tanpa judul',
+          preview: `<div class="${box}"><div class="flex items-center gap-1.5"><div class="w-5 h-5 rounded-full border-2 shrink-0" style="border-color:${a};"></div><div class="flex-1 h-1.5 rounded-full bg-slate-300"></div></div><div class="grid grid-cols-7 gap-0.5">${dots}</div></div>` },
+      ];
+    }
+
+    function mtXStepRow(c) {
+      const it = c.item;
+      const stepBtn = 'ic-box w-11 h-11 rounded-xl flex items-center justify-center shrink-0 mt-btn-press';
+      return `
+        <div class="mt-app-subcard p-2 flex items-center gap-2">
+          <button onclick="mtStepBack()" aria-label="Kurangi" class="${stepBtn} bg-white border border-slate-200/80 text-slate-700">${mtGetPackIconSVG('minus', 16)}</button>
+          <div class="flex-1 text-center"><span class="text-2xl font-extrabold text-slate-800">${c.todayVal}</span> <span class="text-sm font-semibold text-slate-400">${c.unitShort}</span></div>
+          <button onclick="mtLogProgress(1, this)" aria-label="Tambah" class="${stepBtn}" style="background-color:${c.theme.accent};color:${c.contrast};">${mtGetPackIconSVG('plus', 16)}</button>
+        </div>`;
+    }
+
+    function mtXPosTarget(c) {
+      const it = c.item;
+      return `
+        <div class="grid grid-cols-2 gap-2.5 mt-2.5">
+          ${mtUiPosCard(c, 'Posisi', `Hal ${it.currentPage} • ${c.Unit} ${c.unitVal}`, '', true)}
+          <div class="mt-app-subcard px-3 py-2.5 flex items-center justify-between gap-1 min-w-0">
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold tracking-wider uppercase text-slate-400">Target</div>
+              <div class="text-xs font-extrabold text-slate-800 whitespace-nowrap">${it.dailyTarget} hlm/hr</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">${mtUiTargetStep(c, true, 'w-6 h-6')}</div>
+          </div>
+        </div>`;
+    }
+
+    function mtXEstText(c) {
+      if (!c.showEst) return '';
+      return c.remaining === 0 ? ` • ${c.doneWordCap}!` : ` • ${c.estDays} hari lagi`;
+    }
+
+    /* MODEL 1: TANPA CINCIN (angka besar + bar segmen) */
+    function mtLayoutNoRing(c) {
+      const it = c.item;
+      const on = Math.round(c.dailyPct / 10);
+      const bar = Array.from({ length: 10 }, (_, i) =>
+        `<div class="h-2 rounded-full" style="background-color:${i < on ? c.theme.accent : '#E2E8F0'};"></div>`).join('');
+      return `
+        <section class="mt-app-card p-4">
+          ${mtUiBookHead(c, false, true)}
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold tracking-wider uppercase text-slate-400">${c.isQuran ? "Tilawah Al-Qur'an" : 'Hari ini'}</div>
+              <div class="leading-none mt-1.5"><span class="text-4xl font-extrabold text-slate-800">${it.todayPages}</span><span class="text-base font-bold text-slate-400"> /${it.dailyTarget} hlm</span></div>
+            </div>
+            ${mtUiIcons(false)}
+          </div>
+          <div class="grid gap-1 mt-3" style="grid-template-columns:repeat(10,minmax(0,1fr));">${bar}</div>
+          <div class="text-[11px] text-slate-400 mt-2">${c.overallPct}% menuju ${c.doneWord} • ${it.currentPage}/${it.totalPages} hlm${mtXEstText(c)}</div>
+          <div class="mt-4 pt-4 border-t border-slate-100">${mtUiWeek(c, 32, false)}</div>
+          <div class="mt-4">${mtXStepRow(c)}</div>
+          ${mtXPosTarget(c)}
+        </section>
+        ${mtUiPauseCard(c)}`;
+    }
+
+    /* MODEL 2: TANPA HEADER (judul dihapus, langsung ke isi) */
+    function mtLayoutNoHead(c) {
+      const it = c.item;
+      return `
+        <section class="mt-app-card p-4">
+          ${mtUiBookHead(c, false, true)}
+          <div class="flex items-center gap-3">
+            ${mtUiRing(c, 64, 5, 13)}
+            <div class="flex-1 min-w-0">
+              <div class="leading-none"><span class="text-2xl font-extrabold text-slate-800">${it.todayPages}</span><span class="text-sm font-bold text-slate-400">/${it.dailyTarget} hlm</span></div>
+              <div class="text-[11px] text-slate-400 mt-1 leading-tight">${c.overallPct}% menuju ${c.doneWord}${mtXEstText(c)}</div>
+            </div>
+            ${mtUiIcons(true, true)}
+          </div>
+          <div class="mt-4 pt-4 border-t border-slate-100">${mtUiWeek(c, 32, false)}</div>
+          <div class="mt-4">${mtXStepRow(c)}</div>
+          ${mtXPosTarget(c)}
+        </section>
+        ${mtUiPauseCard(c)}`;
+    }
+
     function mtRenderMain() {
       const vp = document.getElementById('mt-main-viewport');
       if (!vp) return;
-      const builders = { klasik: mtLayoutKlasik, bento: mtLayoutBento, zen: mtLayoutZen, mini: mtLayoutMini };
+      const builders = { klasik: mtLayoutKlasik, bento: mtLayoutBento, zen: mtLayoutZen, mini: mtLayoutMini, nocincin: mtLayoutNoRing, nohead: mtLayoutNoHead };
+      mtRollover(); mtTimerSettle();
       vp.innerHTML = (builders[mtGetLayout()] || mtLayoutKlasik)(mtBuildCtx());
+      mtDecorateEst(vp);
       vp.classList.remove('ux-enter'); void vp.offsetWidth; vp.classList.add('ux-enter');
     }
 
@@ -7552,7 +8752,8 @@
         showStatsRow: true,
         showStopwatch: true,
         showRounds: true,
-        showTotalStopwatch: true,
+        showTotal: true,
+        showCount: true,
         dockShowPlus: true,
         dockShowMinus: true,
         dockShowWirid: true,
@@ -7613,7 +8814,13 @@
         const raw = localStorage.getItem(TS_STORAGE_KEY);
         if (!raw) return JSON.parse(JSON.stringify(TS_DEFAULT_STATE));
         const parsed = JSON.parse(raw);
-        const mergedSettings = { ...TS_DEFAULT_STATE.settings, ...(parsed.settings || {}) };
+        const oldSt = parsed.settings || {};
+        const mergedSettings = { ...TS_DEFAULT_STATE.settings, ...oldSt };
+        if (oldSt.showTotal === undefined && (oldSt.showTotalStopwatch !== undefined || oldSt.showTotalCount !== undefined)) {
+          mergedSettings.showTotal = oldSt.showTotalStopwatch !== false && oldSt.showTotalCount !== false;
+          mergedSettings.showCount = oldSt.showTotalCount !== false;
+          mergedSettings.showStopwatch = oldSt.showTotalStopwatch !== false;
+        }
         if (mergedSettings.iconPack === 'soft_pill') mergedSettings.iconPack = 'line_art';
         if (mergedSettings.customAudioData) {
           customAudioMemoryCache.tasbih.dataUrl = mergedSettings.customAudioData;
@@ -7819,7 +9026,7 @@
       const swDisplay = document.getElementById('ts-swDisplay');
       const btnSwToggle = document.getElementById('ts-btnSwToggle');
       const btnSwReset = document.getElementById('ts-btnSwReset');
-      swPill.classList.toggle('hidden', s.showTotalStopwatch === false);
+      swPill.classList.toggle('hidden', s.showStopwatch === false);
 
       swPill.classList.remove('px-1.5', 'py-1', 'gap-1', 'px-2', 'py-1.5', 'gap-2', 'px-3', 'py-2', 'gap-3');
       swDisplay.classList.remove('text-[11px]', 'text-xs', 'text-sm');
@@ -7855,7 +9062,8 @@
       document.getElementById('ts-statsIndicatorRow').classList.remove('hidden');
       document.getElementById('ts-statsIndicatorRow').classList.add('flex');
       document.getElementById('ts-statRoundsWrap').classList.toggle('hidden', s.showRounds === false);
-      document.getElementById('ts-statTotalWrap').classList.toggle('hidden', s.showTotalStopwatch === false);
+      document.getElementById('ts-statTotalWrap').classList.toggle('hidden', s.showTotal === false);
+      document.getElementById('ts-statCountWrap').classList.toggle('hidden', s.showCount === false);
     }
 
     function tsApplyGlobalIcons() {
@@ -8975,8 +10183,16 @@
                 <input type="checkbox" ${s.showRounds !== false ? 'checked' : ''} onchange="tsToggleSettingBool('showRounds')" class="w-4 h-4 rounded accent-slate-800" />
               </label>
               <label class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70 cursor-pointer">
-                <span class="font-bold text-[11px] text-slate-700">Tampilkan Total & Stopwatch</span>
-                <input type="checkbox" ${s.showTotalStopwatch !== false ? 'checked' : ''} onchange="tsToggleSettingBool('showTotalStopwatch')" class="w-4 h-4 rounded accent-slate-800" />
+                <span class="font-bold text-[11px] text-slate-700">Tampilkan Total</span>
+                <input type="checkbox" ${s.showTotal !== false ? 'checked' : ''} onchange="tsToggleSettingBool('showTotal')" class="w-4 h-4 rounded accent-slate-800" />
+              </label>
+              <label class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70 cursor-pointer">
+                <span class="font-bold text-[11px] text-slate-700">Tampilkan Count</span>
+                <input type="checkbox" ${s.showCount !== false ? 'checked' : ''} onchange="tsToggleSettingBool('showCount')" class="w-4 h-4 rounded accent-slate-800" />
+              </label>
+              <label class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-50 border border-slate-200/70 cursor-pointer">
+                <span class="font-bold text-[11px] text-slate-700">Tampilkan Stopwatch</span>
+                <input type="checkbox" ${s.showStopwatch !== false ? 'checked' : ''} onchange="tsToggleSettingBool('showStopwatch')" class="w-4 h-4 rounded accent-slate-800" />
               </label>
             </div>
           </div>
@@ -10154,6 +11370,282 @@
         navigator.serviceWorker.register('sw.js').catch(function () {});
       });
     }
+  </script>
+  <script>
+  /* =========================================================================
+     KALENDER POPUP — Masehi, Hijriyah, Pasaran Jawa, hari besar & puasa sunnah.
+     Dibuka dari chip tanggal di header Tilawah & Buku (calOpen()).
+     Hijriyah memakai Intl (Umm al-Qura) dengan nama bulan sendiri, sehingga
+     tidak bergantung pada nama bulan bawaan browser. Bisa selisih 1 hari dari
+     penetapan Kemenag.
+     ========================================================================= */
+  (function () {
+    'use strict';
+
+    var P = ['Legi', 'Pahing', 'Pon', 'Wage', 'Kliwon'];
+    var PS = ['Lgi', 'Phg', 'Pon', 'Wge', 'Klw'];
+    var HN = ['Muharram', 'Safar', 'Rabiul Awal', 'Rabiul Akhir', 'Jumadil Awal', 'Jumadil Akhir', 'Rajab', 'Syakban', 'Ramadan', 'Syawal', 'Zulkaidah', 'Zulhijah'];
+    var HD = [[1, 'Senin'], [2, 'Selasa'], [3, 'Rabu'], [4, 'Kamis'], [5, 'Jumat'], [6, 'Sabtu'], [0, 'Minggu']];
+
+    /* Libur nasional bertanggal tetap (kunci: bulan*100 + tanggal). */
+    var LIBUR_TETAP = { 101: 'Tahun Baru Masehi', 501: 'Hari Buruh', 601: 'Hari Lahir Pancasila', 817: 'Hari Kemerdekaan', 1225: 'Hari Raya Natal' };
+    /* Libur yang tanggalnya berubah tiap tahun (Imlek, Nyepi, Waisak, Paskah, cuti bersama, dll.)
+       isi manual mengikuti SKB 3 Menteri. Format: 'YYYY-MM-DD': 'Nama libur'. */
+    var LIBUR_TAMBAHAN = {
+      /* '2027-02-06': 'Tahun Baru Imlek', */
+    };
+    /* Hari besar Islam (kunci: bulan Hijriyah*100 + tanggal Hijriyah). */
+    var ISLAM = { 101: 'Tahun Baru Islam', 110: 'Hari Asyura', 312: 'Maulid Nabi', 727: "Isra Mi'raj", 815: 'Nisfu Syakban', 901: 'Awal Ramadan', 917: 'Nuzulul Quran', 1001: 'Idulfitri', 1209: 'Hari Arafah', 1210: 'Iduladha' };
+    var COL = { n: 'var(--cal-red)', i: 'var(--theme-accent)', p: 'var(--theme-muted)' };
+
+    var $ = function (id) { return document.getElementById(id); };
+    var today = new Date();
+    var y = today.getFullYear(), m = today.getMonth(), sel = today.getDate();
+    var mode = 'm', pH = 5, pP = 0, view = 'c';
+    var evCache = {};
+
+    var fmtH = null, hijriOK = false;
+    try {
+      fmtH = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric' });
+      var tst = hnumRaw(new Date(2026, 11, 25, 12));
+      hijriOK = !!(tst && tst.y > 1300 && tst.y < 1700 && tst.m >= 1 && tst.m <= 12 && tst.d >= 1 && tst.d <= 30);
+    } catch (e) { hijriOK = false; }
+
+    function hnumRaw(dt) {
+      var o = {};
+      fmtH.formatToParts(dt).forEach(function (p) {
+        if (p.type === 'day') o.d = parseInt(p.value, 10);
+        else if (p.type === 'month') o.m = parseInt(p.value, 10);
+        else if (p.type === 'year') o.y = parseInt(p.value, 10);
+      });
+      return o;
+    }
+    function hnum(a, b, c) { return hijriOK ? hnumRaw(new Date(a, b, c, 12)) : null; }
+    function hs(a, b, c) {
+      var h = hnum(a, b, c);
+      return h ? h.d + ' ' + HN[h.m - 1] + ' ' + h.y + ' H' : '';
+    }
+    function pi(a, b, c) { var n = Math.floor(Date.UTC(a, b, c) / 86400000); return ((n + 3) % 5 + 5) % 5; }
+    function ico(name, size) { return typeof mtGetPackIconSVG === 'function' ? mtGetPackIconSVG(name, size) : ''; }
+    function z2(n) { return ('0' + n).slice(-2); }
+
+    function ev(a, b, c) {
+      var r = [], k = (b + 1) * 100 + c;
+      if (LIBUR_TETAP[k]) r.push({ t: 'n', n: LIBUR_TETAP[k] });
+      var key = a + '-' + z2(b + 1) + '-' + z2(c);
+      if (LIBUR_TAMBAHAN[key]) r.push({ t: 'n', n: LIBUR_TAMBAHAN[key] });
+      var h = hnum(a, b, c);
+      if (h) {
+        if (ISLAM[h.m * 100 + h.d]) r.push({ t: 'i', n: ISLAM[h.m * 100 + h.d] });
+        if (h.d >= 13 && h.d <= 15 && h.m !== 9 && h.m !== 12) r.push({ t: 'p', n: 'Ayyamul Bidh' });
+      }
+      return r;
+    }
+    function monthEv(a, b) {
+      var k = a * 100 + b;
+      if (!evCache[k]) {
+        var len = new Date(a, b + 1, 0).getDate(), arr = [null];
+        for (var d = 1; d <= len; d++) arr.push(ev(a, b, d));
+        evCache[k] = arr;
+      }
+      return evCache[k];
+    }
+    function pri(list) {
+      if (list.some(function (x) { return x.t === 'n'; })) return 'n';
+      if (list.some(function (x) { return x.t === 'i'; })) return 'i';
+      return list.length ? 'p' : '';
+    }
+    function h2g(d, mo, yr) {
+      if (!hijriOK) return null;
+      var s = new Date(Math.round(yr * 0.970229 + 621.5746) - 1, 0, 1, 12);
+      for (var i = 0; i < 1200; i++) {
+        var t = new Date(s.getTime() + i * 86400000), h = hnumRaw(t);
+        if (h.d === d && h.m === mo && h.y === yr) return t;
+      }
+      return null;
+    }
+
+    function show(v) {
+      view = v;
+      $('cal-nv').style.display = v === 's' ? 'none' : 'flex';
+      $('cal-gb').style.display = v === 'c' ? 'block' : 'none';
+      $('cal-hv').style.display = v === 'h' ? 'block' : 'none';
+      $('cal-sv').style.display = v === 's' ? 'block' : 'none';
+      $('cal-sb').className = 'cal-btn cal-sq' + (v === 's' ? ' cal-on' : '');
+      $('cal-chv').innerHTML = ico(v === 'h' ? 'chevron-up' : 'chevron-down', 14);
+    }
+
+    function renderC() {
+      var first = new Date(y, m, 1).getDay(), len = new Date(y, m + 1, 0).getDate(), h = '';
+      var evs = monthEv(y, m);
+      for (var i = 0; i < first; i++) h += '<div></div>';
+      for (var d = 1; d <= len; d++) {
+        var isT = (y === today.getFullYear() && m === today.getMonth() && d === today.getDate());
+        var sun = new Date(y, m, d).getDay() === 0, tp = pri(evs[d]);
+        h += '<button type="button" class="cal-cell' + (d === sel ? ' cal-sel' : '') + (isT ? ' cal-today' : '') + (sun ? ' cal-sun' : '') + '" data-d="' + d + '" aria-label="' + d + '">' +
+          (tp ? '<i class="cal-dot" style="background:' + COL[tp] + '"></i>' : '') +
+          '<span class="cn">' + d + '</span><span class="cp">' + PS[pi(y, m, d)] + '</span></button>';
+      }
+      $('cal-g').innerHTML = h;
+      $('cal-ttl').textContent = new Date(y, m, 1).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+      var sub = '';
+      if (hijriOK) {
+        var a = hnum(y, m, 1), b = hnum(y, m, len);
+        sub = (a.m === b.m ? HN[a.m - 1] : HN[a.m - 1] + ' – ' + HN[b.m - 1]) + ' ' + b.y + ' H';
+      }
+      $('cal-sub').textContent = sub;
+      $('cal-sub').style.display = sub ? '' : 'none';
+
+      var dd = new Date(y, m, sel), es = evs[sel], bh = '';
+      if (es.length) {
+        bh = '<div class="cal-badges">';
+        es.forEach(function (e) { bh += '<span class="cal-badge"><i style="background:' + COL[e.t] + '"></i>' + e.n + '</span>'; });
+        bh += '</div>';
+      }
+      var hh = hs(y, m, sel);
+      $('cal-d').innerHTML =
+        '<div class="cal-day">' + dd.toLocaleDateString('id-ID', { weekday: 'long' }) + ' ' + P[pi(y, m, sel)] + '</div>' +
+        '<div class="cal-meta">' + dd.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) + '</div>' +
+        (hh ? '<div class="cal-meta">' + hh + '</div>' : '') + bh;
+      renderH();
+    }
+
+    function renderH() {
+      var len = new Date(y, m + 1, 0).getDate(), evs = monthEv(y, m), rows = [], pg = [];
+      var ms = new Date(y, m, 1).toLocaleDateString('id-ID', { month: 'short' }).replace('.', '');
+      for (var d = 1; d <= len; d++) {
+        evs[d].forEach(function (e) {
+          if (e.t === 'p') {
+            var l = pg[pg.length - 1];
+            if (l && l[1] === d - 1) l[1] = d; else pg.push([d, d]);
+          } else rows.push({ d: d, d2: d, t: e.t, n: e.n });
+        });
+      }
+      pg.forEach(function (g) { rows.push({ d: g[0], d2: g[1], t: 'p', n: 'Ayyamul Bidh · puasa sunnah' }); });
+      rows.sort(function (a, b) { return a.d - b.d; });
+      var h = '<div class="cal-lbl" style="margin-bottom:2px">Hari besar &amp; puasa sunnah</div><div style="max-height:330px;overflow-y:auto">';
+      if (!rows.length) h += '<div class="cal-meta" style="padding:16px 2px">Tidak ada hari besar bulan ini</div>';
+      rows.forEach(function (r) {
+        h += '<button type="button" class="cal-row" data-j="' + r.d + '"><span class="rd">' + r.d + (r.d2 > r.d ? '–' + r.d2 : '') + ' ' + ms + '</span>' +
+          '<i style="width:7px;height:7px;border-radius:50%;flex-shrink:0;background:' + COL[r.t] + '"></i><span class="rn">' + r.n + '</span></button>';
+      });
+      h += '</div><div class="cal-key"><span><i style="background:' + COL.n + '"></i>Libur nasional</span>' +
+        (hijriOK ? '<span><i style="background:' + COL.i + '"></i>Hari Islam</span><span><i style="background:' + COL.p + '"></i>Puasa</span>' : '') + '</div>';
+      $('cal-hv').innerHTML = h;
+    }
+
+    function jump(a, b, c) { y = a; m = b; sel = c; renderC(); show('c'); }
+
+    function renderS() {
+      if (mode === 'h' && !hijriOK) mode = 'm';
+      var tabs = [['m', 'Masehi']];
+      if (hijriOK) tabs.push(['h', 'Hijriyah']);
+      tabs.push(['p', 'Pasaran']);
+      var h = '<div style="display:flex;gap:6px;margin-bottom:12px">';
+      tabs.forEach(function (t) { h += '<button type="button" class="cal-chip' + (mode === t[0] ? ' cal-on' : '') + '" data-m="' + t[0] + '">' + t[1] + '</button>'; });
+      h += '</div>';
+      var td = new Date();
+      if (mode === 'm') {
+        var iso = td.getFullYear() + '-' + z2(td.getMonth() + 1) + '-' + z2(td.getDate());
+        h += '<div class="cal-lbl">Lompat ke tanggal Masehi</div><div style="display:flex;gap:8px"><input type="date" id="cal-qd" class="cal-in" value="' + iso + '" style="flex:1"><button type="button" class="cal-btn cal-go" id="cal-gm">Lompat</button></div>';
+      } else if (mode === 'h') {
+        var hn = hnum(td.getFullYear(), td.getMonth(), td.getDate());
+        h += '<div class="cal-lbl">Lompat ke tanggal Hijriyah</div><div style="display:flex;gap:6px"><input type="number" id="cal-hd" class="cal-in" value="1" min="1" max="30" style="width:56px" aria-label="Tanggal"><select id="cal-hm" class="cal-in" style="flex:1" aria-label="Bulan">';
+        HN.forEach(function (n, i) { h += '<option value="' + (i + 1) + '"' + (i + 1 === hn.m ? ' selected' : '') + '>' + n + '</option>'; });
+        h += '</select><input type="number" id="cal-hy" class="cal-in" value="' + hn.y + '" style="width:72px" aria-label="Tahun"></div><div style="margin-top:8px"><button type="button" class="cal-btn cal-go" id="cal-gh">Lompat</button></div>';
+      } else {
+        h += '<div class="cal-lbl">Cari hari dan pasaran</div><div style="display:flex;gap:8px"><select id="cal-ph" class="cal-in" style="flex:1" aria-label="Hari">';
+        HD.forEach(function (x) { h += '<option value="' + x[0] + '"' + (x[0] === pH ? ' selected' : '') + '>' + x[1] + '</option>'; });
+        h += '</select><select id="cal-pp" class="cal-in" style="flex:1" aria-label="Pasaran">';
+        P.forEach(function (n, i) { h += '<option value="' + i + '"' + (i === pP ? ' selected' : '') + '>' + n + '</option>'; });
+        h += '</select></div>';
+        var r = [], i = 0;
+        while (r.length < 4 && i < 500) {
+          var t = new Date(td.getFullYear(), td.getMonth(), td.getDate() + i, 12);
+          if (t.getDay() === pH && pi(t.getFullYear(), t.getMonth(), t.getDate()) === pP) r.push(t);
+          i++;
+        }
+        h += '<div class="cal-lbl" style="margin:12px 0 2px">Berikutnya</div>';
+        r.forEach(function (t) {
+          var hh = hs(t.getFullYear(), t.getMonth(), t.getDate());
+          h += '<button type="button" class="cal-row" style="display:block" data-ymd="' + t.getFullYear() + ',' + t.getMonth() + ',' + t.getDate() + '"><div style="font-size:14px;font-weight:800">' + t.toLocaleDateString('id-ID', { weekday: 'long' }) + ' ' + P[pP] + '</div><div class="cal-meta" style="font-size:12px">' + t.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) + (hh ? ' · ' + hh : '') + '</div></button>';
+        });
+      }
+      h += '<div id="cal-er" class="cal-err" role="alert"></div>';
+      $('cal-sv').innerHTML = h;
+    }
+    function err(t) { var e = $('cal-er'); if (e) e.textContent = t; }
+
+    function updChip() {
+      var d = new Date(), l = $('mt-cal-chip-label');
+      if (l) l.textContent = d.getDate() + ' ' + d.toLocaleDateString('id-ID', { month: 'short' }).replace('.', '');
+    }
+
+    function calOpen() {
+      var el = $('cal-modal');
+      if (!el) return;
+      today = new Date(); y = today.getFullYear(); m = today.getMonth(); sel = today.getDate();
+      renderC(); show('c');
+      if (typeof mtHydratePackIcons === 'function') mtHydratePackIcons();
+      el.classList.remove('hidden');
+      requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('cal-open'); }); });
+    }
+    function calClose() {
+      var el = $('cal-modal');
+      if (!el || el.classList.contains('hidden')) return;
+      el.classList.remove('cal-open');
+      setTimeout(function () { if (!el.classList.contains('cal-open')) el.classList.add('hidden'); }, 260);
+    }
+    window.calOpen = calOpen;
+    window.calClose = calClose;
+
+    $('cal-hv').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-j]');
+      if (b) { sel = +b.dataset.j; renderC(); show('c'); }
+    });
+    $('cal-sv').addEventListener('click', function (e) {
+      var c = e.target.closest('button'); if (!c) return;
+      if (c.dataset.m) { mode = c.dataset.m; renderS(); return; }
+      if (c.dataset.ymd) { var a = c.dataset.ymd.split(','); jump(+a[0], +a[1], +a[2]); return; }
+      if (c.id === 'cal-gm') {
+        var v = $('cal-qd').value;
+        if (!v) { err('Pilih tanggal dulu'); return; }
+        var q = v.split('-'); jump(+q[0], +q[1] - 1, +q[2]); return;
+      }
+      if (c.id === 'cal-gh') {
+        var d = parseInt($('cal-hd').value, 10), mo = parseInt($('cal-hm').value, 10), yr = parseInt($('cal-hy').value, 10);
+        if (!(d >= 1 && d <= 30) || !(yr >= 1300 && yr <= 1600)) { err('Isi tanggal 1 sampai 30 dan tahun 1300 sampai 1600'); return; }
+        var t = h2g(d, mo, yr);
+        if (!t) { err('Tanggal Hijriyah itu tidak ada di kalender'); return; }
+        jump(t.getFullYear(), t.getMonth(), t.getDate());
+      }
+    });
+    $('cal-sv').addEventListener('change', function (e) {
+      if (e.target.id === 'cal-ph') { pH = +e.target.value; renderS(); }
+      if (e.target.id === 'cal-pp') { pP = +e.target.value; renderS(); }
+    });
+    $('cal-g').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-d]');
+      if (b) { sel = +b.dataset.d; renderC(); }
+    });
+    function goMonth(delta) {
+      m += delta;
+      if (m < 0) { m = 11; y--; } else if (m > 11) { m = 0; y++; }
+      sel = (y === today.getFullYear() && m === today.getMonth()) ? today.getDate() : 1;
+      renderC();
+    }
+    $('cal-pv').onclick = function () { goMonth(-1); };
+    $('cal-nx').onclick = function () { goMonth(1); };
+    $('cal-tt').onclick = function () { show(view === 'h' ? 'c' : 'h'); };
+    $('cal-td').onclick = function () { today = new Date(); y = today.getFullYear(); m = today.getMonth(); sel = today.getDate(); renderC(); show('c'); };
+    $('cal-sb').onclick = function () { if (view === 's') show('c'); else { renderS(); show('s'); } };
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') calClose(); });
+
+    updChip();
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) updChip(); });
+    window.addEventListener('focus', updChip);
+    setInterval(updChip, 60000);
+  })();
   </script>
 </body>
 </html>
