@@ -11,6 +11,7 @@
   <meta name="theme-color" content="#000000">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="fonts.css">
+  <script src="mushaf15.js" defer></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11713,7 +11714,7 @@ function net(f){return fetchSrc(f).then(function(r){return r.json()})}
 function getJ(f){return cacheGet(f).then(function(m){return m?m.json().catch(function(){return net(f)}):net(f)})}
 var PG=null,PSM=null;
 function pmBuild(){PSM=null;if(PG){PSM={};PG.forEach(function(x,i){PSM[x[0]+':'+x[1]]=i+1})}}
-function load(){if(D)return Promise.resolve(D);return Promise.all(['quran-ar.json','quran-id.json','surah-meta.json'].map(getJ)).then(function(a){D={ar:a[0],id:a[1],meta:a[2]};return getJ('quran-pages.json').then(function(x){PG=Array.isArray(x)&&x.length>=600?x:null;pmBuild()},function(){PG=null;PSM=null}).then(function(){return D})})}
+function load(){if(D)return Promise.resolve(D);return Promise.all(['quran-ar.json','quran-id.json','surah-meta.json'].map(getJ)).then(function(a){D={ar:a[0],id:a[1],meta:a[2]};return getJ('quran-pages.json').then(function(x){PG=Array.isArray(x)&&x.length>=600?x:null;pmBuild()},function(){PG=null;PSM=null}).then(function(){return getJ('mushaf15.json').then(function(m){if(m&&m.p&&m.p.length===604)window.M15=m},function(){})}).then(function(){return D})})}
 function hasB(s){return s!==1&&s!==9}
 function txt(s,i){var t=D.ar[s-1][i];return(i===0&&hasB(s))?t.split(' ').slice(4).join(' '):t}
 function pos(){return ls(K.pos,null)}
@@ -11984,9 +11985,9 @@ function vin(s,i){
  return hd+nw+mkh(cfg.mk,i+1)+(bmSet()[s+':'+(i+1)]?BKM:'')+(NTC[s+':'+(i+1)]?'<span class="wq-nd">\u270e</span>':'')+'</span>'+(cfg.trv&&D.id&&D.id[s-1]&&D.id[s-1][i]?'<span class="wq-tri">'+esc(D.id[s-1][i])+'</span>':'');
 }
 function vs(s,i){return '<span class="wq-v'+(lrIs(s,i+1)?' lr':'')+'" data-s="'+s+'" data-a="'+(i+1)+'">'+vin(s,i)+'</span> '}
-function tjApply(b){if(!b||!b.isConnected)return;b.querySelectorAll('.wq-v').forEach(function(v){v.innerHTML=vin(+v.getAttribute('data-s'),+v.getAttribute('data-a')-1)})}
+function tjApply(b){if(!b||!b.isConnected)return;b.querySelectorAll('.wq-v:not(.m15-w)').forEach(function(v){v.innerHTML=vin(+v.getAttribute('data-s'),+v.getAttribute('data-a')-1)})}
 function tjErr(){if(tjShown)return;tjShown=true;toast('Tajwid belum bisa dimuat. Periksa koneksi internet.');setTimeout(function(){tjShown=false},8000)}
-function tjEnsure(){SL.forEach(function(b){if(!cfg.tj){tjApply(b);return}(b._ss||[]).forEach(function(s){tjLoad(s).then(function(){tjApply(b)},tjErr)})})}
+function tjEnsure(){SL.forEach(function(b){if(b._m15p&&window.m15Render){window.m15Render(b,b._m15p,ANAMA,cfg.tj);return}if(!cfg.tj){tjApply(b);return}(b._ss||[]).forEach(function(s){tjLoad(s).then(function(){tjApply(b)},tjErr)})})}
 window.wqTj=function(){cfg.tj=!cfg.tj;sv(K.tj,cfg.tj);stRender();tjEnsure()};
 window.wqLh=function(v){cfg.lh=v;sv(K.lh,v);if(ov)ov.setAttribute('data-lh',v);stRender()};
 window.wqJt=function(v){cfg.jt=v;sv(K.jt,v);if(ov)ov.setAttribute('data-jt',v);stRender()};
@@ -12344,6 +12345,7 @@ function pgVerses(p){
 }
 function hdr(s){return '<div class="wq-hd wq-hd-'+cfg.box+'"><div><div class="wq-hn">\u0633\u064F\u0648\u0631\u064E\u0629 '+ANAMA[s-1]+'</div><div class="wq-hs">'+esc(D.meta[s-1].nama)+' \u00b7 '+D.ar[s-1].length+' ayat</div></div></div>'}
 function fillP(b,p){
+ if(window.M15&&window.m15Render){var r=window.m15Render(b,p,ANAMA,cfg.tj);b._ss=r.ss;SL.push(b);lpWire(b,r.ss[0]);return}
  var ff='font-family:var(--wq-ff),serif;font-size:var(--wq-fs)',h='',ss=[],isOpen=false;
  pgVerses(p).forEach(function(x){
   var s=x[0],a=x[1];

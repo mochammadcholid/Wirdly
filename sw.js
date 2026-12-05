@@ -1,10 +1,13 @@
-const CACHE_NAME = 'wirdly-v2';
+const CACHE_NAME = 'wirdly-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './mushaf15.js',
+  './mushaf15.json',
+  './UthmanicHafs_V22.ttf'
 ];
 
 self.addEventListener('install', (event) => {
