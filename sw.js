@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wirdly-v3';
+const CACHE_NAME = 'wirdly-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const CORE_ASSETS = [
   './icon-512.png',
   './mushaf15.js',
   './mushaf15.json',
+  './mushaf15v2.json',
   './UthmanicHafs_V22.ttf'
 ];
 

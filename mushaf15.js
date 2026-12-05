@@ -11,7 +11,7 @@ st.textContent='@font-face{font-family:"M15Hafs";src:url("UthmanicHafs_V22.ttf")
 +'.m15-sn{justify-content:center;border:1.5px solid var(--theme-accent,#64748B);border-radius:10px;background:var(--theme-accent-soft,rgba(100,116,139,.12));margin:.12em 0;font-size:.78em}'
 +'.m15-bs{justify-content:center}'
 +'.m15-ft{position:absolute;left:0;right:0;bottom:calc(6px + env(safe-area-inset-bottom,0px));text-align:center;font-size:12px;font-weight:600;color:var(--text-muted,#64748B);direction:ltr;pointer-events:none}'
-+'.m15-sl{position:relative}'
++'.m15-sl{position:relative}.m15-pg.v2 .m15-l{gap:.12em}'
 +'.m15-w i{font-style:normal}'
 +'.m15-pg.tj .t0{color:#AAAAAA}'
 +'.m15-pg.tj .t1{color:#AAAAAA}'
@@ -41,15 +41,15 @@ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 function bs(a,id){var lo=0,hi=a.length-1;while(lo<hi){var m=(lo+hi+1)>>1;if(a[m][2]<=id)lo=m;else hi=m-1}return lo}
 
 function sw(x,tj){return tj?x:x.replace(/<[^>]+>/g,'')}
-function lineHtml(D,L,ana,tj){
+function lineHtml(D,L,ana,tj,v2){var G=v2?window.M15V.g:null;
  var t=L[0],c=L[1],s=L[2],f=L[3],l=L[4];
- if(t===1)return '<div class="m15-l m15-sn" data-t="sn">'+'\u0633\u064F\u0648\u0631\u064E\u0629 '+esc(ana[s-1]||'')+'</div>';
- if(t===2)return '<div class="m15-l m15-bs" data-t="bs">'+D.w.slice(0,4).map(function(x){return '<span class="m15-w">'+sw(x,tj)+'</span>'}).join('')+'</div>';
+ if(t===1)return '<div class="m15-l m15-sn" data-t="sn"'+(v2?' style="font-family:M15Hafs,Amiri,serif"':'')+'>'+'\u0633\u064F\u0648\u0631\u064E\u0629 '+esc(ana[s-1]||'')+'</div>';
+ if(t===2)return '<div class="m15-l m15-bs" data-t="bs"'+(v2?' style="font-family:M15P1"':'')+'>'+(v2?G.slice(0,4):D.w.slice(0,4)).map(function(x){return '<span class="m15-w">'+(v2?x:sw(x,tj))+'</span>'}).join('')+'</div>';
  var i=bs(D.a,f),h='';
  for(var id=f;id<=l;id++){
   while(i+1<D.a.length&&D.a[i+1][2]<=id)i++;
-  var a=D.a[i],x=D.w[id-1],end=(id===(D.a[i+1]?D.a[i+1][2]-1:D.w.length));
-  h+='<span class="m15-w wq-v" data-s="'+a[0]+'" data-a="'+a[1]+'">'+(end?'\u06DD'+x:sw(x,tj))+'</span>';
+  var a=D.a[i],x=v2?G[id-1]:D.w[id-1],end=(id===(D.a[i+1]?D.a[i+1][2]-1:D.w.length));
+  h+='<span class="m15-w wq-v" data-s="'+a[0]+'" data-a="'+a[1]+'">'+(v2?x:(end?'\u06DD'+x:sw(x,tj)))+'</span>';
  }
  return '<div class="m15-l'+(c?' c':'')+'" data-t="a">'+h+'</div>';
 }
@@ -67,7 +67,7 @@ function fit(b){
   if(r.dataset.t!=='a')return;
   if(!full||!r.classList.contains('c')){
    var w=0,k=r.children.length;[].forEach.call(r.children,function(e){w+=e.offsetWidth});
-   w+=Math.max(0,k-1)*20; /* gap .2em @100px */
+   w+=Math.max(0,k-1)*(parseFloat(getComputedStyle(r).columnGap)||20);
    if(w>mx)mx=w;
   }
  });
@@ -77,19 +77,30 @@ function fit(b){
  pg.classList.add('ok');
 }
 
+var V2P=null,FL={};
+function loadV2(){return V2P||(V2P=fetch('mushaf15v2.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){window.M15V=j}).catch(function(e){V2P=null;throw e}))}
+function loadFont(n){return FL[n]||(FL[n]=new FontFace('M15P'+n,'url(fonts/p'+n+'.ttf)').load().then(function(f){document.fonts.add(f)}).catch(function(e){delete FL[n];throw e}))}
 window.m15Render=function(b,p,ana,tj){
- var D=window.M15,P=D.p[p-1],ss=[],h='';
+ var D=window.M15,P=D.p[p-1],ss=[],key={};
  P.forEach(function(L){
-  h+=lineHtml(D,L,ana,tj);
   var s=L[0]===1?L[2]:(L[0]===0&&L[3]?D.a[bs(D.a,L[3])][0]:0);
   if(s&&ss.indexOf(s)<0)ss.push(s);
  });
- b.classList.add('m15-sl');b._m15p=p;
- b.innerHTML='<div class="m15-pg'+(tj?' tj':'')+'">'+h+'</div><div class="m15-ft">'+p+'</div>';
- var go=function(){fit(b)};
- if(document.fonts&&document.fonts.load){document.fonts.load('40px M15Hafs').then(go,go)}else go();
- requestAnimationFrame(go);
- if(window.ResizeObserver&&!b._m15ro){b._m15ro=new ResizeObserver(go);b._m15ro.observe(b)}
+ b.classList.add('m15-sl');b._m15p=p;b._m15k=key;
+ function draw(v2){
+  if(b._m15k!==key)return;
+  var h='';P.forEach(function(L){h+=lineHtml(D,L,ana,tj,v2)});
+  b.innerHTML='<div class="m15-pg'+(tj&&!v2?' tj':'')+(v2?' v2':'')+'"'+(v2?' style="font-family:M15P'+p+',M15Hafs,serif"':'')+'>'+h+'</div><div class="m15-ft">'+p+'</div>';
+  var go=function(){fit(b)};
+  if(document.fonts&&document.fonts.load){document.fonts.load('40px M15Hafs').then(go,go)}else go();
+  requestAnimationFrame(go);
+  if(window.ResizeObserver&&!b._m15ro){b._m15ro=new ResizeObserver(function(){fit(b)});b._m15ro.observe(b)}
+ }
+ if(tj){draw(false)}
+ else{
+  b.innerHTML='<div class="m15-ft">'+p+'</div>';
+  Promise.all([loadV2(),loadFont(p),loadFont(1)]).then(function(){draw(true)},function(){draw(false)});
+ }
  return {ss:ss.length?ss:[1]};
 };
 })();
