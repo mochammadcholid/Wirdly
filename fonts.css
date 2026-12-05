@@ -23,6 +23,6 @@
    UthmanicHafs.otf jadi UthmanicHafs.ttf dan 'opentype' jadi 'truetype'. */
 @font-face {
   font-family: 'UthmanicHafs';
-  src: url('UthmanicHafs.otf') format('opentype');
+  src: url('UthmanicHafs.ttf') format('truetype');
   font-display: swap;
 }
