@@ -1,0 +1,28 @@
+/* Letakkan file ini di folder fonts/ bersama file font-nya.
+   Nama file font harus sama persis dengan yang tertulis di bawah. */
+
+@font-face {
+  font-family: 'AmiriQuran';
+  src: url('AmiriQuran.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ScheherazadeNew';
+  src: url('ScheherazadeNew.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'LPMQ';
+  src: url('LPMQ.ttf') format('truetype');
+  font-display: swap;
+}
+
+/* KFGQPC biasanya berformat .otf. Kalau filemu .ttf, ganti
+   UthmanicHafs.otf jadi UthmanicHafs.ttf dan 'opentype' jadi 'truetype'. */
+@font-face {
+  font-family: 'UthmanicHafs';
+  src: url('UthmanicHafs.otf') format('opentype');
+  font-display: swap;
+}

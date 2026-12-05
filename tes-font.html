@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tes font Al-Qur’an</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+body{margin:0;padding:20px 16px 32px;background:#F5F7F9;color:#1E293B;font-family:system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+h1{font-size:20px;margin:0}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:18px;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.name{font-weight:700}
+.st{font-size:12px;font-weight:700;border-radius:99px;padding:5px 10px;background:#F1F5F9;color:#334155}
+.ok{background:#DCFCE7;color:#166534}
+.no{background:#FEE2E2;color:#991B1B}
+.ar{direction:rtl;font-size:30px;line-height:2.1;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>Tes font Al-Qur’an</h1>
+<p style="margin:0;font-size:14px;color:#526072">Status “Terpasang” berarti file font ditemukan di folder fonts.</p>
+<div class="card"><div class="top"><span class="name">Amiri Quran</span><span class="st" id="s0">Memeriksa</span></div><div class="ar" style="font-family:'AmiriQuran',serif">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</div></div>
+<div class="card"><div class="top"><span class="name">Scheherazade New</span><span class="st" id="s1">Memeriksa</span></div><div class="ar" style="font-family:'ScheherazadeNew',serif">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</div></div>
+<div class="card"><div class="top"><span class="name">LPMQ Isep Misbah</span><span class="st" id="s2">Memeriksa</span></div><div class="ar" style="font-family:'LPMQ',serif">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</div></div>
+<div class="card"><div class="top"><span class="name">KFGQPC Uthmanic Hafs</span><span class="st" id="s3">Memeriksa</span></div><div class="ar" style="font-family:'UthmanicHafs',serif">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</div></div>
+</main>
+<script>
+(function(){
+var fam=['AmiriQuran','ScheherazadeNew','LPMQ','UthmanicHafs'];
+fam.forEach(function(f,i){
+var el=document.getElementById('s'+i);
+document.fonts.load('30px "'+f+'"').then(function(r){
+var ok=r&&r.length>0;
+el.textContent=ok?'Terpasang':'Belum ada';
+el.className='st '+(ok?'ok':'no');
+}).catch(function(){el.textContent='Belum ada';el.className='st no';});
+});
+})();
+</script>
+</body>
+</html>
