@@ -11861,7 +11861,7 @@ function net(f){return fetchSrc(f).then(function(r){return r.json()})}
 function getJ(f){return cacheGet(f).then(function(m){return m?m.json().catch(function(){return net(f)}):net(f)})}
 var PG=null,PSM=null;
 function pmBuild(){PSM=null;if(PG){PSM={};PG.forEach(function(x,i){PSM[x[0]+':'+x[1]]=i+1})}}
-function load(){if(D)return Promise.resolve(D);return Promise.all(['quran-ar.json','quran-id.json','surah-meta.json'].map(getJ)).then(function(a){D={ar:a[0],id:a[1],meta:a[2]};return getJ('quran-pages.json').then(function(x){PG=Array.isArray(x)&&x.length>=600?x:null;pmBuild()},function(){PG=null;PSM=null}).then(function(){return getJ('mushaf15.json').then(function(m){if(m&&m.p&&m.p.length===604)window.M15=m},function(){})}).then(function(){return D})})}
+function load(){if(D)return Promise.resolve(D);return Promise.all(['quran-ar.json','quran-id.json','surah-meta.json'].map(getJ)).then(function(a){D={ar:a[0],id:a[1],meta:a[2]};return getJ('quran-pages.json').then(function(x){PG=Array.isArray(x)&&x.length>=600?x:null;pmBuild()},function(){PG=null;PSM=null}).then(function(){/* Mode mushaf 15 baris dinonaktifkan: tidak memuat mushaf15.json */return Promise.resolve()}).then(function(){return D})})}
 function hasB(s){return s!==1&&s!==9}
 function txt(s,i){var t=D.ar[s-1][i];return(i===0&&hasB(s))?t.split(' ').slice(4).join(' '):t}
 function pos(){return ls(K.pos,null)}
