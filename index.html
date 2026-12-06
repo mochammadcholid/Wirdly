@@ -12099,6 +12099,7 @@ window.wqQpHf=function(i){hfM=i;sv('wirdly_quran_hf',i);document.querySelectorAl
 document.addEventListener('click',function(e){if(!hfM||!ov||!e.target.closest)return;var v=e.target.closest('.wq-v');if(!v||!ov.contains(v))return;e.stopPropagation();e.preventDefault();v.classList.toggle('rv')},true);
 window.wqQpDim=function(i){eyeD=i;sv('wirdly_quran_dim',i);eyeApply();qpRefresh()};
 (function(){var e=document.createElement('style');e.textContent='\n#wq-qp{position:absolute;inset:0;z-index:70}\n#wq-qpp{position:absolute;top:calc(env(safe-area-inset-top,0px) + 60px);right:14px;width:292px;max-width:calc(100% - 28px);background:var(--mt-card-bg,#fff);color:var(--text-main,#1E293B);border:1px solid var(--mt-card-border,#E2E8F0);border-radius:28px;padding:14px;box-shadow:0 18px 44px rgba(0,0,0,.22);display:flex;flex-direction:column;gap:6px;max-height:calc(100% - 90px);overflow-y:auto}\n.qp-h{font-size:11px;font-weight:800;letter-spacing:.14em;opacity:.6;padding:2px 6px 6px}\n.qp-r{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border:0;border-radius:18px;background:var(--mt-subcard-bg,#F1F5F9);color:inherit;text-align:left}\n.qp-i{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:var(--mt-card-bg,#fff)}.qp-i.on{background:var(--accent,#475569);color:var(--accent-contrast,#fff)}\n.qp-t{flex:1;display:flex;flex-direction:column;min-width:0}.qp-t b{font-size:14px;font-weight:600}.qp-t span{font-size:12px;opacity:.6}\n.qp-b{font-size:11px;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--mt-card-bg,#fff);opacity:.8}.qp-b.on{background:var(--accent,#475569);color:var(--accent-contrast,#fff);opacity:1}\n.qp-s{font-size:13px;padding:8px 6px 2px;opacity:.75;border-top:1px solid var(--mt-card-border,#E2E8F0);margin-top:4px}\n.qp-g{display:flex;background:var(--mt-subcard-bg,#F1F5F9);border-radius:999px;padding:4px}.qp-g button{flex:1;border:0;background:none;color:inherit;border-radius:999px;padding:9px 0;font-size:14px;font-weight:500}.qp-g button.on{background:var(--accent,#475569);color:var(--accent-contrast,#fff)}\n#wq.wq-warm::after,#wq.wq-dim1::before,#wq.wq-dim2::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:90}\n#wq.wq-warm::after{background:rgba(255,150,40,.16);mix-blend-mode:multiply}\n#wq.wq-dim1::before{background:rgba(0,0,0,.22)}#wq.wq-dim2::before{background:rgba(0,0,0,.42)}\n';document.head.appendChild(e)})();
+(function(){var e=document.createElement('style');e.textContent='\n#wq-qpp{width:min(268px,calc(100% - 24px));right:12px;top:calc(env(safe-area-inset-top,0px) + 54px);padding:10px;gap:5px;border-radius:22px;max-height:min(440px,calc(100% - 80px));display:grid;grid-template-columns:1fr 1fr;align-content:start;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}\n#wq-qpp>.qp-h,#wq-qpp>.qp-s,#wq-qpp>.qp-g,#wq-qpp>.qp-sl,#wq-qpp>.qp-d{grid-column:1/-1}\n#wq-qpp .qp-h{font-size:10px;padding:0 4px 2px}\n#wq-qpp .qp-r{flex-wrap:wrap;align-content:space-between;gap:4px 6px;padding:8px 9px;border-radius:15px;min-height:0}\n#wq-qpp .qp-i{width:28px;height:28px}#wq-qpp .qp-i svg{width:16px;height:16px}\n#wq-qpp .qp-b{margin-left:auto;font-size:10px;padding:3px 8px}\n#wq-qpp .qp-t{flex:1 1 100%;order:3}#wq-qpp .qp-t b{font-size:12.5px;line-height:1.2}#wq-qpp .qp-t span{display:none}\n#wq-qpp .qp-s{font-size:11.5px;padding:6px 4px 0;margin-top:2px}#wq-qpp .qp-s span{display:none}\n#wq-qpp .qp-g{padding:3px}#wq-qpp .qp-g button{padding:6px 0;font-size:12.5px}\n#wq-qpp .qp-sl{padding:0 4px;font-size:11px;gap:6px}\n';document.head.appendChild(e)})();
 (function(){var e=document.createElement('style');e.textContent='\n#wq[data-wqls=bento]:has(#wq-tp) .bn-btn{background:#fff!important;color:#18181b!important;font-weight:600}.bn-btn svg{stroke:#18181b!important}\n';document.head.appendChild(e)})();
 
 var asOn=false,asSp=1,asL=Math.max(1,Math.min(15,+ls('wirdly_quran_asl',4)||4)),asRaf=0,asLast=0,asAcc=0,asHold=0,AS_PX=[22,45,85];
@@ -12230,10 +12231,10 @@ function tjHtml(k,raw){
  if(TH[k])return TH[k];
  var d=new DOMParser().parseFromString('<div>'+raw+'</div>','text/html').body.firstChild,h='';
  d.childNodes.forEach(function(n){
-  if(n.nodeType===3)h+=esc(n.nodeValue);
+  if(n.nodeType===3)h+=esc(n.nodeValue.replace(/[\u06DD\u06DE]/g,""));
   else if(n.nodeType===1){
-   if(n.tagName==='TAJWEED'){var c=TJC[n.getAttribute('class')||''];h+=c?'<tj-'+c+'>'+esc(n.textContent)+'</tj-'+c+'>':esc(n.textContent)}
-   else if(!(n.classList&&n.classList.contains('end')))h+=esc(n.textContent);
+   if(n.tagName==='TAJWEED'){var c=TJC[n.getAttribute('class')||''];h+=c?'<tj-'+c+'>'+esc(n.textContent.replace(/[\u06DD\u06DE]/g,""))+'</tj-'+c+'>':esc(n.textContent.replace(/[\u06DD\u06DE]/g,""))}
+   else if(!(n.classList&&n.classList.contains('end')))h+=esc(n.textContent.replace(/[\u06DD\u06DE]/g,""));
   }
  });
  return (TH[k]=h.trim());
@@ -12458,8 +12459,26 @@ var ACT=[
  ['nt','Tambah catatan',svg('<path d="M4 7h11"/><path d="M4 12h6"/><path d="M4 17h5"/><path d="M13 19.5l.6-3.1 5.9-5.9a1.6 1.6 0 0 1 2.3 2.3l-5.9 5.9z"/>')],
  ['sh','Bagikan',svg('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/>')],
  ['hl','Sorot ayat',svg('<path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/>')],
- ['lr','Terakhir baca',svg('<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>')]
+ ['lr','Terakhir baca',svg('<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>')],
+ ['cp','Salin',svg('<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/>')]
 ];
+function cpText(m){
+ var s=pc.s,a=pc.a,ar=txt(s,a-1),tr=(D.id&&D.id[s-1]&&D.id[s-1][a-1])||'',ref='(QS. '+D.meta[s-1].nama+': '+a+')';
+ if(m===0)return ar;
+ if(m===1)return ar+'\n\n'+tr;
+ return ar+'\n\n'+tr+'\n\n'+ref;
+}
+function cpDo(t){
+ function fb(){var x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;opacity:0';document.body.appendChild(x);x.select();try{document.execCommand('copy');toast('Ayat disalin')}catch(e){toast('Gagal menyalin')}x.remove()}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Ayat disalin')},fb);else fb();
+}
+window.wqCp=function(m){var t=cpText(m);wqShut();cpDo(t)};
+function cpMenu(){
+ var s=pc.s,a=pc.a,sh=getEl('wq-sh'),O=[['Arab saja',0],['Arab + terjemah',1],['Arab + terjemah + rujukan',2]];
+ sh.innerHTML='<div class="wq-sb" onclick="wqShut()"></div><div class="wq-sc"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div><b style="font-size:14px">Salin ayat</b><div class="wq-m">'+esc(D.meta[s-1].nama)+' \u00b7 ayat '+a+'</div></div><button class="wq-b" onclick="wqShut()" aria-label="Tutup">\u2715</button></div><div class="cp-l">'+O.map(function(o){return '<button type="button" class="cp-o" onclick="wqCp('+o[1]+')">'+o[0]+'</button>'}).join('')+'</div></div>';
+ sh.style.display='block';
+}
+(function(){var e=document.createElement('style');e.textContent='\n#wq-pp .wq-pc{padding:12px;gap:8px;row-gap:8px;border-radius:26px}\n#wq-pp .wq-pi{gap:7px;padding:10px 4px 9px;border-radius:18px;font-size:13px;background:color-mix(in srgb,var(--text-main,#1E293B) 6%,var(--mt-card-bg,#fff))}\n#wq-pp .wq-pi:active{background:color-mix(in srgb,var(--text-main,#1E293B) 12%,var(--mt-card-bg,#fff))}\n#wq-pp .wq-pi svg{width:34px;height:34px;padding:7px;box-sizing:border-box;border-radius:50%;background:var(--mt-card-bg,#fff)}\n#wq-pp .wq-pi.on svg{background:var(--accent,#475569);color:var(--accent-contrast,#fff)}\n#wq-pp .wq-ph{grid-column:1/-1;font-size:12px;letter-spacing:.04em;opacity:.65;padding:2px 6px 0;color:var(--text-main,#1E293B)}\n.cp-l{display:flex;flex-direction:column;gap:8px}.cp-o{border:0;border-radius:16px;padding:14px;text-align:left;font-size:14px;color:var(--text-main,#1E293B);background:color-mix(in srgb,var(--text-main,#1E293B) 6%,var(--mt-card-bg,#fff))}.cp-o:active{background:color-mix(in srgb,var(--text-main,#1E293B) 12%,var(--mt-card-bg,#fff))}\n';document.head.appendChild(e)})();
 function lrIs(s,a){var m=ls(K.lr,null);return !!m&&m.s===s&&m.a===a}
 function getEl(id){var e=document.getElementById(id);if(!e){e=document.createElement('div');e.id=id;ov.appendChild(e)}return e}
 function unsel(){var o=document.querySelector('.wq-v.sel');if(o)o.classList.remove('sel')}
@@ -12470,6 +12489,7 @@ window.wqPopX=function(){if(Date.now()-popAt<400)return;popClose();unsel()};
 window.wqAct=function(k){
  popClose();if(!pc)return;
  if(k==='sh'){shareV();unsel();return}
+ if(k==='cp'){cpMenu();return}
  if(k==='hl'){var hm=hlGet(),hk=pc.s+':'+pc.a,hc=((hm[hk]||0)+1)%5;if(hc)hm[hk]=hc;else delete hm[hk];HLM=hm;sv('wirdly_quran_hl',hm);if(pv){if(hc)pv.setAttribute('data-hc',hc);else pv.removeAttribute('data-hc')}toast(hc?'Disorot: '+HLN[hc]:'Sorotan dihapus');unsel();return}
  if(k==='lr'){var on=lrIs(pc.s,pc.a);if(on){sv(K.lr,null);toast('Penanda terakhir baca dihapus')}else{sv(K.lr,{s:pc.s,a:pc.a});toast('Terakhir baca: '+D.meta[pc.s-1].nama+' ayat '+pc.a)}document.querySelectorAll('.wq-v.lr').forEach(function(e){e.classList.remove('lr')});if(!on&&pv)pv.classList.add('lr');unsel();return}
  panel(k);
@@ -12484,7 +12504,8 @@ function sheet(s,a,v,x,y){
   p.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b){wqAct(b.dataset.k);return}if(e.target.classList.contains('wq-pk'))wqPopX()});
  }
  var hn=!!NTC[s+':'+a];
- p.innerHTML='<div class="wq-pk"></div><div class="wq-pc">'+ACT.map(function(t){return '<button type="button" class="wq-pi" data-k="'+t[0]+'">'+t[2]+'<span>'+(t[0]==='nt'&&hn?'Ubah catatan':(t[0]==='lr'&&lrIs(s,a)?'Hapus penanda terakhir baca':t[1]))+'</span></button>'}).join('')+'</div>';
+ var bms=bmSet(),hls=hlGet(),ON={sv:!!bms[s+':'+a],nt:hn,hl:!!hls[s+':'+a],lr:lrIs(s,a)};
+ p.innerHTML='<div class="wq-pk"></div><div class="wq-pc"><div class="wq-ph">'+esc(D.meta[s-1].nama)+' \u00b7 ayat '+a+'</div>'+ACT.map(function(t){return '<button type="button" class="wq-pi'+(ON[t[0]]?' on':'')+'" data-k="'+t[0]+'">'+t[2]+'<span>'+(t[0]==='nt'&&hn?'Ubah catatan':(t[0]==='lr'&&lrIs(s,a)?'Hapus penanda terakhir baca':t[1]))+'</span></button>'}).join('')+'</div>';
  p.style.display='block';popAt=Date.now();
  var c=p.querySelector('.wq-pc'),W=ov.clientWidth,H=ov.clientHeight,w=c.offsetWidth,h=c.offsetHeight;
  x=x||W/2;y=y||H/2;
