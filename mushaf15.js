@@ -13,6 +13,8 @@ st.textContent='@font-face{font-family:"M15Hafs";src:url("UthmanicHafs_V22.ttf")
 +'.m15-ft{position:absolute;left:0;right:0;bottom:calc(6px + env(safe-area-inset-bottom,0px));text-align:center;font-size:12px;font-weight:600;color:var(--text-muted,#64748B);direction:ltr;pointer-events:none}'
 +'.m15-sl{position:relative}.m15-pg.v2 .m15-l{gap:.12em}'
 +'.m15-w i{font-style:normal}'
++'.m15-nm{position:relative;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:1.15em;height:1.15em;border:.045em solid currentColor;border-radius:50%;font-size:.8em;line-height:1;opacity:.8;vertical-align:middle}'
++'.m15-nm::before{content:"";position:absolute;inset:.08em;border:.03em solid currentColor;border-radius:50%;opacity:.55}'
 +'.m15-pg.tj .t0{color:#AAAAAA}'
 +'.m15-pg.tj .t1{color:#AAAAAA}'
 +'.m15-pg.tj .t2{color:#AAAAAA}'
@@ -49,7 +51,7 @@ function lineHtml(D,L,ana,tj,v2){var G=v2?window.M15V.g:null;
  for(var id=f;id<=l;id++){
   while(i+1<D.a.length&&D.a[i+1][2]<=id)i++;
   var a=D.a[i],x=v2?G[id-1]:D.w[id-1],end=(id===(D.a[i+1]?D.a[i+1][2]-1:D.w.length));
-  h+='<span class="m15-w wq-v" data-s="'+a[0]+'" data-a="'+a[1]+'">'+(v2?x:(end?'\u06DD'+x:sw(x,tj)))+'</span>';
+  h+='<span class="m15-w wq-v" data-s="'+a[0]+'" data-a="'+a[1]+'">'+(v2?x:(end?'<span class=\"m15-nm\">'+String(x).replace(/\u06DD/g,'')+'</span>':sw(x,tj)))+'</span>';
  }
  return '<div class="m15-l'+(c?' c':'')+'" data-t="a">'+h+'</div>';
 }
