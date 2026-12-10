@@ -8,7 +8,20 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Maktabah, Tilawah & Tasbih Digital</title>
   <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#F5F7F9">
+  <script>
+    /* Pewarnaan awal bar sistem (status bar / dock HP) sebelum JS utama jalan:
+       pakai warna latar tema terakhir yang tersimpan, bukan hitam. */
+    (function () {
+      try {
+        var c = localStorage.getItem('wirdly_last_bg');
+        if (c && /^#[0-9a-f]{3,8}$/i.test(c)) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', c);
+          document.documentElement.style.backgroundColor = c;
+        }
+      } catch (e) {}
+    })();
+  </script>
   <meta name="color-scheme" content="light dark">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -4949,6 +4962,7 @@ html[data-dock="C"] #mt-hdr-row,html[data-dock="C"] #mt-active-book-bar{padding-
       metaTheme.name = 'theme-color';
       metaTheme.content = t.bgColor;
       document.head.appendChild(metaTheme);
+      try { localStorage.setItem('wirdly_last_bg', t.bgColor); } catch (e) {}
 
       const dot = document.getElementById('globalStudioAccentDot');
       if (dot) dot.style.backgroundColor = accent;
