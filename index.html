@@ -9713,7 +9713,7 @@ html[data-dock="C"] #mt-hdr-row,html[data-dock="C"] #mt-active-book-bar{padding-
       mtEnsureFeatState();
       let h = '';
       if (c.isQuran) {
-        if (mtFeatOn('showProgram')) h += mtProgramCard();
+        if (mtProgVisible()) h += mtProgramCard();
         if (mtFeatOn('showStats')) h += mtFeatCard('mtOpenStats()', MT_IC_CHART, 'Statistik & rekap', `Streak ${mtStreak()} hari • Rekor ${mtState.quran.bestStreak || 0} • Khatam ${mtState.quran.khatamCount || 0}`, 'Lihat');
       } else {
         if (mtFeatOn('showTimer')) h += mtFeatCard('mtOpenTimer()', MT_IC_TIMER, 'Timer baca', mtState.timer.running ? 'Sesi sedang berjalan' : `Hari ini ${mtFmtMin(mtMinutesOn(mtDateKey()))}`, mtState.timer.running ? 'Buka' : 'Mulai');
@@ -9721,9 +9721,10 @@ html[data-dock="C"] #mt-hdr-row,html[data-dock="C"] #mt-active-book-bar{padding-
       }
       return h;
     }
+    function mtProgVisible() { const pr = mtState.quran && mtState.quran.program; return mtFeatOn('showProgram') || !!(pr && pr.type !== 's'); }
     /* Tambahkan penanda "Ubah" pada baris Perkiraan khatam (semua tata letak) */
     function mtDecorateEst(vp) {
-      if (mtState.activeMode !== 'quran' || !mtFeatOn('showKhatamTarget') || !mtFeatOn('showProgram')) return;
+      if (mtState.activeMode !== 'quran' || !mtProgVisible()) return;
       vp.querySelectorAll('div').forEach(el => {
         if (el.children.length || !/^Perkiraan khatam/.test(el.textContent.trim())) return;
         const row = el.parentElement && el.parentElement.parentElement;
@@ -9753,8 +9754,7 @@ html[data-dock="C"] #mt-hdr-row,html[data-dock="C"] #mt-active-book-bar{padding-
           <div class="bg-white border border-slate-200/80 rounded-3xl px-4">
             ${row('showStats', 'Statistik & rekap', 'Kartu streak, rekor, jumlah khatam, grafik')}
             ${row('showCatchup', 'Susulan hari bolong', 'Hari terlewat ditandai dan bisa diisi susulan')}
-            ${row('showKhatamTarget', 'Target khatam fleksibel', 'Tombol "Ubah" pada perkiraan khatam')}
-            ${row('showProgram', 'Program Khatam', 'Kartu program khatam di bawah "Hari ini"')}
+            ${row('showProgram', 'Program Khatam', 'Kartu program dan tombol "Ubah" pada perkiraan khatam')}
             ${row('showPause', 'Mode Jeda Haid / Berhalangan', 'Kartu untuk menjaga streak saat jeda')}
           </div></div>
         <div><div class="text-[10px] font-bold tracking-wider uppercase text-slate-400 px-1 mb-1.5">Buku Bacaan</div>
