@@ -1778,13 +1778,22 @@ html body #mt-main-viewport[data-catc] .mt-app-subcard {
     #cal-modal #cal-gsh.open { visibility: visible; opacity: 1; }
     #cal-modal #cal-gsh.open .add-card { transform: none; }
     #cal-modal #cal-wb { position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center; padding: 16px; visibility: hidden; opacity: 0; transition: opacity .2s ease, visibility .2s; }
+    #cal-modal #cal-ws { position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center; padding: 16px; visibility: hidden; opacity: 0; transition: opacity .2s ease, visibility .2s; }
     #cal-modal #cal-wb.open { visibility: visible; opacity: 1; }
+    #cal-modal #cal-ws.open { visibility: visible; opacity: 1; }
     #cal-modal #cal-wb.open .add-card { transform: none; }
+    #cal-modal #cal-ws.open .add-card { transform: none; }
     #cal-modal #cal-wb .hb-cat { min-width: 0; padding: 0 8px; }
+    #cal-modal #cal-ws .hb-cat { min-width: 0; padding: 0 8px; }
     #cal-modal #cal-wb .hb-cat > span { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; white-space: nowrap; color: var(--theme-accent); }
+    #cal-modal #cal-ws .hb-cat > span { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; white-space: nowrap; color: var(--theme-accent); }
     #cal-modal #cal-wb .hb-cat > span > b { font-weight: 700; color: var(--theme-text); overflow: hidden; text-overflow: ellipsis; }
+    #cal-modal #cal-ws .hb-cat > span > b { font-weight: 700; color: var(--theme-text); overflow: hidden; text-overflow: ellipsis; }
     #cal-modal #cal-gsh .add-card > *, #cal-modal #cal-wb .add-card > * { flex-shrink: 0; }
+    #cal-modal #cal-gsh .add-card > *, #cal-modal #cal-ws .add-card > * { flex-shrink: 0; }
     #cal-modal #cal-wb .hb-cat { font-size: 12.5px; }
+    #cal-modal #cal-ws .hb-cat { font-size: 12.5px; }
+    #cal-modal #cal-ws .hb-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 4px; }
     #cal-modal .gb-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     #cal-modal .gb-row > div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
     #cal-modal .gb-row .hb-lbl { margin-top: 0; }
@@ -14189,14 +14198,15 @@ html[data-dock="C"] #mt-hdr-row,html[data-dock="C"] #mt-active-book-bar{padding-
         var pc = wPct(w), full = w.target > 0 && w.saved >= w.target;
         h += '<div class="ws-card' + (w.done ? ' ws-done' : '') + '"' + hStyle(w) + '><div class="ws-head"><div class="ws-ico">' + wIco(w) + '</div>' +
           '<div class="ws-info"><div class="ws-cat">' + w.cat + '</div><div class="ws-t">' + escH(w.t) + '</div></div>' +
+          '<button type="button" class="pl-del" data-act="wedit" data-id="' + w.id + '" aria-label="Ubah wishlist">' + sv('<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/>', 15) + '</button>' +
           '<button type="button" class="pl-del' + (wsDel === w.id ? ' arm' : '') + '" data-act="wdel" data-id="' + w.id + '" aria-label="Hapus wishlist">' + (wsDel === w.id ? 'Hapus?' : ico('trash', 15)) + '</button></div>' +
-          '<div class="ws-amt"><b>' + rp(w.saved) + '</b><span>dari ' + rp(w.target) + ' (' + pc + '%)</span></div>' +
+          '<div class="ws-amt" data-act="wedit" data-id="' + w.id + '" style="cursor:pointer"><b>' + rp(w.saved) + '</b><span>dari ' + rp(w.target) + ' (' + pc + '%)</span></div>' +
           '<div class="ws-bar"><i style="width:' + pc + '%"></i></div><div class="ws-acts">';
         if (w.done) {
           h += '<button type="button" class="ws-btn on" data-act="wundo" data-id="' + w.id + '">Tercapai</button><button type="button" class="ws-btn ws-no" data-act="wundo" data-id="' + w.id + '">Batal</button>';
         } else {
-          h += '<button type="button" class="ws-btn ws-sm" data-act="wsub" data-id="' + w.id + '" aria-label="Kurangi">-</button>' +
-            '<button type="button" class="ws-btn" data-act="wadd" data-id="' + w.id + '">+ Rp ' + rpS(w.step) + '</button>' +
+          h += '<button type="button" class="ws-btn ws-sm" data-act="wsub" data-id="' + w.id + '" aria-label="Tarik tabungan">-</button>' +
+            '<button type="button" class="ws-btn" data-act="wadd" data-id="' + w.id + '">+ Tabung</button>' +
             '<button type="button" class="ws-btn' + (full ? ' on' : '') + '" data-act="wdone" data-id="' + w.id + '">Tandai Tercapai</button>';
         }
         h += '</div>';
@@ -14222,12 +14232,13 @@ html[data-dock="C"] #mt-hdr-row,html[data-dock="C"] #mt-active-book-bar{padding-
     function wClick(a, b, id) {
       var w = wFind(id);
       if (a === 'wnew') { wbOpen(); }
+      else if (a === 'wedit' && w) { wbOpen(w); }
       else if (a === 'wf') { wsFilter = b.getAttribute('data-c'); renderP(); }
       else if (a === 'wsstep' && w && w.s && w.s[+b.getAttribute('data-i')]) { var wi = +b.getAttribute('data-i'); w.s[wi].d = !w.s[wi].d; wSave(); renderP(); }
       else if (a === 'wsstepdel' && w && w.s) { w.s.splice(+b.getAttribute('data-i'), 1); wSave(); renderP(); }
       else if (a === 'wsaddst') { wAddStep(id, b.parentNode.querySelector('input')); }
-      else if (a === 'wadd' && w) { w.saved += w.step; wSave(); renderP(); }
-      else if (a === 'wsub' && w) { w.saved = Math.max(0, w.saved - w.step); wSave(); renderP(); }
+      else if (a === 'wadd' && w) { wxOpen(w, 'add'); }
+      else if (a === 'wsub' && w) { wxOpen(w, 'sub'); }
       else if (a === 'wdone' && w) { var pP3 = plPos(b); w.done = true; wSave(); renderP(); plParty(pP3); }
       else if (a === 'wundo' && w) { w.done = false; wSave(); renderP(); }
       else if (a === 'wdel') {
@@ -14381,18 +14392,18 @@ html[data-dock="C"] #mt-hdr-row,html[data-dock="C"] #mt-active-book-bar{padding-
       wbEl = document.createElement('div');
       wbEl.id = 'cal-wb'; wbEl.setAttribute('role', 'dialog'); wbEl.setAttribute('aria-modal', 'true'); wbEl.setAttribute('aria-label', 'Wishlist Baru');
       wbEl.innerHTML = '<div class="add-bd" data-wbx="1"></div><div class="add-card">' +
-        '<div class="add-head"><h3>Wishlist Baru</h3><button type="button" class="add-x" data-wbx="1" aria-label="Tutup">' + ico('x', 20) + '</button></div>' +
+        '<div class="add-head"><h3 id="wb-h">Wishlist Baru</h3><button type="button" class="add-x" data-wbx="1" aria-label="Tutup">' + ico('x', 20) + '</button></div>' +
         '<div class="hb-lbl">Nama Keinginan</div><input type="text" id="wb-t" class="cal-in hb-name" maxlength="80" placeholder="Contoh: Kamera Mirrorless / Kursus Bahasa" autocomplete="off">' +
         '<div class="hb-lbl">Kategori</div><div class="hb-cats" id="wb-cats">' + WCATS.map(function (c) { return '<button type="button" class="hb-cat" data-wb="cat" data-v="' + c + '"><span>' + sv(WI[c], 18) + '<b>' + c + '</b></span><i></i></button>'; }).join('') + '</div>' +
         '<div class="gb-row"><div><div class="hb-lbl">Target Harga (Rp)</div><input type="text" inputmode="numeric" id="wb-g" class="cal-in gb-in" placeholder="1000000" autocomplete="off"></div>' +
-        '<div><div class="hb-lbl">Tabungan Awal (Rp)</div><input type="text" inputmode="numeric" id="wb-s" class="cal-in gb-in" placeholder="0" autocomplete="off"></div></div>' +
+        '<div><div class="hb-lbl" id="wb-sl">Tabungan Awal (Rp)</div><input type="text" inputmode="numeric" id="wb-s" class="cal-in gb-in" placeholder="0" autocomplete="off"></div></div>' +
         '<div class="hb-lbl">Ikon Sketsa Berwarna / Emoji Custom</div><div class="hb-box"><div class="hb-icons" id="wb-icons">' +
         Object.keys(HBI).map(function (k) { return '<button type="button" class="hb-ic" data-wb="ico" data-v="' + k + '" aria-label="' + k + '">' + sv(HBI[k], 22) + '</button>'; }).join('') +
         '</div><div class="hb-emo"><span class="hb-pv" id="wb-pv"></span><input type="text" id="wb-e" class="cal-in" maxlength="8" placeholder="Atau ketik emoji bebas..." autocomplete="off"></div></div>' +
         '<div class="hb-lbl">Warna Tema (Pastel atau Custom)</div><div class="hb-box"><div class="hb-sw" id="wb-sw">' +
         HBC.map(function (c) { return '<button type="button" data-wb="col" data-v="' + c[1] + '" style="background:' + c[2] + ';color:' + c[1] + '">' + c[0] + '</button>'; }).join('') +
         '</div><div class="hb-cu"><span>Custom Warna Sendiri:</span><div><input type="color" id="wb-k" value="#9B7EDE" aria-label="Warna sendiri"><button type="button" class="cal-btn" data-wb="colx">Bawaan</button></div></div></div>' +
-        '<button type="button" class="hb-save" data-wb="save">Simpan Wishlist</button></div>';
+        '<button type="button" class="hb-save" id="wb-sv" data-wb="save">Simpan Wishlist</button></div>';
       $('cal-add').parentNode.appendChild(wbEl);
       wbEl.addEventListener('click', function (e) {
         if (e.target.closest('[data-wbx]')) { wbClose(); return; }
@@ -14417,10 +14428,16 @@ html[data-dock="C"] #mt-hdr-row,html[data-dock="C"] #mt-active-book-bar{padding-
       if (wbCol) $('wb-k').value = wbCol;
       $('wb-pv').innerHTML = wbEmo ? escH(wbEmo) : sv(HBI[wbIco] || HBI.bag, 24);
     }
-    function wbOpen() {
+    var wbEditId = null;
+    function wbOpen(w) {
       if (!wbEl) wbBuild();
-      wbCat = 'Barang'; wbIco = 'bag'; wbDefIco = 'bag'; wbEmo = ''; wbCol = '';
-      $('wb-t').value = ''; $('wb-g').value = ''; $('wb-s').value = ''; $('wb-e').value = ''; $('wb-k').value = '#9B7EDE';
+      wbEditId = w ? w.id : null;
+      wbCat = w ? w.cat : 'Barang'; wbIco = w ? (w.ico || 'bag') : 'bag'; wbDefIco = w ? '' : 'bag'; wbEmo = w ? (w.emo || '') : ''; wbCol = w ? (w.col || '') : '';
+      $('wb-t').value = w ? w.t : ''; $('wb-g').value = w ? w.target : ''; $('wb-s').value = w ? w.saved : '';
+      $('wb-e').value = wbEmo; $('wb-k').value = okCol(wbCol) ? wbCol : '#9B7EDE';
+      $('wb-h').textContent = w ? 'Ubah Wishlist' : 'Wishlist Baru';
+      $('wb-sl').textContent = w ? 'Tabungan Saat Ini (Rp)' : 'Tabungan Awal (Rp)';
+      $('wb-sv').textContent = w ? 'Simpan Perubahan' : 'Simpan Wishlist';
       wbSync(); wbEl.classList.add('open');
       setTimeout(function () { $('wb-t').focus(); }, 60);
     }
@@ -14429,8 +14446,70 @@ html[data-dock="C"] #mt-hdr-row,html[data-dock="C"] #mt-active-book-bar{padding-
       var t = $('wb-t').value.replace(/\s+/g, ' ').trim(), g = wNum('wb-g');
       if (!t) { $('wb-t').focus(); return; }
       if (!g) { $('wb-g').focus(); return; }
-      wishes.push({ id: 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), t: t, cat: wbCat, target: g, saved: wNum('wb-s'), step: 100000, s: [], done: false, ts: Date.now(), ico: wbIco, emo: wbEmo, col: okCol(wbCol) ? wbCol : '' });
+      var stp = 100000, ed = wbEditId ? wFind(wbEditId) : null;
+      if (ed) {
+        ed.t = t; ed.cat = wbCat; ed.target = g; ed.saved = wNum('wb-s'); ed.ico = wbIco; ed.emo = wbEmo; ed.col = okCol(wbCol) ? wbCol : '';
+        wbClose(); wSave(); renderP(); return;
+      }
+      wishes.push({ id: 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), t: t, cat: wbCat, target: g, saved: wNum('wb-s'), step: stp, s: [], done: false, ts: Date.now(), ico: wbIco, emo: wbEmo, col: okCol(wbCol) ? wbCol : '' });
       wbClose(); wsFilter = 'All'; wSave(); renderP();
+    }
+    /* ===== RENCANA > WISHLIST > CATAT TABUNGAN (nominal bebas) ===== */
+    var wxEl = null, wxId = null, wxMode = 'add';
+    function wxBuild() {
+      wxEl = document.createElement('div');
+      wxEl.id = 'cal-ws'; wxEl.setAttribute('role', 'dialog'); wxEl.setAttribute('aria-modal', 'true'); wxEl.setAttribute('aria-label', 'Catat tabungan');
+      wxEl.innerHTML = '<div class="add-bd" data-wxx="1"></div><div class="add-card">' +
+        '<div class="add-head"><h3 id="wx-h">Catat Tabungan</h3><button type="button" class="add-x" data-wxx="1" aria-label="Tutup">' + ico('x', 20) + '</button></div>' +
+        '<div class="hb-cats" id="wx-mode"><button type="button" class="hb-cat" data-wx="mode" data-v="add"><span><b>Tabung</b></span><i></i></button><button type="button" class="hb-cat" data-wx="mode" data-v="sub"><span><b>Tarik</b></span><i></i></button></div>' +
+        '<div class="hb-lbl">Nominal (Rp)</div><input type="text" inputmode="numeric" id="wx-n" class="cal-in hb-name" placeholder="Contoh: 175.000" autocomplete="off">' +
+        '<div id="wx-chips" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px"></div>' +
+        '<div id="wx-pv" style="font-size:12.5px;font-weight:600;color:var(--theme-muted);margin:6px 2px 12px"></div>' +
+        '<button type="button" class="hb-save" id="wx-sv" data-wx="save">Simpan</button></div>';
+      $('cal-add').parentNode.appendChild(wxEl);
+      wxEl.addEventListener('click', function (e) {
+        if (e.target.closest('[data-wxx]')) { wxClose(); return; }
+        var b = e.target.closest('[data-wx]'); if (!b) return;
+        var k = b.getAttribute('data-wx'), v = b.getAttribute('data-v');
+        if (k === 'mode') { wxMode = v; }
+        else if (k === 'chip') { $('wx-n').value = (+v).toLocaleString('id-ID'); }
+        else if (k === 'save') { wxSave(); return; }
+        wxSync();
+      });
+      $('wx-n').addEventListener('input', function () {
+        var d = this.value.replace(/\D/g, '').slice(0, 12);
+        this.value = d ? (+d).toLocaleString('id-ID') : '';
+        wxSync();
+      });
+      $('wx-n').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); wxSave(); } });
+    }
+    function wxSync() {
+      var w = wFind(wxId); if (!w) return;
+      Array.prototype.forEach.call($('wx-mode').children, function (c) { c.classList.toggle('on', c.getAttribute('data-v') === wxMode); });
+      var add = wxMode === 'add', rest = Math.max(0, w.target - w.saved), ch = [50000, 100000, 250000, 500000], h = '';
+      ch.forEach(function (n) { h += '<button type="button" class="ws-btn" style="flex:0 0 auto;padding:0 14px" data-wx="chip" data-v="' + n + '">' + rpS(n) + '</button>'; });
+      var all = add ? rest : w.saved;
+      if (all > 0) h += '<button type="button" class="ws-btn" style="flex:0 0 auto;padding:0 14px" data-wx="chip" data-v="' + all + '">' + (add ? 'Sisa ' : 'Semua ') + rpS(all) + '</button>';
+      $('wx-chips').innerHTML = h;
+      var n = wNum('wx-n'), nv = add ? w.saved + n : Math.max(0, w.saved - n);
+      var pc = w.target ? Math.min(100, Math.round(nv / w.target * 100)) : 0;
+      $('wx-pv').textContent = n ? ('Tabungan jadi ' + rp(nv) + ' (' + pc + '%)') : ('Sekarang ' + rp(w.saved) + ' dari ' + rp(w.target));
+      $('wx-h').textContent = escTxt(w.t);
+      $('wx-sv').textContent = add ? 'Tambah Tabungan' : 'Tarik Tabungan';
+    }
+    function escTxt(t) { return String(t || '').slice(0, 40); }
+    function wxOpen(w, mode) {
+      if (!wxEl) wxBuild();
+      wxId = w.id; wxMode = mode || 'add'; $('wx-n').value = '';
+      wxSync(); wxEl.classList.add('open');
+      setTimeout(function () { $('wx-n').focus(); }, 60);
+    }
+    function wxClose() { if (wxEl) wxEl.classList.remove('open'); var n = $('wx-n'); if (n) n.blur(); }
+    function wxSave() {
+      var w = wFind(wxId), n = wNum('wx-n'); if (!w) return;
+      if (!n) { $('wx-n').focus(); return; }
+      w.saved = wxMode === 'add' ? w.saved + n : Math.max(0, w.saved - n);
+      wxClose(); wSave(); renderP();
     }
     /* ===== RENCANA > TO-DO BARU (sheet pilihan) ===== */
     var TCK = '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>';
@@ -18358,7 +18437,7 @@ window.ntOpen=function(){
     /* 5. Sheet / popup di dalam Kalender & Rencana */
     var cm=$id('cal-modal'), calOpen_=!!(cm&&!cm.classList.contains('hidden'));
     if(calOpen_){
-      var cs=['cal-gsh','cal-tsh','cal-qmh','cal-csh','cal-qsh','cal-jsh','cal-hb','cal-tb','cal-nb','cal-add'];
+      var cs=['cal-ws','cal-wb','cal-gsh','cal-tsh','cal-qmh','cal-csh','cal-qsh','cal-jsh','cal-hb','cal-tb','cal-nb','cal-add'];
       for(i=0;i<cs.length;i++){e=$id(cs[i]);if(e&&e.classList.contains('open')){e.classList.remove('open');return true;}}
       var gb=$id('cal-gb2');
       if(gb&&gb.classList.contains('cal-on')){gb.click();return true;}
