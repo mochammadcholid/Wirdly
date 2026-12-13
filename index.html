@@ -4,6 +4,7 @@
 <script>(function(){try{var o=JSON.parse(localStorage.getItem('wirdly_motivation_v1')||'null');if(o&&o.on!==false&&o.pos==='full'){var d=document.documentElement;d.setAttribute('data-mv-boot','1');setTimeout(function(){d.removeAttribute('data-mv-boot');},5000);}}catch(e){}})();</script>
 <style>html[data-mv-boot]::after{content:"";position:fixed;inset:0;z-index:99998;background:#f8fafc}@media (prefers-color-scheme:dark){html[data-mv-boot]::after{background:#0f172a}}</style>
   <meta charset="UTF-8" />
+  <meta name="format-detection" content="telephone=no, email=no, address=no" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -2202,6 +2203,14 @@ body.theme-is-dark #cal-modal{--cal-jum:#4ADE80;--cal-isl:#A78BFA;--cal-pua:#60A
 #cal-modal .cal-lwb button:disabled{opacity:.55}
 </style>
 <style id="wq-as-fix">html.wq-asx #wq-pg,html.wq-asx #wq-pg *{scroll-behavior:auto !important;scroll-snap-type:none !important}</style>
+<style id="no-select-global">
+/* Teks biasa tidak bisa diblok/disentuh-lama: mencegah bilah "Telusuri Google" Chrome dan menu salin muncul.
+   Kolom isian dan editor catatan tetap bisa dipilih/diketik. */
+html, body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea, select,
+[contenteditable]:not([contenteditable="false"]),
+[contenteditable]:not([contenteditable="false"]) * { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default; }
+</style>
 </head>
 <body class="w-full m-0 p-0">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="ps-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--pw1)"/><stop offset=".55" style="stop-color:var(--pw2)"/><stop offset="1" style="stop-color:var(--pw4)"/></linearGradient></defs></svg>
