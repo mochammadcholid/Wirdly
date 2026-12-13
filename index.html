@@ -3682,7 +3682,7 @@ body.theme-is-dark #cal-modal{--cal-jum:#4ADE80;--cal-isl:#A78BFA;--cal-pua:#60A
           } else if (p.vy > 0 && p.y > g.h - (p.fr || 0)) {
             const vb = p.vy * p.bf;
             p.y = g.h - (p.fr || 0); p.sqT = now;
-            if (p.bn >= 3 || vb < 40) { p.rest = true; p.vy = 0; }
+            if (p.bn >= 3 || vb < 40) { p.rest = true; p.vy = 0; if (p.kfLife) p.life = Math.min(p.life, age + 700); /* mulai memudar setelah berhenti di lantai */ }
             else {
               p.vy = -vb; p.bn++;
               if (p.bn === 1 && navigator.vibrate && now - (g.vib || 0) > 400 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) { g.vib = now; navigator.vibrate(8); }
@@ -3902,7 +3902,7 @@ body.theme-is-dark #cal-modal{--cal-jum:#4ADE80;--cal-isl:#A78BFA;--cal-pua:#60A
       const e = p.ease((t - a[0]) / (b[0] - a[0]));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.globalAlpha = Math.max(0, a[1] + (b[1] - a[1]) * e);
-      if (p.kfLife && p.life - age < 900) { const f = Math.max(0, (p.life - age) / 900); ctx.globalAlpha *= f * f * (3 - 2 * f); }
+      if (p.kfLife && p.life - age < 700) { const f = Math.max(0, (p.life - age) / 700); ctx.globalAlpha *= f * f * (3 - 2 * f); }
       ctx.translate(p.x, p.y);
       if (p.sx) ctx.scale(p.sx, p.sy);
       ctx.rotate(p.rot);
