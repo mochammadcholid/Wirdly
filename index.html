@@ -3464,7 +3464,12 @@ html body #wq-st .wq-sc.wqg .wq-bdg,html body #wq-st .wq-sc.wqg .wq-xb{border-ra
       }
     }
 
+    var GS_CELEB_CACHE = null;
+    var GS_PREWARM_T = 0;
     function saveGlobalStudio() {
+      GS_CELEB_CACHE = null;
+      clearTimeout(GS_PREWARM_T);
+      GS_PREWARM_T = setTimeout(() => { try { gsCelebPrewarm(); } catch (e) {} }, 400);
       try {
         localStorage.setItem(GLOBAL_STUDIO_KEY, JSON.stringify(globalStudio));
       } catch (e) {
@@ -3480,6 +3485,7 @@ html body #wq-st .wq-sc.wqg .wq-bdg,html body #wq-st .wq-sc.wqg .wq-xb{border-ra
        ========================================================================= */
     let sharedCelebAudioCtx = null;
     let sharedActiveCustomAudioEl = null;
+    let sharedCustomAudioCache = { url: null, el: null };
     const customAudioMemoryCache = {
       global: { dataUrl: null, name: '' },
       tasbih: { dataUrl: null, name: '' },
@@ -3500,7 +3506,9 @@ html body #wq-st .wq-sc.wqg .wq-bdg,html body #wq-st .wq-sc.wqg .wq-xb{border-ra
         const resolvedAudio = customDataUrl || globalStudio.customCelebAudioData || customAudioMemoryCache.global.dataUrl;
         if (!resolvedAudio) return;
         try {
-          const audio = new Audio(resolvedAudio);
+          let audio = (sharedCustomAudioCache.url === resolvedAudio) ? sharedCustomAudioCache.el : null;
+          if (!audio) { audio = new Audio(resolvedAudio); audio.preload = 'auto'; sharedCustomAudioCache = { url: resolvedAudio, el: audio }; }
+          try { audio.currentTime = 0; } catch (e) {}
           sharedActiveCustomAudioEl = audio;
           audio.play().catch(() => {});
         } catch (e) {}
@@ -3694,9 +3702,11 @@ html body #wq-st .wq-sc.wqg .wq-bdg,html body #wq-st .wq-sc.wqg .wq-xb{border-ra
       g.raf = 0;
       g.parts = [];
       g.fx = [];
-      if (g.canvas) g.canvas.remove();
-      g.canvas = null;
-      g.ctx = null;
+      if (g.canvas && g.ctx) {
+        g.ctx.setTransform(1, 0, 0, 1, 0, 0);
+        g.ctx.clearRect(0, 0, g.canvas.width, g.canvas.height);
+        g.canvas.style.display = 'none';
+      }
     }
 
     function gsConfettiStar(ctx, r) {
@@ -3804,7 +3814,7 @@ html body #wq-st .wq-sc.wqg .wq-bdg,html body #wq-st .wq-sc.wqg .wq-xb{border-ra
       ctx.globalAlpha = 1;
       gsFxDraw(ctx, now, dpr);
 
-      g.parts = g.parts.filter(p => now - p.born < p.life);
+      { const arr = g.parts; let w = 0; for (let i = 0; i < arr.length; i++) { const p = arr[i]; if (now - p.born < p.life) arr[w++] = p; } arr.length = w; }
       if (g.parts.length || g.fx.length) g.raf = requestAnimationFrame(gsConfettiFrame);
       else gsConfettiStop();
     }
@@ -3873,6 +3883,8 @@ html body #wq-st .wq-sc.wqg .wq-bdg,html body #wq-st .wq-sc.wqg .wq-xb{border-ra
        ========================================================================= */
     function gsCanvasEnsure() {
       const g = gsConfetti;
+      if (g.canvas && !g.canvas.isConnected) { g.canvas = null; g.ctx = null; }
+      if (g.canvas) { g.canvas.style.display = ''; gsConfettiResize(); }
       if (!g.canvas) {
         const c = document.createElement('canvas');
         c.id = 'gs-confetti-canvas';
@@ -3978,19 +3990,8 @@ html body #wq-st .wq-sc.wqg .wq-bdg,html body #wq-st .wq-sc.wqg .wq-xb{border-ra
       const sc = a[5] + (b[5] - a[5]) * e;
       ctx.scale(sc, sc);
         if (p.kind === 'text' || p.kind === 'emoji') {
-          ctx.font = p.font;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillStyle = p.color || '#000';
-          if (p.kind === 'text') {
-            ctx.shadowColor = 'rgba(15, 23, 42, 0.16)';
-            ctx.shadowBlur = 10 * dpr;
-            ctx.shadowOffsetY = 2 * dpr;
-          }
-          ctx.fillText(p.text, 0, 0);
-          ctx.shadowColor = 'transparent';
-          ctx.shadowBlur = 0;
-          ctx.shadowOffsetY = 0;
+          const spr = gsTextSprite(p, dpr);
+          if (spr) ctx.drawImage(spr.cv, -spr.w / 2, -spr.h / 2, spr.w, spr.h);
         } else {
           const paths = gsFxPaths();
           const k = p.size / 24;
@@ -4031,6 +4032,10 @@ html body #wq-st .wq-sc.wqg .wq-bdg,html body #wq-st .wq-sc.wqg .wq-xb{border-ra
 
     /* Baca pengaturan perayaan langsung dari localStorage (fallback: state di memori) */
     function gsReadCelebSettings() {
+      return GS_CELEB_CACHE || (GS_CELEB_CACHE = gsReadCelebSettingsRaw());
+    }
+    window.addEventListener('storage', e => { if (!e.key || e.key === GLOBAL_STUDIO_KEY) GS_CELEB_CACHE = null; });
+    function gsReadCelebSettingsRaw() {
       const D = GLOBAL_STUDIO_DEFAULTS;
       let src = globalStudio;
       try {
@@ -4047,6 +4052,82 @@ html body #wq-st .wq-sc.wqg .wq-bdg,html body #wq-st .wq-sc.wqg .wq-xb{border-ra
         bgGlow: clampN(src.bgGlow, 0, 100, D.bgGlow),
         celebDuration: clampN(src.celebDuration, 50, 200, D.celebDuration)
       };
+    }
+
+    /* Palet warna perayaan (dipakai perayaan & prewarm) */
+    function gsCelebPalette(gs) {
+      const accent = gs.accent || '#475569';
+      const colorMode = gs.celebColorMode || 'colorful';
+      let palette = uxThemePalette() || ['#F97316', '#10B981', '#3B82F6', '#EC4899', '#8B5CF6', '#F59E0B'];
+      if (colorMode === 'custom') {
+        const ch = /^#[0-9a-fA-F]{6}$/.test(gs.celebCustomColor || '') ? gs.celebCustomColor : '#F472B6';
+        palette = [ch, tsAdjustHexBrightness(ch, 28), tsAdjustHexBrightness(ch, -22)];
+      } else if (colorMode === 'accent') {
+        palette = [accent, tsAdjustHexBrightness(accent, 25), tsAdjustHexBrightness(accent, -20)];
+      } else if (colorMode === 'gold') {
+        palette = ['#F59E0B', '#D97706', '#FBBF24', '#B45309'];
+      }
+      return palette;
+    }
+
+    /* Siapkan gambar sketsa lebih awal agar perayaan pertama tidak menunggu decode */
+    function gsCelebPrewarm() {
+      const gs = gsReadCelebSettings();
+      if (gs.celebStyle !== 'custom_sketch') return;
+      const pal = gsCelebPalette(gs);
+      const sel = (Array.isArray(gs.celebSketch) ? gs.celebSketch : []).filter(id => BGA_SKETCH[id]);
+      sel.forEach(id => pal.forEach(c => gsSketchImg(id, c)));
+    }
+    if (document.readyState === 'complete') setTimeout(() => { try { gsCelebPrewarm(); } catch (e) {} }, 800);
+    else window.addEventListener('load', () => setTimeout(() => { try { gsCelebPrewarm(); } catch (e) {} }, 800));
+
+    /* Siapkan audio saat sentuhan pertama (di dalam gestur), supaya bunyi perayaan tidak menahan frame */
+    document.addEventListener('pointerdown', () => {
+      try {
+        const s = gsReadCelebSettings().celebSound;
+        if (!s || s === 'mute') return;
+        if (s === 'custom') {
+          const u = globalStudio.customCelebAudioData || customAudioMemoryCache.global.dataUrl;
+          if (u && sharedCustomAudioCache.url !== u) { const a = new Audio(u); a.preload = 'auto'; sharedCustomAudioCache = { url: u, el: a }; }
+          return;
+        }
+        if (!sharedCelebAudioCtx) { const A = window.AudioContext || window.webkitAudioContext; if (A) sharedCelebAudioCtx = new A(); }
+        if (sharedCelebAudioCtx && sharedCelebAudioCtx.state === 'suspended') sharedCelebAudioCtx.resume();
+      } catch (e) {}
+    }, { capture: true, passive: true });
+
+    /* Teks/emoji digambar sekali ke sprite (lengkap dengan bayangan), lalu tinggal drawImage per frame */
+    const GS_TXT_CACHE = new Map();
+    function gsTextSprite(p, dpr) {
+      let ready = true;
+      try { if (document.fonts && document.fonts.check) ready = document.fonts.check(p.font, p.text); } catch (e) {}
+      if (!ready && document.fonts && document.fonts.load) { try { document.fonts.load(p.font, p.text).catch(() => {}); } catch (e) {} }
+      const key = p.kind + '|' + p.font + '|' + (p.kind === 'text' ? (p.color || '') : '') + '|' + dpr + '|' + p.text + (ready ? '' : '|nf');
+      let sp = GS_TXT_CACHE.get(key);
+      if (sp) return sp;
+      const m = /(\d+(?:\.\d+)?)px/.exec(p.font);
+      const fs = m ? parseFloat(m[1]) : 24;
+      const mc = document.createElement('canvas').getContext('2d');
+      mc.font = p.font;
+      const tw = Math.ceil(mc.measureText(p.text).width);
+      const pad = 16;
+      const w = tw + pad * 2, h = Math.ceil(fs * 1.9) + pad * 2;
+      const cv = document.createElement('canvas');
+      cv.width = Math.ceil(w * dpr); cv.height = Math.ceil(h * dpr);
+      const c2 = cv.getContext('2d');
+      c2.scale(dpr, dpr);
+      c2.font = p.font; c2.textAlign = 'center'; c2.textBaseline = 'middle';
+      c2.fillStyle = p.color || '#000';
+      if (p.kind === 'text') {
+        c2.shadowColor = 'rgba(15, 23, 42, 0.16)';
+        c2.shadowBlur = 10 * dpr;
+        c2.shadowOffsetY = 2 * dpr;
+      }
+      c2.fillText(p.text, w / 2, h / 2);
+      sp = { cv, w, h };
+      if (GS_TXT_CACHE.size > 160) GS_TXT_CACHE.clear();
+      GS_TXT_CACHE.set(key, sp);
+      return sp;
     }
 
     function triggerUnifiedTargetCelebration(options = {}) {
@@ -4096,15 +4177,7 @@ html body #wq-st .wq-sc.wqg .wq-bdg,html body #wq-st .wq-sc.wqg .wq-xb{border-ra
       durationMs = Math.round(durationMs * fxDur);
       const ease = gsParseEase(easingFn);
 
-      let palette = uxThemePalette() || ['#F97316', '#10B981', '#3B82F6', '#EC4899', '#8B5CF6', '#F59E0B'];
-      if (colorMode === 'custom') {
-        const ch = /^#[0-9a-fA-F]{6}$/.test(gs.celebCustomColor || '') ? gs.celebCustomColor : '#F472B6';
-        palette = [ch, tsAdjustHexBrightness(ch, 28), tsAdjustHexBrightness(ch, -22)];
-      } else if (colorMode === 'accent') {
-        palette = [accent, tsAdjustHexBrightness(accent, 25), tsAdjustHexBrightness(accent, -20)];
-      } else if (colorMode === 'gold') {
-        palette = ['#F59E0B', '#D97706', '#FBBF24', '#B45309'];
-      }
+      let palette = gsCelebPalette(gs);
 
       const born = performance.now();
 
@@ -4371,6 +4444,7 @@ html body #wq-st .wq-sc.wqg .wq-bdg,html body #wq-st .wq-sc.wqg .wq-xb{border-ra
 
       const layer = document.getElementById('global-tap-layer');
       if (!layer) return;
+      if (layer.childElementCount > 45) return; /* cegah numpuk saat ketuk cepat */
 
       const palette = getTapParticlePalette();
       const tNow = performance.now();
@@ -7116,7 +7190,7 @@ html body #wq-st .wq-sc.wqg .wq-bdg,html body #wq-st .wq-sc.wqg .wq-xb{border-ra
       }
       if (style === 'custom_sketch') extra = bgaSketchSel().join(',');
       const sig = 'v5|' + style + '|' + color + (color === 'custom' ? bgaCustomHex() : '') + '|' + (style === 'none' ? '' : bgaDirFor(style)) + '|' + extra;
-      ['#module-maktabah', '#module-tasbih', '#cal-modal .cal-panel'].forEach(sel => {
+      ['#module-maktabah', '#module-tasbih', '#cal-modal .cal-panel', '#sh-root'].forEach(sel => {
         const mod = document.querySelector(sel);
         if (!mod) return;
         let layer = mod.querySelector(':scope > .bga-layer');
@@ -7629,6 +7703,7 @@ html body #wq-st .wq-sc.wqg .wq-bdg,html body #wq-st .wq-sc.wqg .wq-xb{border-ra
     function gsBgGlowFrame(now) {
       const g = gsBg;
       if (!g.cv) return;
+      if (gsConfetti.raf && now - g.last < 33) { g.raf = requestAnimationFrame(gsBgGlowFrame); return; }
       const dt = Math.min(0.05, Math.max(0.001, (now - g.last) / 1000));
       g.last = now;
       const tk = Math.min(1, 5 * dt);
@@ -10986,7 +11061,13 @@ html body #wq-st .wq-sc.wqg .wq-bdg,html body #wq-st .wq-sc.wqg .wq-xb{border-ra
       }
     }
 
+    let tsSaveTimer = null;
     function tsSaveState() {
+      if (tsSaveTimer) return;
+      tsSaveTimer = setTimeout(tsSaveStateNow, 400);
+    }
+    function tsSaveStateNow() {
+      if (tsSaveTimer) { clearTimeout(tsSaveTimer); tsSaveTimer = null; }
       try {
         localStorage.setItem(TS_STORAGE_KEY, JSON.stringify(tsState));
       } catch (e) {
@@ -11000,6 +11081,9 @@ html body #wq-st .wq-sc.wqg .wq-bdg,html body #wq-st .wq-sc.wqg .wq-xb{border-ra
         } catch (err) {}
       }
     }
+
+    document.addEventListener('visibilitychange', () => { if (document.hidden && tsSaveTimer) tsSaveStateNow(); });
+    window.addEventListener('pagehide', () => { if (tsSaveTimer) tsSaveStateNow(); });
 
     function tsGetActiveWirid() {
       let w = tsState.wirids.find(item => item.id === tsState.activeWiridId);
@@ -11352,16 +11436,6 @@ html body #wq-st .wq-sc.wqg .wq-bdg,html body #wq-st .wq-sc.wqg .wq-xb{border-ra
       document.getElementById('ts-zenCountDisplay').textContent = countStr;
       document.getElementById('ts-vertCountDisplay').textContent = countStr;
 
-      if (animatePop) {
-        ['ts-mainCountDisplay', 'ts-cardCountDisplay', 'ts-zenCountDisplay', 'ts-vertCountDisplay'].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) {
-            el.classList.remove('ts-count-pop');
-            void el.offsetWidth;
-            el.classList.add('ts-count-pop');
-          }
-        });
-      }
 
       document.getElementById('ts-activeWiridName').textContent = wirid.name;
       const dChip = document.getElementById('ts-activeWiridDaily');
@@ -11557,7 +11631,7 @@ html body #wq-st .wq-sc.wqg .wq-bdg,html body #wq-st .wq-sc.wqg .wq-xb{border-ra
         const clientX = e.clientX || (e.touches && e.touches[0]?.clientX) || window.innerWidth / 2;
         const clientY = e.clientY || (e.touches && e.touches[0]?.clientY) || window.innerHeight / 2;
 
-        if (now - tsLastTapTimestamp < 120 && Math.abs(clientX - tsLastTapCoord.x) < 12) {
+        if (now - tsLastTapTimestamp < 25 && Math.abs(clientX - tsLastTapCoord.x) < 12) {
           return;
         }
         tsLastTapTimestamp = now;
@@ -20675,6 +20749,7 @@ window.sholatConv=function(dt,sys,loc){
 <style>
 #sh-root{position:fixed;inset:0;z-index:9000;display:none;flex-direction:column;background:var(--theme-bg,#F5F7F9);color:var(--theme-text,#1E293B);font-family:inherit;overscroll-behavior:contain}
 #sh-root.on{display:flex}
+#sh-root>.bga-layer{z-index:-1}
 /* Font mengikuti Jenis Huruf aplikasi; kunang-kunang & warna latar tampil di atas halaman sholat */
 #sh-root,#sh-root *,#sh-set,#sh-set *,#sh-sheet,#sh-sheet *{font-family:inherit}
 html[data-sh-open] #gs-bg-glow,html[data-sh-open] #gs-bg-tint{z-index:9001!important}
@@ -21456,11 +21531,22 @@ function openCfg(){if(!cs){cs=document.createElement('div');cs.id='sh-set';cs.in
   else if(t.dataset.v!==undefined){var nv=parseFloat(t.dataset.v);if(p==='method'){C.method=t.dataset.v;var m=MT[t.dataset.v];if(m[1]){C.fajr=m[1];C.isha=m[2];C.ihtiyath=m[3]}}else sv(p,isNaN(nv)?t.dataset.v:nv)}
   saveCfg();drawCfg();render()}}
  drawCfg();requestAnimationFrame(function(){cs.classList.add('on')})}
-function open(){build();day=new Date();paint();root.classList.add('on');document.documentElement.setAttribute('data-sh-open','1');clearInterval(tm);clearInterval(ts);tm=setInterval(hdr,15000);ts=setInterval(cdTick,1000)}
+function open(){build();day=new Date();paint();if(typeof bgAnimApply==='function')bgAnimApply();root.classList.add('on');document.documentElement.setAttribute('data-sh-open','1');clearInterval(tm);clearInterval(ts);tm=setInterval(hdr,15000);ts=setInterval(cdTick,1000)}
 function close(){clearInterval(tm);clearInterval(ts);if(typeof closeLk==='function')closeLk();if(typeof closeQb==='function')closeQb();document.documentElement.removeAttribute('data-sh-open');if(root)root.classList.remove('on')}
 window.shOpen=open;window.shClose=close;
 if(window.DK_MENU)DK_MENU.push({k:'sholat',t:'Sholat',i:IC('<path d="M4 21v-7a8 8 0 0 1 16 0v7"/><path d="M2 21h20M12 3v3M9 21v-4a3 3 0 0 1 6 0v4"/>'),go:open});
 })();
 </script>
+<style id="sh-glass">
+/* Halaman sholat: kartu semi-transparan agar animasi latar tembus (tanpa blur supaya tetap ringan) */
+#sh-root:not([data-shl="surface"]):not([data-shl="bento"]):not([data-shl="zen"]) .sh-pn,
+#sh-root:is([data-shl="surface"],[data-shl="bento"]) .sh-dn,
+#sh-root:is([data-shl="surface"],[data-shl="bento"]) .sh-hd,
+#sh-root[data-shl="surface"] .sh-r:not(.nx):not(.s):not(.x),
+#sh-root[data-shl="bento"] .sh-r:not(.nx):not(.s):not(.x){background:color-mix(in srgb,var(--theme-surface,#fff) 68%,transparent)}
+#sh-root[data-shl="surface"] .sh-c{background:color-mix(in srgb,var(--theme-surface-2,#F1F5F9) 55%,transparent)}
+#sh-root[data-shl="bento"] .sh-r.s,
+#sh-root[data-shl="surface"] .sh-hc{background:color-mix(in srgb,var(--theme-surface-2,#F1F5F9) 60%,transparent)}
+</style>
 </body>
 </html>
