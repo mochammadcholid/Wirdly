@@ -21085,9 +21085,15 @@ try{CK=parseInt(localStorage.getItem('sholat_clock_v1'),10)||0}catch(e){}if(CK<0
 var SN=['','Istiwa\u2019','Pertengahan','Ghurubiyah'];
 function zn(tz){return tz===7?'WIB':tz===8?'WITA':tz===9?'WIT':'GMT'+(tz>=0?'+':'')+tz}
 function nextP(now){
- var L=load(),o=[['Subuh','subuh'],['Dzuhur','zuhur'],['Ashar','ashar'],['Maghrib','maghrib'],['Isya','isya']],d,i;
- for(d=0;d<2;d++){var dd=new Date(now.getFullYear(),now.getMonth(),now.getDate()+d),T=sholatTimes(dd,L);for(i=0;i<5;i++)if(T[o[i][1]]>now)return{n:(o[i][1]==='zuhur'&&dd.getDay()===5)?'Jumat':o[i][0],k:o[i][1],t:T[o[i][1]]}}
- return{n:'Subuh',k:'subuh',t:new Date(now.getTime()+36e5)}
+ var L=load(),sh=C.show||{},d,best=null;
+ for(d=-1;d<2;d++){
+  var dd=new Date(now.getFullYear(),now.getMonth(),now.getDate()+d),T=sholatTimes(dd,L),tl=T.terlarang||[],
+  E=[['Imsak','imsak',T.imsak,sh.imsak],['Subuh','subuh',T.subuh,1],['Terbit','terbit',T.terbit,sh.terbit],['Ishraq','ishraq',T.ishraq,sh.ishraq],['Dhuha','dhuha',T.dhuha,sh.dhuha],
+  ['Terlarang (Istiwa\u2019)','x1',tl[1]&&tl[1].a,sh.terlarang],[dd.getDay()===5?'Jumat':'Dzuhur','zuhur',T.zuhur,1],['Ashar','ashar',T.ashar,1],
+  ['Terlarang (Menguning)','x2',tl[2]&&tl[2].a,sh.terlarang],['Maghrib','maghrib',T.maghrib,1],['Isya','isya',T.isya,1],['Tengah malam','tengah',T.tengahMalam,sh.tengah],['Qiyam','qiyam',T.qiyam,sh.qiyam]];
+  E.forEach(function(e){if(e[3]!==false&&e[2]&&e[2]>now&&(!best||e[2]<best.t))best={n:e[0],k:e[1],t:e[2]}})
+ }
+ return best||{n:'Subuh',k:'subuh',t:new Date(now.getTime()+36e5)}
 }
 function prevP(now){
  var L=load(),ks=['isya','maghrib','ashar','zuhur','subuh'],d,i;
@@ -21158,7 +21164,7 @@ function hdr(){
  var cd=cdText(np.t-now);
  var nz=new Date(now.getFullYear(),now.getMonth(),now.getDate(),now.getHours(),now.getMinutes());
  var dots='';for(var i=0;i<4;i++)dots+='<i'+(i===CK?' class="on"':'')+'></i>';
- el.innerHTML='<div id="sh-hd" class="sh-hd'+(anim?' '+anim:'')+'"><div class="sh-hl"><div class="sh-hn"><span class="sh-hk">SHOLAT BERIKUTNYA</span><span>'+np.n.toUpperCase()+'</span></div>'
+ el.innerHTML='<div id="sh-hd" class="sh-hd'+(anim?' '+anim:'')+'"><div class="sh-hl"><div class="sh-hn"><span class="sh-hk">WAKTU BERIKUTNYA</span><span>'+np.n.toUpperCase()+'</span></div>'
  +'<div class="sh-ht">'+shPd(sholatConv(np.t,CK,L))+'</div><div class="sh-hc">'+cd+'</div>'
  +'<div class="sh-hs"><span class="sh-dots">'+dots+'</span><span>'+(CK?SN[CK]:zn(tz))+' \u00B7 sekarang '+sholatConv(nz,CK,L)+'</span></div></div>'+(C.showDial?'<div class="sh-hr">'+dial(now,L)+'</div>':'')+'</div>';
  anim='';
