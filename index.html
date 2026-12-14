@@ -3361,7 +3361,7 @@ html body #wq-st .wq-sc.wqg .wq-bdg,html body #wq-st .wq-sc.wqg .wq-xb{border-ra
       appTheme: '',
       appCustom: { bg: '#F5F7F9', accent: '#475569', text: '#1E293B' },
       pastelCustom: { h: -1, s: 60 },
-      tapAnim: 'custom_sketch',
+      tapAnim: 'none',
       tapSketch: ['heart', 'star', 'leaf'],
       tapCustomText: 'سُبْحَانَ اللَّهِ',
       tapTextMode: 'scatter',
@@ -3373,11 +3373,11 @@ html body #wq-st .wq-sc.wqg .wq-bdg,html body #wq-st .wq-sc.wqg .wq-xb{border-ra
       tapRange: 100,
       tapSway: 'float',
       // Pengaturan Perayaan Target Terpadu (Tilawah/Maktabah & Tasbih Digital)
-      celebStyle: 'custom_sketch',
+      celebStyle: 'none',
       celebSketch: ['heart', 'star', 'leaf'],
       celebCustomColor: '#F472B6',
       celebLocation: 'origin',
-      celebSound: 'chime',
+      celebSound: 'mute',
       customCelebAudioData: null,
       customCelebAudioName: '',
       celebCustomText: 'سُبْحَانَ اللَّهِ',
@@ -4056,7 +4056,7 @@ html body #wq-st .wq-sc.wqg .wq-bdg,html body #wq-st .wq-sc.wqg .wq-xb{border-ra
       const customAudio = gs.customCelebAudioData || customAudioMemoryCache.global.dataUrl;
 
       if (!options.skipAudio) {
-        playCelebrationAudio(gs.celebSound || 'chime', customAudio);
+        playCelebrationAudio(gs.celebSound || 'mute', customAudio);
       }
 
       if (!style || style === 'none') return;
@@ -6681,7 +6681,7 @@ html body #wq-st .wq-sc.wqg .wq-bdg,html body #wq-st .wq-sc.wqg .wq-xb{border-ra
               <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">3. Suara Perayaan Target</div>
               <div class="grid grid-cols-2 gap-1.5">
                 ${celebSoundOptions.map(snd => {
-                  const active = (gs.celebSound || 'chime') === snd.id;
+                  const active = (gs.celebSound || 'mute') === snd.id;
                   return `
                     <button type="button" onclick="gsSetCelebSound('${snd.id}')"
                       style="${active ? `background-color:${accent};color:${contrast};border-color:${accent};` : ''}"
@@ -16476,7 +16476,7 @@ var K={pos:'wirdly_quran_pos',fs:'wirdly_quran_fs',mode:'wirdly_quran_mode',font
 var FONTS=[['AmiriQuran','Amiri'],['ScheherazadeNew','Scheherazade'],['LPMQ','LPMQ'],['UthmanicHafs','Uthmanic']];
 function ls(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-var cfg={fs:ls(K.fs,28),mode:ls(K.mode,'card'),font:ls(K.font,'AmiriQuran'),tr:ls(K.tr,true),th:ls(K.th,'auto'),box:ls(K.box,'rd'),mk:ls(K.mk,'oct'),bg:ls(K.bg,'def'),tj:ls(K.tj,false),lat:ls(K.lat,false),sj:ls(K.sj,true),view:ls(K.view,'v'),ls:ls(K.ls,'a'),fx:ls(K.fx,'fold'),surf:ls(K.surf,'none'),lh:ls(K.lh,'n'),jt:ls(K.jt,'j'),trv:ls(K.trv,false),aw:ls(K.aw,true),am:ls(K.am,true),ob:ls(K.ob,false),an:ls(K.an,false),ans:ls(K.ans,'18:00'),ane:ls(K.ane,'05:00'),qa:ls(K.qa,'def'),nav:ls(K.nav,'swipe')};K.hl='wirdly_quran_hl';K.hf='wirdly_quran_hf';cfg.hl=ls(K.hl,'2');cfg.hf=ls(K.hf,'0');K.hd='wirdly_quran_hd';cfg.hd=ls(K.hd,'dot');K.rtl='wirdly_quran_rtl';cfg.rtl=ls(K.rtl,true);K.fl='wirdly_quran_fl';cfg.fl=ls(K.fl,true);
+var cfg={fs:ls(K.fs,28),mode:ls(K.mode,'card'),font:ls(K.font,'AmiriQuran'),tr:ls(K.tr,true),th:ls(K.th,'auto'),box:ls(K.box,'rd'),mk:ls(K.mk,'oct'),bg:ls(K.bg,'def'),tj:ls(K.tj,false),lat:ls(K.lat,false),sj:ls(K.sj,true),view:ls(K.view,'v'),ls:ls(K.ls,'a'),fx:ls(K.fx,'fold'),surf:ls(K.surf,'none'),lh:ls(K.lh,'n'),jt:ls(K.jt,'j'),trv:ls(K.trv,false),aw:ls(K.aw,true),am:ls(K.am,true),ob:ls(K.ob,false),an:ls(K.an,false),ans:ls(K.ans,'18:00'),ane:ls(K.ane,'05:00'),qa:ls(K.qa,'def'),nav:ls(K.nav,'swipe')};K.hl='wirdly_quran_hl';K.hf='wirdly_quran_hf';cfg.hl=ls(K.hl,'2');cfg.hf=ls(K.hf,'0');K.hd='wirdly_quran_hd';cfg.hd=ls(K.hd,'dot');K.rtl='wirdly_quran_rtl';cfg.rtl=ls(K.rtl,true);K.fl='wirdly_quran_fl';cfg.fl=ls(K.fl,false);
 var NTC=ls(K.nt,{});
 var D=null,ov=null,open=false,cur={s:1,a:1},io=null;
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -19080,7 +19080,7 @@ O={plan:['Rencana',IC('<path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8
 quran:['Al-Qur\'an',IC('<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path transform="translate(8.6 5.6) scale(.32)" stroke-width="5.5" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>')],
 shelf:['Rak buku',IC('<path d="m16 6 4 14M12 6v14M8 8v12M4 4v16"/>')],
 cal:['Kalender',IC('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/>')]};
-function cur(){var v;try{v=localStorage.getItem(K)}catch(e){}if(v==='write')v='shelf';return (O[v]||v==='off')?v:'plan'}
+function cur(){var v;try{v=localStorage.getItem(K)}catch(e){}if(v==='write')v='shelf';return (O[v]||v==='off')?v:'off'}
 function apply(){var c=cur(),i=document.getElementById('globalTabIconQuick'),l=document.getElementById('globalTabLabelQuick'),b=document.getElementById('globalTabQuick');
 if(b)b.style.display=c==='off'?'none':'';if(c==='off')return;if(i)i.innerHTML=O[c][1];if(l)l.textContent=O[c][0];if(b)b.setAttribute('aria-label',O[c][0])}
 window.dkQuickGo=function(){if(lp)return;var c=cur();
@@ -19114,8 +19114,14 @@ apply();
 var sx=0,sy=0,st=0,ok=false,busy=false;
 function blocked(el){
  if(el.closest('#ts-tapSurface'))return true;
+ /* Rencana/Kalender (#cal-modal) berada di dalam #module-maktabah: jangan ikut memicu pindah ke Tasbih */
+ var cm=document.getElementById('cal-modal');
+ if(cm&&!cm.classList.contains('hidden')&&cm.contains(el))return true;
  for(var n=el;n&&n!==document.body;n=n.parentElement){
+  if(n.id==='module-maktabah'||n.id==='module-tasbih')break;
   if(n.matches&&n.matches('input,textarea,select,canvas,[contenteditable],[data-noswipe]'))return true;
+  /* semua overlay/sheet/popup (position:fixed) di dalam modul tidak boleh memindah tab */
+  if(getComputedStyle(n).position==='fixed')return true;
   if(n.scrollWidth>n.clientWidth+2){var ox=getComputedStyle(n).overflowX;if(ox==='auto'||ox==='scroll')return true}
  }
  return false}
@@ -19125,6 +19131,7 @@ function go(dir){
  if(n>1){var q=window.dkQuickGet&&dkQuickGet();if(!q||q==='off'||!window.dkQuickGo)return;dkQuickGo();return}
  var from=document.getElementById(tas?'module-tasbih':'module-maktabah'),to=document.getElementById(tas?'module-maktabah':'module-tasbih'),name=n?'tasbih':'maktabah';
  if(!from||!to||!window.dkTabGo)return;
+ dkTabGo(name);return; /* tanpa animasi perpindahan tab */
  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){dkTabGo(name);return}
  busy=true;
  var d=dir>0?-1:1,de=document.documentElement,oldOx=de.style.overflowX;
@@ -19148,6 +19155,7 @@ function go(dir){
 document.addEventListener('touchstart',function(e){
  ok=false;if(busy||e.touches.length!==1)return;
  var t=e.target;if(!t.closest||!t.closest('#module-maktabah,#module-tasbih'))return;
+ var cm0=document.getElementById('cal-modal');if(cm0&&!cm0.classList.contains('hidden'))return;
  if(blocked(t))return;
  ok=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now();
 },{passive:true});
