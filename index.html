@@ -2129,7 +2129,7 @@ html body #mt-main-viewport[data-catc] .mt-app-subcard {
     #cal-modal .hc-emp > span:last-child { font-size: 12.5px; font-weight: 500; color: var(--theme-muted); max-width: 240px; }
     #cal-modal .cal-fab { width: auto !important; height: 52px !important; padding: 0 20px 0 16px !important; gap: 8px; border-radius: 999px !important; font-size: 14px; font-weight: 800; bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important; }
     #cal-modal .cal-fab svg { width: 22px; height: 22px; }
-    #cal-modal #cal-pl .pl-tabs { position: sticky; top: 0; z-index: 6; padding: 2px 0 10px; background: color-mix(in srgb, var(--theme-surface) 88%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    #cal-modal #cal-pl .pl-tabs { position: sticky; top: 0; z-index: 6; padding: 2px 0 10px; background: color-mix(in srgb, var(--theme-surface) 97%, transparent); }
     #mt-fab-add-book { display: none !important; }
     /* Tombol Menu dock: terpisah dari pill, ikut gaya dock */
     #globalTabMenu .dk-menu-label { display: none; }
@@ -16101,8 +16101,15 @@ html body #wq-st .wq-sc.wqg .wq-bdg,html body #wq-st .wq-sc.wqg .wq-xb{border-ra
     function setPlTab(t) { plTab = t; plAdding = false; ntEdit = null; ntQ = ''; ntF = 'all'; tdFull = false; glForm = false; wsForm = false; renderP(); var el = $('pl-tabs').querySelector('.pl-tab-on'); if (el && el.scrollIntoView) el.scrollIntoView({ inline: 'center', block: 'nearest' }); }
     $('cal-dk-cal').addEventListener('click', function () { setDock('c'); });
     $('cal-dk-pl').addEventListener('click', function () { setDock('p'); });
+    function plTabFast(name) {
+      Array.prototype.forEach.call($('pl-tabs').children, function (c) { c.classList.toggle('pl-tab-on', c.getAttribute('data-t') === name); });
+      plFastT = name;
+      if (plFastRaf) return;
+      plFastRaf = requestAnimationFrame(function () { plFastRaf = 0; var n = plFastT; if (n && n !== plTab) setPlTab(n); });
+    }
+    var plFastT = '', plFastRaf = 0;
     $('pl-tabs').addEventListener('click', function (e) {
-      var t = e.target.closest('.pl-tab'); if (t) setPlTab(t.getAttribute('data-t'));
+      var t = e.target.closest('.pl-tab'); if (t) plTabFast(t.getAttribute('data-t'));
     });
     /* ===== TOMBOL + : Tambah Item Baru ===== */
     function openAdd(kind) {
@@ -16301,7 +16308,7 @@ html body #wq-st .wq-sc.wqg .wq-bdg,html body #wq-st .wq-sc.wqg .wq-xb{border-ra
       if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
       var sd = dx < 0 ? 1 : -1, i = TABS.indexOf(plTab) + sd;
       if (TABS[i] === 'note') i += sd;
-      if (i >= 0 && i < TABS.length) setPlTab(TABS[i]);
+      if (i >= 0 && i < TABS.length) plTabFast(TABS[i]);
     }, { passive: true });
     hLoad(); tLoad(); nLoad(); gLoad(); wLoad();
 
