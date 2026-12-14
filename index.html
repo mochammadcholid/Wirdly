@@ -13914,7 +13914,7 @@ html body #wq-st .wq-sc.wqg .wq-bdg,html body #wq-st .wq-sc.wqg .wq-xb{border-ra
     function hiddenNote(n, key) {
       if (!(n > 0)) return '';
       var open = !!hdShow[key];
-      return '<button type="button" data-act="hdshow" data-k="' + key + '" aria-expanded="' + open + '" class="hc-sub" style="display:block;width:100%;text-align:center;margin-top:6px;padding:8px 0;background:none;border:0;cursor:pointer;font:inherit;color:inherit">' +
+      return '<button type="button" data-act="hdshow" data-k="' + key + '" aria-expanded="' + open + '" class="hc-sub" style="display:block;width:100%;text-align:center;margin-top:6px;padding:8px 0;background:none;border:0;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;color:var(--theme-muted)">' +
         (open ? 'Sembunyikan ' + n + ' item selesai' : n + ' item selesai disembunyikan \u00b7 ketuk untuk tampilkan') + '</button>';
     }
     function subIsOpen(map, id) { return map[id] === undefined ? planSubOpen : !!map[id]; }
