@@ -18120,7 +18120,7 @@ function build(){
   '<button type="button" class="wr-ib sm" data-fs="-1" aria-label="Perkecil huruf" style="font-size:12px;font-weight:800">A-</button>'+
   '<button type="button" class="wr-ib sm" data-fs="1" aria-label="Perbesar huruf" style="font-size:16px;font-weight:800">A+</button>'+
  '</div>'+
- '<div class="wr-pane" id="wr-shelf"><div class="wr-ph"><button type="button" class="wr-ib" id="wr-sback" aria-label="Kembali">'+I(P.back,22)+'</button><span style="flex:1">Rak buku</span><button type="button" class="wr-ib" id="wr-sflt" aria-label="Urutkan dan filter">'+I('<path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/>',22)+'</button><button type="button" class="wr-ib" id="wr-sdl" aria-label="Unduh buku">'+I(P.dl,22)+'</button><button type="button" class="wr-ib" id="wr-strash" aria-label="Sampah">'+I(P.trash,22)+'</button><button type="button" class="wr-ib" id="wr-sset" aria-label="Pengaturan rak">'+I('<path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>',22)+'</button><button type="button" class="wr-ib" id="wr-snew" aria-label="Tulis buku baru">'+I(P.pen,22)+'</button></div><div class="wr-slist" id="wr-slist"></div></div>'+
+ '<div class="wr-pane" id="wr-shelf"><div class="wr-ph"><button type="button" class="wr-ib" id="wr-sback" aria-label="Kembali">'+I(P.back,22)+'</button><span style="flex:1">Rak buku</span><button type="button" class="wr-ib" id="wr-sflt" aria-label="Urutkan dan filter">'+I('<path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/>',22)+'</button><button type="button" class="wr-ib" id="wr-snew" aria-label="Tulis buku baru">'+I(P.pen,22)+'</button><button type="button" class="wr-ib" id="wr-smore" aria-label="Menu lainnya" aria-haspopup="menu">'+I(P.more,22)+'</button></div><div class="wr-slist" id="wr-slist"></div></div>'+
  '<div class="wr-pane" id="wr-works"><div class="wr-ph"><button type="button" class="wr-ib" id="wr-wback" aria-label="Kembali">'+I(P.back,22)+'</button><span>Tulisanku</span></div><div class="wr-list" id="wr-wlist"></div></div>'+
  '<div class="wr-pane" id="wr-cover"><div class="wr-ph"><button type="button" class="wr-ib" id="wr-cback" aria-label="Kembali">'+I(P.back,22)+'</button><span>Sampul buku</span></div><div class="wr-cvbody">'+
   '<div class="wr-cvstage"><div class="wr-cvk" id="wr-cvk"><div class="wr-cvin" id="wr-cvin"><div class="wr-cvt" id="wr-cvt" dir="auto"></div></div><div class="wr-cva" id="wr-cva"></div></div></div>'+
@@ -18777,6 +18777,15 @@ function shelfFlt(){
  q('[data-dn]',function(e){shCfg.st=e.checked?'dense':'rack';shelfSave();shelfFlt()});
  $('wr-fgear').onclick=function(){hideSheet();shelfOpts()};
 }
+function shelfMore(){
+ var n=trashList().length,
+  R=[['dl','Unduh buku','Ambil buku dari folder GitHub',P.dl],['tr','Sampah',n?n+' buku bisa dipulihkan':'Buku yang dihapus muncul di sini',P.trash],['st','Pengaturan rak','Tampilan, tema, dan urutan',SH_GEAR]],
+  h='<h3>Lainnya</h3><div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">';
+ R.forEach(function(r){h+='<button type="button" data-mo="'+r[0]+'" style="display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:16px;text-align:left;background:var(--theme-surface-2,#F1F5F9)"><span class="wr-ib sm" style="background:var(--theme-surface,#fff)">'+I(r[3],20)+'</span><span style="flex:1;min-width:0"><b style="display:block;font-size:14px;font-weight:700">'+r[1]+'</b><small style="display:block;font-size:12px;color:var(--theme-muted,#64748B)">'+r[2]+'</small></span></button>'});
+ sheet(h+'</div>');
+ var F={dl:glSheet,tr:shelfTrash,st:shelfOpts};
+ Array.prototype.forEach.call($('wr-sheet').querySelectorAll('[data-mo]'),function(b){b.onclick=function(){F[b.dataset.mo]()}});
+}
 function glSheet(){
  sheet('<h3>Unduh buku</h3><p>Dari folder \u201cbuku\u201d di GitHub. Buku yang diunduh masuk ke rak.</p><div id="wr-gl" style="max-height:52vh;overflow-y:auto"></div>');
  glPaint();glLoad();
@@ -18823,7 +18832,7 @@ function shelfPane(){
   }else if(a.length>pdfN)h+='<div class="wr-empty" style="margin-top:14px">Belum ada kelompok. Ketuk sebuah buku, lalu pilih \u201cAtur kelompok\u201d.</div>';
  if(!a.length)h+='<div class="wr-empty">'+(tot?'Tidak ada buku yang cocok dengan filter.':'Belum ada buku. Tulis bukumu, lalu ia akan berjajar di sini.')+'</div>';
   $('wr-slist').innerHTML=h;$('wr-shelf').classList.add('on');
- var tbn=$('wr-strash');if(tbn)tbn.setAttribute('data-n',trashList().length||'');
+ var tbn=$('wr-smore');if(tbn)tbn.setAttribute('data-n',trashList().length||'');
 }
 function shelfFold(k){var i=shCfg.gc.indexOf(k);if(i>-1)shCfg.gc.splice(i,1);else shCfg.gc.push(k);shelfSave()}
 function shelfGroup(b){
@@ -19317,8 +19326,7 @@ function wire(){
  ['pointerup','pointerleave','pointercancel'].forEach(function(n){$('wr-slist').addEventListener(n,lpClr)});
  $('wr-slist').addEventListener('contextmenu',function(e){e.preventDefault()});
  $('wr-snew').onclick=shelfNew;
- $('wr-sset').onclick=shelfOpts;$('wr-strash').onclick=shelfTrash;
- $('wr-sdl').onclick=glSheet;$('wr-sflt').onclick=shelfFlt;
+ $('wr-smore').onclick=shelfMore;$('wr-sflt').onclick=shelfFlt;
  $('wr-sheet').addEventListener('click',function(e){var g=e.target.closest('#wr-gl [data-gl]');if(g)glAct(g)});
  document.addEventListener('keydown',function(e){
   if(e.key!=='Escape'||!root.classList.contains('on')||!$('wr-shelf').classList.contains('on'))return;
@@ -19373,7 +19381,7 @@ function wire(){
  if(vv){var fit=function(){if(!root.classList.contains('on'))return;root.style.top=vv.offsetTop+'px';root.style.height=vv.height+'px'};vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);vvH=fit}
 }
 
-(function(){var e=document.createElement('style');e.textContent='#wr-strash{position:relative}#wr-strash[data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#e11d48;color:#fff;font-size:10px;font-weight:800;line-height:16px;text-align:center}.wr-dgb{color:#e11d48!important}.wr-tl{max-height:46vh;overflow-y:auto;margin:0 0 12px;display:flex;flex-direction:column;gap:6px}.wr-tr{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:16px;background:var(--theme-surface-2,#F1F5F9)}.wr-td{width:14px;height:20px;border-radius:2px 4px 4px 2px;flex:none}.wr-tn{flex:1;min-width:0;font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wr-tr button{height:32px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:700;background:var(--theme-surface,#fff);flex:none}.wr-tr button.dg{color:#e11d48}';document.head.appendChild(e)})();
+(function(){var e=document.createElement('style');e.textContent='#wr-smore{position:relative}#wr-smore[data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#e11d48;color:#fff;font-size:10px;font-weight:800;line-height:16px;text-align:center}.wr-dgb{color:#e11d48!important}.wr-tl{max-height:46vh;overflow-y:auto;margin:0 0 12px;display:flex;flex-direction:column;gap:6px}.wr-tr{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:16px;background:var(--theme-surface-2,#F1F5F9)}.wr-td{width:14px;height:20px;border-radius:2px 4px 4px 2px;flex:none}.wr-tn{flex:1;min-width:0;font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wr-tr button{height:32px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:700;background:var(--theme-surface,#fff);flex:none}.wr-tr button.dg{color:#e11d48}';document.head.appendChild(e)})();
 window.mtOpenShelf=function(){
  build();applyFs();
  prevOv=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';
