@@ -17925,6 +17925,18 @@ ul.wr-cl>li.wr-ck::before{background-color:var(--accent,#0F766E);background-imag
 #wr-shelf .wr-gh .wr-ghc{display:flex;transition:transform .2s}
 #wr-shelf .wr-gh.off .wr-ghc{transform:rotate(-90deg)}
 #wr-shelf .wr-gh+.wr-row{margin-top:10px}
+#wr-shelf .wr-gh svg{flex:none}
+#wr-shelf .wr-gi{display:flex;align-items:center;gap:12px;margin-top:8px;padding:10px 12px;border-radius:14px;background:var(--sh-ib,var(--theme-surface-2,#F1F5F9));color:var(--sh-fg,inherit)}
+#wr-shelf .wr-gie{flex:none;min-width:42px;height:34px;padding:0 6px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;letter-spacing:.04em;background:var(--theme-accent,#475569);color:var(--theme-accent-contrast,#fff)}
+#wr-shelf .wr-git{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:start}
+#wr-shelf .wr-git b{font-size:13.5px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;unicode-bidi:plaintext}
+#wr-shelf .wr-git small{font-size:11px;opacity:.7}
+#wr-shelf .wr-glb{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--theme-accent,#475569);color:var(--theme-accent-contrast,#fff);font-weight:800}
+#wr-shelf .wr-glb:disabled{opacity:.5}
+#wr-shelf .wr-glb:active{opacity:.85}
+#wr-shelf .wr-glg{margin:14px 4px 0;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.65}
+#wr-shelf .wr-glm{margin:10px 4px 0;font-size:12px;line-height:1.5;opacity:.75}
+#wr-shelf .wr-glr{display:block;width:100%;margin-top:10px;padding:10px;border-radius:12px;font-size:12px;font-weight:700;background:transparent;border:1.5px dashed var(--sh-bd,var(--theme-border,#CBD5E1));color:var(--sh-fg,inherit);opacity:.8}
 #wr-shelf[data-dir=rtl] .wr-row{direction:rtl}
 #wr-shelf[data-dir=rtl] .wr-bk{border-radius:9px 3px 3px 9px;padding:10px 12px 10px 8px;box-shadow:inset -7px 0 7px -5px rgba(0,0,0,.28),0 6px 10px -5px rgba(15,23,42,.4)}
 #wr-shelf[data-dir=rtl] .wr-bk.add{box-shadow:none}
@@ -18570,6 +18582,86 @@ function shelfOpts(){
   sh.ontouchcancel=function(){ok=false};
  })();
 }
+/* ===== Unduh buku dari GitHub (folder "buku" di repo) ===== */
+var GL_REPO='mochammadcholid/Wirdly',GL_DIR='buku',GL_PAGES='https://mochammadcholid.github.io/Wirdly/',GL_RAW='https://raw.githubusercontent.com/'+GL_REPO+'/main/',GL_KEY='wirdly_gl_cache_v1';
+var GL={items:null,t:0,at:0,busy:false,err:'',dl:{}};
+try{var gc0=JSON.parse(localStorage.getItem(GL_KEY)||'null');if(gc0&&Array.isArray(gc0.items)){GL.items=gc0.items;GL.t=gc0.t||0}}catch(e){}
+function glJson(u){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function glTitle(n){return String(n).replace(/\.[^.]+$/,'').replace(/_+/g,' ').trim()||String(n)}
+function glOk(n){return n.charAt(0)!=='.'&&!/^(index\.json|readme(\.\w+)?)$/i.test(n)}
+function glSize(n){return n<1048576?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toFixed(1).replace('.',',')+' MB'}
+function glApi(){
+ var base='https://api.github.com/repos/'+GL_REPO+'/contents/'+GL_DIR;
+ return glJson(base).then(function(a){
+  if(!Array.isArray(a))throw 0;
+  var out=[],dirs=[];
+  a.forEach(function(f){if(f.type==='dir')dirs.push(f);else if(f.type==='file'&&glOk(f.name))out.push({n:f.name,t:glTitle(f.name),g:'',s:f.size||0,p:f.name})});
+  return Promise.all(dirs.slice(0,10).map(function(d){
+   return glJson(base+'/'+encodeURIComponent(d.name)).then(function(b){
+    (Array.isArray(b)?b:[]).forEach(function(f){if(f.type==='file'&&glOk(f.name))out.push({n:f.name,t:glTitle(f.name),g:d.name,s:f.size||0,p:d.name+'/'+f.name})})
+   }).catch(function(){})
+  })).then(function(){return out})
+ })
+}
+/* Cadangan bila API GitHub kena batas/gagal: buku/index.json = [{"judul":"..","file":"nama.pdf","grup":"..","ukuran":123456}] */
+function glManifest(){
+ var u=[GL_PAGES+GL_DIR+'/index.json',GL_RAW+GL_DIR+'/index.json'],i=0;
+ return (function next(){if(i>=u.length)return Promise.reject(0);return glJson(u[i++]).catch(next)})().then(function(m){
+  var a=Array.isArray(m)?m:(m&&m.buku);if(!Array.isArray(a))throw 0;
+  return a.filter(function(x){return x&&x.file}).map(function(x){var f=String(x.file),n=f.split('/').pop();return {n:n,t:String(x.judul||x.title||glTitle(n)),g:String(x.grup||x.group||''),s:+x.ukuran||+x.size||0,p:f}})
+ })
+}
+function glLoad(force){
+ if(GL.busy)return;
+ if(!force){
+  if(Date.now()-GL.at<30000)return;
+  if(GL.items&&!GL.err&&Date.now()-GL.t<6*36e5)return;
+ }
+ GL.busy=true;GL.err='';GL.at=Date.now();glPaint();
+ glApi().catch(glManifest).then(function(it){
+  it.sort(function(x,y){return x.g.localeCompare(y.g,'id')||x.t.localeCompare(y.t,'id')});
+  GL.items=it;GL.t=Date.now();
+  try{localStorage.setItem(GL_KEY,JSON.stringify({t:GL.t,items:it}))}catch(e){}
+ }).catch(function(){
+  GL.err=navigator.onLine===false?'Tidak ada koneksi internet.':'Daftar buku belum bisa dimuat. Pastikan folder \u201cbuku\u201d ada di repo.';
+ }).then(function(){GL.busy=false;glPaint()})
+}
+function glInner(){
+ var fold=shCfg.gc.indexOf('__gl')>-1,n=GL.items?GL.items.length:0,
+ h='<button type="button" class="wr-gh'+(fold?' off':'')+'" data-gh="__gl" aria-expanded="'+!fold+'"><span class="wr-ghc">'+I('<path d="m6 9 6 6 6-6"/>',16)+'</span>'+I(P.dl,16)+'<b>Unduh buku</b><i>'+(GL.busy?'\u2026':n)+'</i></button>';
+ if(fold)return h;
+ if(!GL.items)return h+(GL.busy?'<div class="wr-glm">Memuat daftar buku\u2026</div>':'<div class="wr-glm">'+esc(GL.err||'Memuat daftar buku\u2026')+'</div><button type="button" class="wr-glr" data-gl="retry">Coba lagi</button>');
+ if(!n)return h+'<div class="wr-glm">Belum ada buku di folder \u201cbuku\u201d repo.</div><button type="button" class="wr-glr" data-gl="retry">Perbarui daftar</button>';
+ var lg=null;
+ GL.items.forEach(function(it,i){
+  if(it.g!==lg){lg=it.g;if(lg)h+='<div class="wr-glg">'+esc(lg)+'</div>'}
+  var ext=(it.n.match(/\.([A-Za-z0-9]{1,5})$/)||[0,'FILE'])[1].toUpperCase(),sz=it.s?glSize(it.s):'';
+  h+='<div class="wr-gi"><span class="wr-gie">'+esc(ext)+'</span><span class="wr-git"><b dir="auto">'+esc(it.t)+'</b><small>'+esc(ext+(sz?' \u00b7 '+sz:''))+'</small></span><button type="button" class="wr-glb" data-gl="dl" data-i="'+i+'" aria-label="Unduh '+esc(it.t)+'"'+(GL.dl[i]?' disabled':'')+'>'+(GL.dl[i]?'\u2026':I(P.dl,18))+'</button></div>';
+ });
+ if(GL.err)h+='<div class="wr-glm">'+esc(GL.err)+' Menampilkan daftar tersimpan.</div>';
+ return h+'<button type="button" class="wr-glr" data-gl="retry">'+(GL.busy?'Memperbarui\u2026':'Perbarui daftar')+'</button>';
+}
+function glPaint(){var e=$('wr-gl');if(e)e.innerHTML=glInner()}
+function glBlob(it){
+ var enc=it.p.split('/').map(encodeURIComponent).join('/'),
+ c=[GL_PAGES+GL_DIR+'/'+enc,GL_RAW+GL_DIR+'/'+enc,'./'+GL_DIR+'/'+enc],i=0;
+ return (function next(){
+  if(i>=c.length)return Promise.reject(0);
+  return fetch(c[i++]).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){
+   if(b.type==='text/html'&&!/\.html?$/i.test(it.n))throw 0;
+   return b
+  }).catch(next)
+ })()
+}
+function glDl(i){
+ var it=GL.items&&GL.items[i];if(!it||GL.dl[i])return;
+ GL.dl[i]=1;glPaint();
+ glBlob(it).then(function(b){saveBlob(b,it.n);toast('Buku diunduh')}).catch(function(){toast('Gagal mengunduh. Cek koneksi lalu coba lagi.')}).then(function(){delete GL.dl[i];glPaint()})
+}
+function glAct(b){
+ if(b.dataset.gl==='retry')glLoad(true);
+ else if(b.dataset.gl==='dl')glDl(+b.dataset.i);
+}
 function shelfPane(){
  var a=ownBooks().slice(),ct=function(b){return parseInt(String(b.id).replace(/\D/g,''),10)||0},ut=function(b){return Date.parse(b.updatedAt)||ct(b)};
  a.sort(function(x,y){
@@ -18595,7 +18687,8 @@ function shelfPane(){
    gn.forEach(function(g){var x=hd(g,g,gm[g].length);h+=x.replace('@@',function(){return rows(gm[g])})});
   }else if(a.length)h+='<div class="wr-empty" style="margin-top:14px">Belum ada kelompok. Ketuk sebuah buku, lalu pilih \u201cAtur kelompok\u201d.</div>';
  if(!a.length)h+='<div class="wr-empty">Belum ada buku. Tulis bukumu, lalu ia akan berjajar di sini.</div>';
- $('wr-slist').innerHTML=h;$('wr-shelf').classList.add('on');
+ h+='<div id="wr-gl">'+glInner()+'</div>';
+ $('wr-slist').innerHTML=h;$('wr-shelf').classList.add('on');glLoad();
  var tbn=$('wr-strash');if(tbn)tbn.setAttribute('data-n',trashList().length||'');
 }
 function shelfFold(k){var i=shCfg.gc.indexOf(k);if(i>-1)shCfg.gc.splice(i,1);else shCfg.gc.push(k);shelfSave()}
@@ -19073,6 +19166,7 @@ function wire(){
  $('wr-sback').onclick=function(){$('wr-shelf').classList.remove('on');if(shelfDirect){shelfDirect=false;close()}};
  $('wr-slist').onclick=function(e){
   var gh=e.target.closest('[data-gh]');if(gh){shelfFold(gh.dataset.gh);return}
+  var gl=e.target.closest('[data-gl]');if(gl){glAct(gl);return}
   var t=e.target.closest('[data-sb]');if(!t)return;
   if(lpDone){lpDone=0;return}
   if(t.dataset.sb==='__new')return shelfNew();
