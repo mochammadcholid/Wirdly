@@ -13615,6 +13615,13 @@ html body #wq-st .wq-sc.wqg .wq-bdg,html body #wq-st .wq-sc.wqg .wq-xb{border-ra
         if (r.width < vw * 0.5 || r.height < vh * 0.15) return false;
         if (r.top >= vh - 1 || r.bottom <= 1 || r.left >= vw - 1 || r.right <= 1) return false;
         if (el.querySelector('[class*="panel"].translate-y-full, [class*="sheet"].translate-y-full')) return false;
+        // Opacity tidak diwariskan: cek leluhur yang transparan / tak bisa disentuh
+        for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+          const ps = getComputedStyle(p);
+          if (ps.display === 'none' || ps.visibility === 'hidden' || parseFloat(ps.opacity) < 0.02) return false;
+        }
+        // Lapisan fixed tanpa isi yang terlihat (backdrop transparan) bukan sheet
+        if (!el.children.length && (cs.backgroundColor === 'rgba(0, 0, 0, 0)' || cs.backgroundColor === 'transparent')) return false;
         return true;
       }
 
@@ -13698,6 +13705,10 @@ html body #wq-st .wq-sc.wqg .wq-bdg,html body #wq-st .wq-sc.wqg .wq-xb{border-ra
       window.addEventListener('resize', schedule);
       window.addEventListener('orientationchange', schedule);
       window.addEventListener('pageshow', schedule);
+      // Jaring pengaman: PWA kembali dari background, fokus, atau cek berkala
+      document.addEventListener('visibilitychange', scheduleWithSettle);
+      window.addEventListener('focus', scheduleWithSettle);
+      setInterval(schedule, 1000);
 
       schedule();
       setTimeout(schedule, 500);
