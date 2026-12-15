@@ -17932,6 +17932,8 @@ ul.wr-cl>li.wr-ck::before{background-color:var(--accent,#0F766E);background-imag
 .wr-rd[data-bs=dock] .wr-rbar #wr-rt,.wr-rd[data-bs=dock] .wr-rbar #wr-pt{border:0;background:transparent;font-size:14px}
 .wr-rd[data-bs=dock] .wr-rnav,.wr-rd[data-bs=dock] #wr-ppos{left:12px;right:12px;transform:none;width:auto;max-width:420px;margin:0 auto;box-sizing:border-box;justify-content:space-between;padding:4px 10px;border:1px solid var(--theme-border,#E2E8F0);border-radius:999px;background:var(--theme-surface,#fff);box-shadow:0 10px 26px -12px rgba(0,0,0,.45);-webkit-backdrop-filter:none;backdrop-filter:none;min-height:46px}
 .wr-rd[data-bs=dock] .wr-rnav{display:flex}
+.wr-rd:not([data-rmode=book]) #wr-rscroll{display:flex;flex-direction:column;padding-bottom:24px}
+.wr-rd:not([data-rmode=book]) #wr-rpage{flex:none;width:100%;box-sizing:border-box;margin-top:auto;margin-bottom:auto}
 
 #wr-shelf>.bga-layer,.wr-rd>.bga-layer{z-index:-1}
 #wr-shelf:not([data-bga="1"])>.bga-layer,.wr-rd:not([data-bga="1"])>.bga-layer{display:none}
@@ -17942,7 +17944,7 @@ ul.wr-cl>li.wr-ck::before{background-color:var(--accent,#0F766E);background-imag
 #wr-shelf .wr-plank{height:10px;border-radius:3px;background:linear-gradient(var(--theme-surface-2,#F1F5F9),var(--theme-border,#E2E8F0));box-shadow:0 6px 10px -6px rgba(15,23,42,.35);margin-bottom:6px}
 #wr-shelf .wr-bk{position:relative;aspect-ratio:2/3;width:100%;border-radius:3px 9px 9px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 8px 10px 12px;text-align:center;overflow:hidden;box-shadow:inset 7px 0 7px -5px rgba(0,0,0,.28),0 6px 10px -5px rgba(15,23,42,.4)}
 #wr-shelf .wr-bk:active{opacity:.85}
-#wr-shelf:not([data-st=list]) .wr-bk.hascv{background-size:contain;background-position:center;background-repeat:no-repeat;aspect-ratio:var(--cvr,2/3)}
+#wr-shelf:not([data-st=list]) .wr-bk.hascv{background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;aspect-ratio:var(--cvr,2/3)}
 #wr-shelf:not([data-st=list]) .wr-bk.hascv .wr-bkt,#wr-shelf:not([data-st=list]) .wr-bk.hascv .wr-bka{display:none}
 #wr-shelf[data-st=list] .wr-bk.hascv{background-image:none!important}
 #wr-shelf .wr-bkt{font-family:"Lora","Amiri",serif;font-weight:700;font-size:13px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
@@ -18541,6 +18543,40 @@ function bgaChips(){
  var on=lsGet('wirdly_wr_bga')==='1';
  return '<div class="wr-lb">Animasi latar</div><div class="wr-rchips"><button type="button" class="wr-chip'+(on?'':' on')+'" data-bgac="0" onclick="wrBgaRd(0)">Mati</button><button type="button" class="wr-chip'+(on?' on':'')+'" data-bgac="1" onclick="wrBgaRd(1)">Tembus</button></div><div class="wr-rdesc">Animasi latar aplikasi terlihat di balik bacaan. Gayanya dipilih di Pengaturan, Gaya Animasi Latar.</div>';
 }
+var wasOn=false,wasPz=false,wasL=Math.max(1,Math.min(15,parseInt(lsGet('wirdly_wr_asl'),10)||4)),wasRaf=0,wasLast=0,wasHold=0,wasPos=-1,wasE0=null;
+function wasHost(){var r=$('wr-read'),p=$('wr-pdf');if(p&&p.classList.contains('on'))return p;if(r&&r.classList.contains('on'))return r;return null}
+function wasEl(){var h=wasHost();if(!h)return null;if(h.id==='wr-pdf')return PX.mode==='side'?null:$('wr-pscroll');return rMode()==='book'?null:$('wr-rscroll')}
+function wasRefresh(){var a=$('wr-rset'),b=$('wr-pset');if(a&&a.classList.contains('on'))renderRset();if(b&&b.classList.contains('on'))pxSet()}
+function wasBtn(){var b=document.querySelector('#wr-as .pz');if(b)b.textContent=wasPz?'Lanjut':'Jeda'}
+function wasLoop(t){
+ if(!wasOn)return;var e=wasEl();
+ if(!e){wasStop();return}
+ if(e!==wasE0){wasE0=e;wasPos=e.scrollTop}
+ if(!wasLast)wasLast=t;var dt=Math.min(.1,(t-wasLast)/1000);wasLast=t;
+ if(t>wasHold){
+  if(Math.abs(e.scrollTop-wasPos)>3)wasPos=e.scrollTop;
+  var b=e.scrollTop;wasPos+=wasL*10*dt;e.scrollTop=wasPos;
+  if(Math.abs(e.scrollTop-b)<.01&&Math.ceil(b+e.clientHeight)>=e.scrollHeight-2){wasStop();toast('Sudah sampai akhir');return}
+ }else{wasPos=e.scrollTop}
+ wasRaf=requestAnimationFrame(wasLoop);
+}
+function wasStop(){wasOn=false;wasPz=false;wasE0=null;cancelAnimationFrame(wasRaf);var b=$('wr-as');if(b)b.remove();wasRefresh()}
+function wasStart(){
+ var h=wasHost();if(!h||!wasEl()){toast('Aktif di mode gulir ke bawah');return}
+ wasOn=true;wasPz=false;wasE0=null;wasLast=0;wasHold=performance.now()+600;
+ cancelAnimationFrame(wasRaf);wasRaf=requestAnimationFrame(wasLoop);
+ ['wr-rset','wr-pset'].forEach(function(id){var o=$(id);if(o)o.classList.remove('on')});
+ if(!$('wr-as'))h.insertAdjacentHTML('beforeend','<div id="wr-as"><button type="button" data-was-step="-1" aria-label="Lebih pelan">\u2212</button><b id="wr-asl">'+wasL+'</b><button type="button" data-was-step="1" aria-label="Lebih cepat">+</button><button type="button" class="pz" data-was-pz="1">Jeda</button></div>');
+ wasBtn();
+}
+function wasPause(){if(wasOn){wasOn=false;wasPz=true;wasE0=null;cancelAnimationFrame(wasRaf)}else if(wasPz){wasStart();return}wasBtn()}
+function wasSet(v){wasL=Math.max(1,Math.min(15,Math.round(+v)||1));lsSet('wirdly_wr_asl',String(wasL));['wr-asl','wr-wasv'].forEach(function(id){var o=$(id);if(o)o.textContent=wasL})}
+function wasChips(ok){if(!ok)return '';var on=wasOn||wasPz;return '<div class="wr-lb">Gulir otomatis</div><div class="wr-r2"><button type="button" class="wr-rfull'+(on?' on':'')+'" data-was="1" aria-pressed="'+on+'"><span>Gulir otomatis</span><b>'+(on?'ON':'OFF')+'</b></button></div><div class="wr-lb">Kecepatan (1\u201315)</div><div class="wr-rsize"><button type="button" data-was-step="-1" aria-label="Lebih pelan">\u2212</button><b id="wr-wasv">'+wasL+'</b><button type="button" data-was-step="1" aria-label="Lebih cepat">+</button></div>'}
+document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-was],[data-was-step],[data-was-pz]'):null;if(!b)return;if(b.hasAttribute('data-was')){if(wasOn||wasPz)wasStop();else wasStart()}else if(b.hasAttribute('data-was-step'))wasSet(wasL+parseInt(b.getAttribute('data-was-step'),10));else wasPause()});
+['touchstart','touchmove','wheel'].forEach(function(n){document.addEventListener(n,function(e){if(wasOn&&e.target.closest&&e.target.closest('#wr-rscroll,#wr-pscroll'))wasHold=performance.now()+1500},{passive:true})});
+document.addEventListener('touchend',function(){if(wasOn)wasHold=performance.now()+1200},{passive:true});
+setInterval(function(){if((wasOn||wasPz)&&!wasHost())wasStop()},1500);
+(function(){var e=document.createElement('style');e.textContent='#wr-as{position:absolute;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);z-index:60;display:flex;align-items:center;gap:2px;height:46px;padding:0 6px;border-radius:999px;background:var(--theme-accent,#475569);color:#fff;font-size:14px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25)}#wr-as button{border:0;background:none;color:inherit;font:inherit;height:36px;min-width:36px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:20px}#wr-as b{min-width:22px;text-align:center}#wr-as .pz{font-size:13px;padding:0 12px 0 10px;border-left:1px solid rgba(255,255,255,.35);border-radius:0 999px 999px 0;margin-left:2px}';document.head.appendChild(e)})();
 function bsChips(){var c=rBs(),h='<div class="wr-lb">Gaya bar atas &amp; bawah</div><div class="wr-rchips">';BS_L.forEach(function(o){h+='<button type="button" class="wr-chip'+(c===o[0]?' on':'')+'" data-bs="'+o[0]+'">'+o[1]+'</button>'});return h+'</div><div class="wr-rdesc">'+BS_L.filter(function(o){return o[0]===c})[0][2]+'</div>'}
 function rNav(){var m=lsGet('wirdly_wr_rn');return m==='tap'||m==='swipe'?m:'cap'}
 function rMode(){return lsGet('wirdly_wr_rm')==='book'?'book':'scroll'}
@@ -18613,7 +18649,7 @@ function renderRset(){
  [['scroll','Gulir ke bawah'],['book','Buku (geser)']].forEach(function(m){h+='<button type="button" class="wr-chip'+(rMode()===m[0]?' on':'')+'" data-rm="'+m[0]+'">'+m[1]+'</button>'});
  h+='</div>'+foldOpen('adv','Navigasi & gaya bar')+'<div class="wr-lb">Pindah halaman</div><div class="wr-rchips">';
  [['tap','Ketuk tepi'],['swipe','Geser saja'],['cap','Kapsul bawah']].forEach(function(m){h+='<button type="button" class="wr-chip'+(rNav()===m[0]?' on':'')+'" data-rn="'+m[0]+'">'+m[1]+'</button>'});
- h+='</div>'+bsChips()+bgaChips()+foldClose();
+ h+='</div>'+wasChips(rMode()!=='book')+bsChips()+bgaChips()+foldClose();
  if(book&&book.rdBm)h+='<button type="button" class="wr-rfull" data-rbmgo="1" style="margin-top:10px"><span>Ke pembatas</span><b>Bab '+(book.rdBm.ch+1)+'</b></button>';
  $('wr-rset').innerHTML=h;
 }
@@ -19059,7 +19095,7 @@ function pxSet(){
  h+='<div class="wr-lb">Cara pindah halaman</div><div class="wr-rchips wr-rseg"'+(md==='side'?'':' style="opacity:.55"')+'>';
  [['swipe','Geser saja'],['tap','Ketuk tepi'],['cap','Kapsul bawah']].forEach(function(o){h+='<button type="button" class="wr-chip'+(nv===o[0]?' on':'')+'" data-pnav="'+o[0]+'">'+o[1]+'</button>'});
  h+='</div><div class="wr-rdesc">'+(md==='side'?ND[nv]:'Hanya untuk gaya Gulir ke samping.')+'</div>';
- h+=bsChips()+bgaChips()+foldClose();
+ h+=wasChips(PX.mode!=='side')+bsChips()+bgaChips()+foldClose();
  h+='<div class="wr-lb">Kontrol cepat baca</div><div class="wr-r2" style="margin-top:6px"><button type="button" class="wr-rfull'+(fs?' on':'')+'" data-pfull="1"><span>Layar penuh</span><b>'+(fs?'ON':'OFF')+'</b></button><button type="button" class="wr-rfull'+(rWake?' on':'')+'" data-pwake="1"><span>Selalu nyala</span><b>'+(rWake?'ON':'OFF')+'</b></button></div>';
  h+='<div class="wr-lb">Ukuran halaman</div><div class="wr-rsize"><button type="button" data-pz="-1" aria-label="Perkecil halaman">A-</button><button type="button" data-pzr="1" aria-label="Kembali ke 100%" style="width:auto;flex:1;background:transparent;font-size:13px">'+Math.round(PX.zoom*100)+'%</button><button type="button" data-pz="1" aria-label="Perbesar halaman">A+</button></div>';
  h+='<div class="wr-lb">Warna halaman</div><div class="wr-rchips wr-rseg">';
