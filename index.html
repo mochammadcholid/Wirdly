@@ -1425,6 +1425,10 @@ html body #mt-main-viewport[data-catc] .mt-app-subcard {
     #mt-hdr #mt-cal-chip:active [data-mt-pack-icon] { transform: scale(.78) rotate(-8deg); }
     #mt-hdr [data-dk-tab]:active > span:first-child { transform: scale(.78) !important; }
     #mt-hdr #mt-fab-add-book:active [data-mt-pack-icon] { transform: scale(.8) rotate(90deg); }
+    /* Tombol Menu (grid) di dock: ikon mengecil dan berputar 90 derajat lalu membal */
+    #globalTabMenu #globalTabIconMenu { transition: transform .26s cubic-bezier(.3,1.6,.5,1) !important; }
+    #globalTabMenu:active #globalTabIconMenu { transform: scale(.76) rotate(90deg); }
+    @media (prefers-reduced-motion: reduce) { #globalTabMenu #globalTabIconMenu { transition: none !important; } }
     /* Dock bawah: aktifkan lagi transisi bounce yang dimatikan kunci global */
     #m3BottomFloatingToolbar [data-dk-tab] > span:first-child, #m3BottomFloatingToolbar #globalBtnStudioSettings svg { transition: transform .22s cubic-bezier(.3,1.6,.5,1) !important; }
     @media (prefers-reduced-motion: reduce) { #m3BottomFloatingToolbar [data-dk-tab] > span:first-child, #m3BottomFloatingToolbar #globalBtnStudioSettings svg { transition: none !important; } }
