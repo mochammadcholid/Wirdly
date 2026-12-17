@@ -1412,6 +1412,81 @@ html body #mt-main-viewport[data-catc] .mt-app-subcard {
 
     /* Ikon tab dock aktif: garis -> isi lembut (seperti tab app bawaan) */
     #m3BottomFloatingToolbar [data-dk-tab][data-on="1"] svg { fill: currentColor; fill-opacity: .26; }
+    /* Animasi ikon menu: menekan lalu membal */
+    [data-dk-tab] > span:first-child, #globalBtnStudioSettings svg { transition: transform .22s cubic-bezier(.3,1.6,.5,1); }
+    [data-dk-tab]:active > span:first-child { transform: scale(.78); }
+    [data-dk-tab][data-on="1"] > span:first-child { animation: dkTabPop .55s cubic-bezier(.2,1.4,.4,1); }
+    #globalBtnStudioSettings:active svg { transform: scale(.8) rotate(35deg); }
+    @keyframes dkTabPop { 0% { transform: scale(.7) rotate(-8deg); } 55% { transform: scale(1.22) rotate(4deg); } 100% { transform: none; } }
+    @media (prefers-reduced-motion: reduce) { [data-dk-tab] > span:first-child, #globalBtnStudioSettings svg { transition: none; animation: none !important; } }
+    /* Dock atas: ikon mengecil lalu membal (menimpa kunci transisi global) */
+    #mt-hdr [data-mt-pack-icon], #mt-hdr svg { transition: transform .22s cubic-bezier(.3,1.6,.5,1) !important; }
+    #mt-hdr button:active [data-mt-pack-icon] { transform: scale(.78); }
+    #mt-hdr #mt-cal-chip:active [data-mt-pack-icon] { transform: scale(.78) rotate(-8deg); }
+    #mt-hdr [data-dk-tab]:active > span:first-child { transform: scale(.78) !important; }
+    #mt-hdr #mt-fab-add-book:active [data-mt-pack-icon] { transform: scale(.8) rotate(90deg); }
+    /* Dock bawah: aktifkan lagi transisi bounce yang dimatikan kunci global */
+    #m3BottomFloatingToolbar [data-dk-tab] > span:first-child, #m3BottomFloatingToolbar #globalBtnStudioSettings svg { transition: transform .22s cubic-bezier(.3,1.6,.5,1) !important; }
+    @media (prefers-reduced-motion: reduce) { #m3BottomFloatingToolbar [data-dk-tab] > span:first-child, #m3BottomFloatingToolbar #globalBtnStudioSettings svg { transition: none !important; } }
+    @media (prefers-reduced-motion: reduce) { #mt-hdr [data-mt-pack-icon], #mt-hdr svg { transition: none !important; } }
+    /* Kalender: ikon mengecil lalu membal; panah bergeser; pengaturan berputar */
+    #cal-modal .cal-btn > *, #cal-modal .cal-ic > *, #cal-modal .cal-dk > *, #cal-modal #cal-chv, #cal-modal #cal-chv svg { transition: transform .22s cubic-bezier(.3,1.6,.5,1) !important; }
+    #cal-modal .cal-btn:active > *, #cal-modal .cal-dk:active > * { transform: scale(.78); }
+    #cal-modal #cal-gb2:active > * { transform: scale(.8) rotate(35deg); }
+    #cal-modal #cal-pv:active > * { transform: translateX(-3px) scale(.85); }
+    #cal-modal #cal-nx:active > * { transform: translateX(3px) scale(.85); }
+    #cal-modal #cal-tt:active #cal-chv { transform: rotate(180deg); }
+    #cal-modal .cal-dk-on > [data-mt-pack-icon] { animation: dkTabPop .55s cubic-bezier(.2,1.4,.4,1); }
+    @media (prefers-reduced-motion: reduce) { #cal-modal .cal-btn > *, #cal-modal .cal-ic > *, #cal-modal .cal-dk > *, #cal-modal #cal-chv { transition: none !important; animation: none !important; } }
+    /* Rencana: tab, centang tugas, tambah, hapus */
+    #cal-modal .pl-tab > svg, #cal-modal .td-plus > *, #cal-modal .pl-del > *, #cal-modal .hb-ic, #cal-modal .hb-cat, #cal-modal .td-chk, #cal-modal .td-chk > * { transition: transform .22s cubic-bezier(.3,1.6,.5,1) !important; }
+    #cal-modal .pl-tab:active > svg, #cal-modal .pl-del:active > * { transform: scale(.78); }
+    #cal-modal .pl-del:active > * { transform: scale(.8) rotate(-12deg); }
+    #cal-modal .td-plus:active > * { transform: scale(.8) rotate(90deg); }
+    #cal-modal .hb-ic:active, #cal-modal .hb-cat:active { transform: scale(.88) !important; }
+    #cal-modal .td-chk:active { transform: scale(.8) !important; }
+    #cal-modal .pl-tab-on > svg { animation: dkTabPop .55s cubic-bezier(.2,1.4,.4,1); }
+    #cal-modal .td-chk.on > * { animation: shCkPop .5s cubic-bezier(.2,1.5,.4,1); }
+    @media (prefers-reduced-motion: reduce) { #cal-modal .pl-tab > svg, #cal-modal .td-plus > *, #cal-modal .pl-del > *, #cal-modal .hb-ic, #cal-modal .hb-cat, #cal-modal .td-chk, #cal-modal .td-chk > * { transition: none !important; animation: none !important; } }
+    /* Tilawah: ikon tombol mengecil lalu membal; tambah berputar, kurangi menciut */
+    #mt-main-viewport .mt-btn-press > svg, #mt-main-viewport .mt-btn-press > [data-mt-pack-icon] { transition: transform .22s cubic-bezier(.3,1.6,.5,1) !important; }
+    #mt-main-viewport .mt-btn-press:active > svg, #mt-main-viewport .mt-btn-press:active > [data-mt-pack-icon] { transform: scale(.78); }
+    #mt-main-viewport .mt-btn-press[aria-label^="Tambah"]:active > svg { transform: scale(.8) rotate(90deg); }
+    #mt-main-viewport .mt-btn-press[aria-label^="Kurangi"]:active > svg { transform: scale(.7); }
+    #mt-main-viewport .mt-btn-press[aria-label^="Riwayat"]:active > svg { transform: scale(.8) rotate(-25deg); }
+    #mt-main-viewport .mt-btn-press[aria-label^="Tata Letak"]:active > svg { transform: scale(.8) rotate(15deg); }
+    @media (prefers-reduced-motion: reduce) { #mt-main-viewport .mt-btn-press > svg, #mt-main-viewport .mt-btn-press > [data-mt-pack-icon] { transition: none !important; } }
+    /* Rak buku: ikon tombol kartu buku (edit/hapus) mengecil lalu membal */
+    #mt-main-viewport .ic-box > svg { transition: transform .22s cubic-bezier(.3,1.6,.5,1) !important; }
+    #mt-main-viewport .ic-box:active > svg { transform: scale(.78); }
+    #mt-main-viewport .ic-box[aria-label="Hapus Buku"]:active > svg { transform: scale(.8) rotate(-14deg); }
+    @media (prefers-reduced-motion: reduce) { #mt-main-viewport .ic-box > svg { transition: none !important; } }
+    /* Kartu Tilawah/Maktabah (Khatam, Statistik, Timer, Target) + sheet Maktabah */
+    #mt-main-viewport .mt-btn-press div.ic-box, :is(#mt-sheet-book-menu, #mt-sheet-position, #mt-sheet-layout, #mt-sheet-book-surface, #mt-sheet-cat, #mt-cat-dropdown) button > svg, :is(#mt-sheet-book-menu, #mt-sheet-position, #mt-sheet-layout, #mt-sheet-book-surface, #mt-sheet-cat, #mt-cat-dropdown) div.ic-box { transition: transform .22s cubic-bezier(.3,1.6,.5,1) !important; }
+    #mt-main-viewport .mt-btn-press:active div.ic-box { transform: scale(.84) rotate(-8deg); }
+    /* Chip teks & bar buku aktif: tombol menciut sedikit lalu membal (tanpa menggeser layout) */
+    #mt-main-viewport .chip-btn, #mt-main-viewport .mt-btn-press.whitespace-nowrap, #mt-active-book-bar button { transition: transform .22s cubic-bezier(.3,1.6,.5,1) !important; }
+    #mt-main-viewport .chip-btn:active, #mt-main-viewport .mt-btn-press.whitespace-nowrap:active, #mt-active-book-bar button:active { transform: scale(.93) !important; }
+    #mt-active-book-bar button:active > svg { transform: scale(.8); }
+    @media (prefers-reduced-motion: reduce) { #mt-main-viewport .chip-btn, #mt-main-viewport .mt-btn-press.whitespace-nowrap, #mt-active-book-bar button { transition: none !important; } #mt-main-viewport .chip-btn:active, #mt-main-viewport .mt-btn-press.whitespace-nowrap:active, #mt-active-book-bar button:active { transform: none !important; } }
+    :is(#mt-sheet-book-menu, #mt-sheet-position, #mt-sheet-layout, #mt-sheet-book-surface, #mt-sheet-cat, #mt-cat-dropdown) button > [data-mt-pack-icon] { transition: transform .22s cubic-bezier(.3,1.6,.5,1) !important; }
+    :is(#mt-sheet-book-menu, #mt-sheet-position, #mt-sheet-layout, #mt-sheet-book-surface, #mt-sheet-cat, #mt-cat-dropdown) button:active > [data-mt-pack-icon] { transform: scale(.8) rotate(-10deg); }
+    @media (prefers-reduced-motion: reduce) { :is(#mt-sheet-book-menu, #mt-sheet-position, #mt-sheet-layout, #mt-sheet-book-surface, #mt-sheet-cat, #mt-cat-dropdown) button > [data-mt-pack-icon] { transition: none !important; } }
+    :is(#mt-sheet-book-menu, #mt-sheet-position, #mt-sheet-layout, #mt-sheet-book-surface, #mt-sheet-cat, #mt-cat-dropdown) button:active > svg { transform: scale(.8); }
+    :is(#mt-sheet-book-menu, #mt-sheet-position, #mt-sheet-layout, #mt-sheet-book-surface, #mt-sheet-cat, #mt-cat-dropdown) button:active div.ic-box { transform: scale(.86); }
+    @media (prefers-reduced-motion: reduce) { #mt-main-viewport .mt-btn-press div.ic-box, :is(#mt-sheet-book-menu, #mt-sheet-position, #mt-sheet-layout, #mt-sheet-book-surface, #mt-sheet-cat, #mt-cat-dropdown) button > svg, :is(#mt-sheet-book-menu, #mt-sheet-position, #mt-sheet-layout, #mt-sheet-book-surface, #mt-sheet-cat, #mt-cat-dropdown) div.ic-box { transition: none !important; } }
+    /* Tab Pengaturan Umum: ikon di lencana bulat, tekan = mengecil membal, tab aktif = membal */
+    #gs-tabNav .gs-tab-btn > svg { box-sizing: content-box; padding: 4px; border-radius: 50%; background: color-mix(in srgb, currentColor 14%, transparent); transition: transform .22s cubic-bezier(.3,1.6,.5,1) !important; }
+    #gs-tabNav .gs-tab-btn:active > svg { transform: scale(.78) rotate(-10deg); }
+    #gs-tabNav .gs-tab-btn.shadow-xs > svg { animation: dkTabPop .55s cubic-bezier(.2,1.4,.4,1); }
+    @media (prefers-reduced-motion: reduce) { #gs-tabNav .gs-tab-btn > svg { transition: none !important; animation: none !important; } }
+    /* Catatan: ikon tombol mengecil lalu membal; pin miring, hapus goyang */
+    .nt-ib:not(#_) > svg, .nt-btn:not(#_) > svg { transition: transform .22s cubic-bezier(.3,1.6,.5,1) !important; }
+    .nt-ib:not(#_):active > svg, .nt-btn:not(#_):active > svg { transform: scale(.78); }
+    .nt-ib[aria-label^="Sematkan"]:not(#_):active > svg, .nt-btn[aria-label^="Sematkan"]:not(#_):active > svg { transform: scale(.8) rotate(-28deg); }
+    .nt-ib[aria-label^="Hapus"]:not(#_):active > svg, .nt-btn[aria-label^="Hapus"]:not(#_):active > svg, .nt-ib.dg:not(#_):active > svg { transform: scale(.8) rotate(-12deg); }
+    .nt-ib.on:not(#_) > svg, .nt-btn.on:not(#_) > svg { animation: shCkPop .5s cubic-bezier(.2,1.5,.4,1); }
+    @media (prefers-reduced-motion: reduce) { .nt-ib:not(#_) > svg, .nt-btn:not(#_) > svg { transition: none !important; } .nt-ib.on:not(#_) > svg, .nt-btn.on:not(#_) > svg { animation: none !important; } }
     @media (prefers-reduced-motion: reduce) { .bga-layer { display: none !important; } }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1439,6 +1514,13 @@ html body #mt-main-viewport[data-catc] .mt-app-subcard {
       transform: none !important;
     }
     .ts-tap-ripple { display: none !important; }
+    /* Tasbih: hanya ikon kecil (bukan area tap/orb/progres) mengecil lalu membal */
+    #module-tasbih .ts-dock-sec-btn > *, #ts-btnSwReset > *, #ts-btnSwToggle > *, #ts-btnPrevSetting > *, #ts-btnNextSetting > *, #ts-addWiridChevron { transition: transform .22s cubic-bezier(.3,1.6,.5,1) !important; }
+    #module-tasbih .ts-dock-sec-btn:active > *, #ts-btnSwToggle:active > * { transform: scale(.78); }
+    #ts-btnSwReset:active > * { transform: scale(.8) rotate(-140deg); }
+    #ts-btnPrevSetting:active > * { transform: translateX(-3px) scale(.85); }
+    #ts-btnNextSetting:active > * { transform: translateX(3px) scale(.85); }
+    @media (prefers-reduced-motion: reduce) { #module-tasbih .ts-dock-sec-btn > *, #ts-btnSwReset > *, #ts-btnSwToggle > *, #ts-btnPrevSetting > *, #ts-btnNextSetting > *, #ts-addWiridChevron { transition: none !important; } }
 
     /* =========================================================================
        KUNCI TOTAL: tanpa transisi, tanpa gerak saat dipencet, layout tidak loncat.
@@ -3253,13 +3335,13 @@ html[data-ic-pack="gradient_aura"] :is(#wq,[id^="wq-"],#cal-modal,[id^="cal-"],[
           <button type="button" data-gs-tab="colors" onclick="switchGlobalStudioTab('colors')"
             class="gs-tab-btn shrink-0 inline-flex items-center gap-1.5 py-2 pl-2.5 pr-3.5 rounded-full text-[11px] font-extrabold transition-all duration-200 whitespace-nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0"><path d="M12 21a9 9 0 110-18c5 0 9 3.6 9 8 0 2.8-2.2 4-4.5 4H15a2 2 0 00-1 3.7A1.5 1.5 0 0112 21z"/><path d="M8.5 11h.01M12 8h.01M15.5 11h.01"/></svg><span class="min-w-0 truncate">Warna & Tema</span></button>
           <button type="button" data-gs-tab="appearance" onclick="switchGlobalStudioTab('appearance')"
-            class="gs-tab-btn shrink-0 inline-flex items-center gap-1.5 py-2 pl-2.5 pr-3.5 rounded-full text-[11px] font-extrabold transition-all duration-200 whitespace-nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M9 10v10"/></svg><span class="min-w-0 truncate">Tampilan & UI</span></button>
+            class="gs-tab-btn shrink-0 inline-flex items-center gap-1.5 py-2 pl-2.5 pr-3.5 rounded-full text-[11px] font-extrabold transition-all duration-200 whitespace-nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18z" fill="currentColor" stroke="none"/></svg><span class="min-w-0 truncate">Tampilan & UI</span></button>
           <button type="button" data-gs-tab="motion" onclick="switchGlobalStudioTab('motion')"
-            class="gs-tab-btn shrink-0 inline-flex items-center gap-1.5 py-2 pl-2.5 pr-3.5 rounded-full text-[11px] font-extrabold transition-all duration-200 whitespace-nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0"><path d="M13 3L4 14h7l-1 7 9-11h-7z"/></svg><span class="min-w-0 truncate">Animasi</span></button>
+            class="gs-tab-btn shrink-0 inline-flex items-center gap-1.5 py-2 pl-2.5 pr-3.5 rounded-full text-[11px] font-extrabold transition-all duration-200 whitespace-nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0"><circle cx="12" cy="12" r="9"/><path d="M10.2 8.6l5 3.4-5 3.4z" fill="currentColor" stroke-linejoin="round"/></svg><span class="min-w-0 truncate">Animasi</span></button>
           <button type="button" data-gs-tab="celebration" onclick="switchGlobalStudioTab('celebration')"
-            class="gs-tab-btn shrink-0 inline-flex items-center gap-1.5 py-2 pl-2.5 pr-3.5 rounded-full text-[11px] font-extrabold transition-all duration-200 whitespace-nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0"><path d="M5 21l3-10 7 7z"/><path d="M14 4v2M19 9h2M17 5l1-1M18 14l2 1"/></svg><span class="min-w-0 truncate">Perayaan</span></button>
+            class="gs-tab-btn shrink-0 inline-flex items-center gap-1.5 py-2 pl-2.5 pr-3.5 rounded-full text-[11px] font-extrabold transition-all duration-200 whitespace-nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0"><circle cx="7.5" cy="8" r="2.4"/><circle cx="16.5" cy="7" r="1.6"/><circle cx="17" cy="16.5" r="2.8"/><circle cx="7.5" cy="17" r="1.5"/></svg><span class="min-w-0 truncate">Perayaan</span></button>
           <button type="button" data-gs-tab="motivasi" onclick="switchGlobalStudioTab('motivasi')"
-            class="gs-tab-btn shrink-0 inline-flex items-center gap-1.5 py-2 pl-2.5 pr-3.5 rounded-full text-[11px] font-extrabold transition-all duration-200 whitespace-nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16v4M17 18h4"/></svg><span class="min-w-0 truncate">Motivasi</span></button>
+            class="gs-tab-btn shrink-0 inline-flex items-center gap-1.5 py-2 pl-2.5 pr-3.5 rounded-full text-[11px] font-extrabold transition-all duration-200 whitespace-nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0"><path d="M12 20.5s-7.5-4.6-7.5-10.3A4.2 4.2 0 0112 7.6a4.2 4.2 0 017.5 2.6c0 5.7-7.5 10.3-7.5 10.3z"/></svg><span class="min-w-0 truncate">Motivasi</span></button>
           <button type="button" data-gs-tab="data" onclick="switchGlobalStudioTab('data')"
             class="gs-tab-btn shrink-0 inline-flex items-center gap-1.5 py-2 pl-2.5 pr-3.5 rounded-full text-[11px] font-extrabold transition-all duration-200 whitespace-nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span class="min-w-0 truncate">Data</span></button>
         </div>
@@ -20560,6 +20642,14 @@ body.theme-is-dark #globalTabMenu{color:#cbd5e1}body.theme-is-dark #globalTabMen
 html[data-card-radius="compact"] #dkm-sh .dkm-ic{border-radius:12px}
 html[data-card-radius="rounded"] #dkm-sh .dkm-ic{border-radius:50%}
 #dkm-sh .dkm-grid button:active .dkm-ic{transform:scale(.9)}
+/* Animasi menu: ikon muncul membal bergantian, tekan = mengecil lalu membal */
+#dkm-sh .dkm-ic{transition:transform .22s cubic-bezier(.3,1.6,.5,1)!important}
+#dkm-sh .dkm-ic svg{transition:transform .22s cubic-bezier(.3,1.6,.5,1)!important}
+#dkm-sh .dkm-grid button:active .dkm-ic{transform:scale(.78)!important}
+#dkm-sh .dkm-grid button:active .dkm-ic svg{transform:rotate(-10deg)}
+#dkm-sh.on .dkm-grid:not(.ed) .dkm-ic{animation:dkmPop .55s cubic-bezier(.2,1.5,.4,1) calc(var(--i,0)*50ms + 120ms) backwards}
+@keyframes dkmPop{0%{transform:scale(.4) rotate(-12deg);opacity:0}60%{transform:scale(1.12) rotate(3deg);opacity:1}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){#dkm-sh .dkm-ic,#dkm-sh .dkm-ic svg{transition:none!important}#dkm-sh.on .dkm-grid .dkm-ic{animation:none!important}}
 #dkm-sh svg{width:26px;height:26px}
 #dkm-sh .dkm-sub{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #dkm-sh .dkm-done{border:0;background:var(--theme-accent,#8b6b4a);color:#fff;font-size:11px;font-weight:800;padding:5px 12px;border-radius:99px}
@@ -22195,6 +22285,33 @@ html[data-sh-open] #gs-bg-glow,html[data-sh-open] #gs-bg-tint{z-index:9001!impor
 .sh-dk.on span{background:var(--fc);border-color:var(--fc);color:#2E3A33}
 .sh-dk.fu{opacity:.4}
 .sh-dk{cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}.sh-dk span{transition:background-color .2s ease,transform .15s ease}.sh-dk:active span{transform:scale(.86)}
+/* Animasi klik ikon Sholat: mengecil lalu membal */
+#sh-qb-btn svg,#sh-cal svg,#sh-prog svg{transition:transform .22s cubic-bezier(.3,1.6,.5,1)!important}
+#sh-qb-btn:active svg,#sh-cal:active svg,#sh-prog:active svg{transform:scale(.78)}
+#sh-root .sh-ck{transition:background-color .2s ease,transform .22s cubic-bezier(.3,1.6,.5,1)!important}
+#sh-root .sh-ck:active{transform:scale(.8)!important}
+#sh-root .sh-dk span{transition:background-color .2s ease,transform .22s cubic-bezier(.3,1.6,.5,1)!important}
+.sh-dk:active span{transform:scale(.78)}
+@media (prefers-reduced-motion:reduce){#sh-qb-btn svg,#sh-cal svg,#sh-prog svg,#sh-root .sh-ck,#sh-root .sh-dk span{transition:none!important}}
+/* Dial header Sholat: muncul membal lalu mengambang pelan */
+.sh-hd .sh-hr svg{transform-origin:50% 50%;animation:shDialIn .7s cubic-bezier(.2,1.4,.4,1) both,shDialFloat 7s ease-in-out .7s infinite;will-change:transform}
+@keyframes shDialIn{0%{transform:scale(.8) rotate(-10deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes shDialFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(1.5deg)}}
+@media (prefers-reduced-motion:reduce){.sh-hd .sh-hr svg{animation:none!important;will-change:auto}}
+/* Centang sholat: tanda tergambar + bulatan membal */
+.sh-ck.on svg path,.sh-dk.on span svg path{stroke-dasharray:24;animation:shTick .38s ease-out .08s both}
+.sh-ck.on,.sh-dk.on span{animation:shCkPop .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes shTick{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+@keyframes shCkPop{0%{transform:scale(.7)}55%{transform:scale(1.2)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.sh-ck.on,.sh-dk.on span,.sh-ck.on svg path,.sh-dk.on span svg path{animation:none!important;stroke-dasharray:none}}
+/* Kiblat memutar, jadwal menekuk, progres tumbuh dari bawah */
+#sh-qb-btn:active svg{transform:scale(.8) rotate(120deg)}
+#sh-cal:active svg{transform:scale(.8) rotate(-9deg)}
+#sh-prog svg{transform-origin:50% 100%}
+#sh-root #sh-cal{transition:transform .22s cubic-bezier(.3,1.6,.5,1)!important}
+#sh-root #sh-cal:active{transform:scale(.95)!important}
+@media (prefers-reduced-motion:reduce){#sh-root #sh-cal{transition:none!important}}
+#sh-prog:active svg{transform:scale(.85,.6)}
 .pg-ov{position:fixed;inset:0;z-index:99998;display:flex;flex-direction:column;background:var(--theme-surface,#fff);color:var(--theme-text,#0F172A)}
 .pg-h{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 10px;font-size:17px;font-weight:800}
 .pg-x,.pg-nv button{width:36px;height:36px;padding:0;border:0;border-radius:50%;background:var(--theme-surface-2,#F1F5F9);color:inherit;display:flex;align-items:center;justify-content:center}
