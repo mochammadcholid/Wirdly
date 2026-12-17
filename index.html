@@ -22127,7 +22127,7 @@ sin=function(d){return Math.sin(d*R)},cos=function(d){return Math.cos(d*R)},tan=
 asin=function(x){return Math.asin(x)/R},acos=function(x){return Math.acos(x)/R},atan2=function(y,x){return Math.atan2(y,x)/R},
 acot=function(x){return Math.atan(1/x)/R},
 fa=function(a){a=a-360*Math.floor(a/360);return a},fh=function(h){return h-24*Math.floor(h/24)};
-var CFG=window.SHOLAT_CFG={method:'kemenag',fajr:20,isha:18,asr:1,dhuhaAlt:4.5,ihtiyath:2,imsakMin:10,tombakMin:15,istiwaMin:10,kuningMin:15,elev:0,ghuru:12,show:{imsak:true,terbit:true,ishraq:true,dhuha:true,tengah:true,qiyam:true,terlarang:true,fase:true,sekarang:true,catat:true,kiblat:true,hijri:true,metode:true,panduan:true},showDial:true,fmt:24,adj:{subuh:0,zuhur:0,ashar:0,maghrib:0,isya:0}};
+var CFG=window.SHOLAT_CFG={method:'kemenag',fajr:20,isha:18,asr:1,dhuhaAlt:4.5,ihtiyath:2,imsakMin:10,tombakMin:15,istiwaMin:10,kuningMin:15,elev:0,ghuru:12,show:{imsak:true,terbit:true,ishraq:true,dhuha:true,tengah:true,qiyam:true,terlarang:true,fase:true,sekarang:true,catat:true,haid:true,kiblat:true,hijri:true,metode:true,panduan:true},showDial:true,fmt:24,adj:{subuh:0,zuhur:0,ashar:0,maghrib:0,isya:0}};
 CFG.dialStyle='klasik';CFG.qbStyle='klasik';CFG.layout='bento';CFG.hdrStyle='seimbang';CFG.hdrScale='normal';CFG.nowScale='normal';CFG.nowCap='tidak';window.SHOLAT_DEF=JSON.parse(JSON.stringify(CFG));
 function julian(y,m,d){if(m<=2){y-=1;m+=12}var A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
 function sunPos(jd){var D=jd-2451545,g=fa(357.529+0.98560028*D),q=fa(280.459+0.98564736*D),L=fa(q+1.915*sin(g)+0.020*sin(2*g)),e=23.439-0.00000036*D,RA=fh(atan2(cos(e)*sin(L),cos(L))/15);return{decl:asin(sin(e)*sin(L)),eqt:q/15-RA}}
@@ -22483,6 +22483,60 @@ html[data-sh-open] #gs-bg-glow,html[data-sh-open] #gs-bg-tint{z-index:9001!impor
 #sh-root .sh-dc .sh-dt{font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
 #sh-root .sh-dc .sh-hj{font-size:16px;font-weight:800}
 #sh-root:is([data-shl="surface"],[data-shl="bento"]) .sh-dn2{padding:8px 12px}
+/* Mode Haid */
+.sh-hdb{display:block;margin:10px auto 0;padding:7px 14px;border:0;border-radius:999px;background:rgba(148,163,184,.16);color:inherit;font:inherit;font-size:12px;font-weight:700;opacity:.85}
+.sh-hdb.on{background:#FBCFE8;color:#831843;opacity:1}
+.sh-hdp{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;background:#FBCFE8;color:#831843;font-size:12px;font-weight:800}
+.sh-dk.sh-dkh{opacity:.5;pointer-events:none;--fc:#CBD5E1}
+.sh-hdbw{display:flex;gap:8px;justify-content:center;margin-top:10px}.sh-hdbw .sh-hdb{margin:0}
+#sh-root .sh-hdm{display:flex;align-items:center;gap:6px;margin:10px auto 0;padding:6px 12px 6px 10px;border-radius:999px;background:rgba(100,116,139,.14);color:inherit;font-size:12px;font-weight:700;line-height:1;opacity:.8}
+#sh-root .sh-hdm:not(.on) svg:first-child{color:#DB4B86}
+#sh-root .sh-hdm:not(.on) svg:first-child path{fill:rgba(219,75,134,.22)}
+#sh-root .sh-hdm.on{background:#FBCFE8;color:#831843;opacity:1}
+.sh-hdt{margin:2px 0 4px;text-align:center;font-weight:800;font-size:13px}
+.sh-hdtab{border:0;padding:6px 12px;border-radius:999px;background:rgba(148,163,184,.16);color:inherit;font:inherit;font-size:12.5px;font-weight:700}
+.sh-hdtab.on{background:#FBCFE8;color:#831843}
+@keyframes shHup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sh-hv-pn{width:calc(100% - 16px);max-width:464px;height:min(404px,72dvh);margin:0 8px calc(env(safe-area-inset-bottom,0px) + 10px);overflow-y:auto;overscroll-behavior:contain;border-radius:28px;border:1px solid rgba(148,163,184,.28);box-shadow:0 12px 36px rgba(15,23,42,.22);background:var(--theme-bg,#fff);color:var(--theme-text,#0f172a);padding:10px 16px 18px;font-size:14px;line-height:1.45;font-family:inherit;box-sizing:border-box}
+.sh-hv-pn b{font-weight:800}
+.sh-hv-hd{width:38px;height:4px;border-radius:2px;background:rgba(148,163,184,.55);margin:0 auto 12px}
+.sh-hv-cl{width:34px;height:34px;border:0;border-radius:50%;background:rgba(148,163,184,.2);color:inherit;font-size:20px;line-height:1}
+.sh-hv-tabs{display:flex;gap:6px;margin-bottom:14px}
+.sh-hv-tabs .sh-hdtab{flex:1;padding:9px 4px;font-size:13px;text-align:center}
+.sh-hv-hero{border-radius:22px;padding:20px 16px;text-align:center;background:rgba(148,163,184,.14)}
+.sh-hv-hero.pk{background:#FBCFE8;color:#831843}
+.sh-hv-big{font-size:36px;font-weight:800;line-height:1.15;margin:2px 0}
+.sh-hv-sub{font-size:12.5px;opacity:.78}
+.sh-hv-pb{height:7px;border-radius:4px;background:rgba(131,24,67,.18);margin-top:14px;overflow:hidden}
+.sh-hv-pb i{display:block;height:100%;border-radius:4px;background:#831843}
+.sh-hv-btn{display:block;width:100%;margin-top:12px;padding:14px;border:0;border-radius:18px;background:#831843;color:#fff;font:inherit;font-size:15px;font-weight:800}
+.sh-hv-row2{display:flex;gap:8px;margin-top:12px}
+.sh-hv-btn2{flex:1;padding:14px 8px;border:0;border-radius:18px;background:#FBCFE8;color:#831843;font:inherit;font-size:14.5px;font-weight:800}
+.sh-hv-btn2.n{background:rgba(148,163,184,.22);color:inherit}
+.sh-hv-nt{margin-top:14px;font-size:11.5px;line-height:1.5;opacity:.65;text-align:center}
+.sh-hv-em{padding:28px 8px;text-align:center;font-size:13px;line-height:1.6;opacity:.7}
+.sh-hv-st{display:flex;gap:8px}
+.sh-hv-st>div{flex:1;padding:12px 4px;border-radius:16px;background:rgba(148,163,184,.14);text-align:center}
+.sh-hv-st b{display:block;font-size:19px}
+.sh-hv-st small{display:block;font-size:10.5px;line-height:1.3;opacity:.7;margin-top:2px}
+.sh-hv-hr{display:flex;align-items:center;gap:10px;margin-top:8px;padding:11px 12px;border-radius:16px;background:rgba(148,163,184,.14)}
+.sh-hv-hr small{display:block;font-size:11.5px;opacity:.65}
+.sh-hv-ch{font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:#FBCFE8;color:#831843}
+.sh-hv-ch.n{background:#DDD6FE;color:#4C1D95}
+.sh-hv-x{width:30px;height:30px;border:0;border-radius:50%;background:none;color:inherit;font-size:20px;line-height:1;opacity:.55}
+.sh-hv-sr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:12px;border-radius:18px;background:rgba(148,163,184,.14)}
+.sh-hv-sr>span small{display:block;font-size:11.5px;opacity:.65}
+.sh-hv-sr>div{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.sh-hv-c{width:38px;height:38px;border:0;border-radius:50%;background:rgba(148,163,184,.28);color:inherit;font-size:22px;line-height:1}
+.sh-hv-c.p{background:#FBCFE8;color:#831843}
+.sh-hv-n{min-width:22px;text-align:center;font-size:16px}
+.sh-hdw{margin:8px 4px 0;padding:8px 12px;border-radius:12px;background:#FEF3C7;color:#78350F;font-size:12px;line-height:1.5}
+.sh-hdh{margin:8px 4px 0;font-size:12.5px}
+.sh-hdh summary{cursor:pointer;text-align:center;font-weight:700;opacity:.8;list-style:none}
+.sh-hdh summary::-webkit-details-marker{display:none}
+.sh-hds{margin-top:6px;opacity:.8;text-align:center}
+.sh-hdr{display:flex;align-items:center;justify-content:space-between;margin-top:6px;padding:6px 10px;border-radius:10px;background:rgba(148,163,184,.14)}
+.sh-hdr button{border:0;background:none;color:inherit;font-size:18px;line-height:1;opacity:.6;padding:0 4px}
 /* Jadwal sholat bulanan */
 #sh-jad-ov .jd-h{display:block;margin-top:1px;font-size:11px;font-weight:700;color:var(--theme-muted,#64748B)}
 #sh-jad-ov .jd-c{padding:6px 6px 8px}
@@ -22905,6 +22959,59 @@ function shLog(){try{return JSON.parse(localStorage.getItem('sholat_log_v1')||'{
 function shLogSet(d,k,v){try{var o=shLog();o[d]=o[d]||{};if(v)o[d][k]=v;else delete o[d][k];if(!Object.keys(o[d]).length)delete o[d];localStorage.setItem('sholat_log_v1',JSON.stringify(o));shLogTSet(d,k,v?Date.now():0)}catch(e){}}
 function shLogT(){try{return JSON.parse(localStorage.getItem('sholat_logt_v1')||'{}')||{}}catch(e){return{}}}
 function shLogTSet(d,k,ms){try{var o=shLogT();o[d]=o[d]||{};if(ms)o[d][k]=ms;else delete o[d][k];if(!Object.keys(o[d]).length)delete o[d];localStorage.setItem('sholat_logt_v1',JSON.stringify(o))}catch(e){}}
+/* ===== MODE HAID (tahap 1) ===== */
+function shHaidGet(){try{var o=JSON.parse(localStorage.getItem('sholat_haid_v1')||'{}')||{};if(!Array.isArray(o.r))o.r=[];return o}catch(e){return{r:[]}}}
+function shHaidPut(o){try{localStorage.setItem('sholat_haid_v1',JSON.stringify(o))}catch(e){}}
+function shIsHaid(d){if(window.SHOLAT_CFG&&window.SHOLAT_CFG.show.haid===false)return false;var o=shHaidGet(),k=lgK(d),i;if(o.m&&k>=o.m)return true;for(i=0;i<o.r.length;i++)if(k>=o.r[i].m&&k<=o.r[i].s)return true;return false}
+function shHaidTipe(d){var o=shHaidGet(),k=lgK(d),i;if(o.m&&k>=o.m)return o.t==='n'?'Nifas':'Haid';for(i=0;i<o.r.length;i++)if(k>=o.r[i].m&&k<=o.r[i].s)return o.r[i].t==='n'?'Nifas':'Haid';return ''}
+function shHaidBar(){var o=shHaidGet(),n,nf;if(o.m){nf=o.t==='n';n=Math.round((new Date(lgK(new Date())+'T00:00:00')-new Date(o.m+'T00:00:00'))/864e5)+1;return '<button type="button" class="sh-hdb on" data-hd="end">'+(nf?'Nifas':'Haid')+' hari ke-'+n+' \u00B7 Tekan jika sudah suci</button>'+(n>(nf?60:15)?'<div class="sh-hdw">'+(nf?'Sudah lewat 60 hari. Sisanya dihukumi istihadhah, sebaiknya tanyakan ke ustadzah atau dokter.':'Sudah lewat 15 hari. Kemungkinan istihadhah, sebaiknya tanyakan ke ustadzah atau dokter.')+'</div>':'')}return '<div class="sh-hdbw"><button type="button" class="sh-hdb" data-hd="h">Mode Haid</button><button type="button" class="sh-hdb" data-hd="n">Mode Nifas</button></div>'}
+var SH_MN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+function shHaidD(k){return new Date(k+'T00:00:00')}
+function shHaidF(k){var d=shHaidD(k);return d.getDate()+' '+SH_MN[d.getMonth()]}
+function shHaidSuci(tp){tp=tp||'haid';var e=document.createElement('div');e.style.cssText='position:fixed;inset:0;z-index:9997;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,.45);padding:20px';e.innerHTML='<div style="max-width:340px;width:100%;padding:20px 20px 16px;border-radius:24px;background:var(--theme-bg,#fff);color:var(--theme-text,#0f172a);box-shadow:0 12px 40px rgba(0,0,0,.25);text-align:center"><div style="font-size:17px;font-weight:800;margin-bottom:8px">Alhamdulillah, sudah suci</div><div style="font-size:13.5px;line-height:1.6;opacity:.85">Mandi wajib dulu: niat menghilangkan hadats '+tp+', lalu ratakan air ke seluruh badan. Jika waktu sholat masih ada, segera kerjakan. Tombol catat sholat sudah aktif lagi.</div><button type="button" style="margin-top:16px;padding:10px 28px;border:0;border-radius:999px;background:#FBCFE8;color:#831843;font:inherit;font-weight:800">Baik</button></div>';e.onclick=function(ev){if(ev.target===e||ev.target.tagName==='BUTTON')e.remove()};document.body.appendChild(e)}
+function shHaidDel(i){var o=shHaidGet();if(!o.r[i]||!confirm('Hapus catatan haid ini?'))return;o.r.splice(i,1);shHaidPut(o)}
+function shHaidHist(){var o=shHaidGet(),r=o.r,i,rows='',du=[],cy=[],hs=[],a,t,p,hd=[];if(!r.length&&!o.m)return '';
+ r.forEach(function(x){du.push(Math.round((shHaidD(x.s)-shHaidD(x.m))/864e5)+1);if(x.t!=='n'){hs.push(x.m);hd.push(du[du.length-1])}});
+ if(o.m&&o.t!=='n')hs.push(o.m);
+ for(i=1;i<hs.length;i++)cy.push(Math.round((shHaidD(hs[i])-shHaidD(hs[i-1]))/864e5));
+ for(i=r.length-1;i>=Math.max(0,r.length-6);i--)rows+='<div class="sh-hdr"><span>'+(r[i].t==='n'?'Nifas \u00B7 ':'')+shHaidF(r[i].m)+(r[i].s!==r[i].m?' \u2013 '+shHaidF(r[i].s):'')+' \u00B7 '+du[i]+' hari</span><button type="button" data-hdx="'+i+'" aria-label="Hapus">\u00D7</button></div>';
+ a=hd.length?Math.round(hd.reduce(function(x,y){return x+y},0)/hd.length):0;
+ var sm='';if(a)sm+='<div class="sh-hds">Rata-rata durasi haid: '+a+' hari</div>';
+ if(cy.length){t=Math.round(cy.slice(-6).reduce(function(x,y){return x+y},0)/Math.min(6,cy.length));p=new Date(shHaidD(hs[hs.length-1]).getTime()+t*864e5);sm+='<div class="sh-hds">Rata-rata siklus: '+t+' hari \u00B7 perkiraan haid berikutnya \u00B1 '+p.getDate()+' '+SH_MN[p.getMonth()]+'</div>'}
+ return '<details class="sh-hdh"><summary>Riwayat haid &amp; nifas</summary>'+sm+rows+'</details>'}
+function shHaidQ(c){var o=shHaidGet();o.x=o.x||0;o.q=o.q||0;if(c==='x+')o.x++;else if(c==='x-')o.x=Math.max(0,o.x-1);else if(c==='q+')o.q++;else if(c==='q-')o.q=Math.max(0,o.q-1);shHaidPut(o);window.__shHqO=1}
+function shHaidQadha(fc){var o=shHaidGet(),A=0,p=o.r.slice(),x=o.x||0,q=o.q||0,S;if(o.m)p.push({m:o.m,s:lgK(new Date())});if(!p.length&&!x&&!q&&!fc)return '';
+ p.forEach(function(r){var d=shHaidD(r.m),e=shHaidD(r.s),n=0;while(d<=e&&n<70){try{if(hijri(d,0).indexOf('Ramadan')>-1)A++}catch(er){}d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);n++}});
+ S=Math.max(0,A+x-q);
+ return '<details class="sh-hdh"'+(window.__shHqO?' open':'')+'><summary>Qadha puasa Ramadan \u00B7 sisa '+S+' hari</summary><div class="sh-hds">Otomatis dari haid/nifas saat Ramadan: '+A+' hari \u00B7 manual: '+x+' \u00B7 sudah diqadha: '+q+'</div>'
+ +'<div class="sh-hdr"><span>Tambah hutang manual</span><span><button type="button" data-hq="x-">\u2212</button><button type="button" data-hq="x+">+</button></span></div>'
+ +'<div class="sh-hdr"><span>Sudah diqadha</span><span><button type="button" data-hq="q-">\u2212</button><button type="button" data-hq="q+">+</button></span></div></details>'}
+function shHaidRow(){var o=shHaidGet(),n;if(o.m){n=Math.round((new Date(lgK(new Date())+'T00:00:00')-new Date(o.m+'T00:00:00'))/864e5)+1;return '<button type="button" class="sh-hdm on" data-hs="1"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.2 6 10.5a6 6 0 0 1-12 0C6 9.2 12 3 12 3z"/></svg>'+(o.t==='n'?'Nifas':'Haid')+' \u00B7 hari ke-'+n+'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5c4 3 6 5.2 6 7s-2 4-6 7"/></svg></button>'}return '<button type="button" class="sh-hdm" data-hs="1"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.2 6 10.5a6 6 0 0 1-12 0C6 9.2 12 3 12 3z"/></svg>Siklus<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5c4 3 6 5.2 6 7s-2 4-6 7"/></svg></button>'}
+function shHaidUn(h,keep){var d=document.createElement('div'),t,m;d.innerHTML=h;t=d.querySelector('details');if(!t)return h;m=t.querySelector('summary');var tx=m?m.textContent:'';if(m)m.remove();return (keep&&tx?'<div class="sh-hdt">'+tx+'</div>':'')+t.innerHTML}
+function shHaidAuto(o){var A=0,p=o.r.slice();if(o.m)p.push({m:o.m,s:lgK(new Date())});p.forEach(function(r){var d=shHaidD(r.m),e=shHaidD(r.s),n=0;while(d<=e&&n<70){try{if(hijri(d,0).indexOf('Ramadan')>-1)A++}catch(er){}d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);n++}});return A}
+function shHaidStats(o){var r=o.r,hd=[],hs=[],cy=[],i,a=0,t=0,p='';r.forEach(function(x){if(x.t!=='n'){hs.push(x.m);hd.push(Math.round((shHaidD(x.s)-shHaidD(x.m))/864e5)+1)}});if(o.m&&o.t!=='n')hs.push(o.m);for(i=1;i<hs.length;i++)cy.push(Math.round((shHaidD(hs[i])-shHaidD(hs[i-1]))/864e5));if(hd.length)a=Math.round(hd.reduce(function(x,y){return x+y},0)/hd.length);if(cy.length){t=Math.round(cy.slice(-6).reduce(function(x,y){return x+y},0)/Math.min(6,cy.length));var q=new Date(shHaidD(hs[hs.length-1]).getTime()+t*864e5);p=q.getDate()+' '+SH_MN[q.getMonth()]}return{a:a,t:t,p:p}}
+function shHaidViewH(){var o=shHaidGet(),n,nf;if(o.m){nf=o.t==='n';n=Math.round((shHaidD(lgK(new Date()))-shHaidD(o.m))/864e5)+1;return '<div class="sh-hv-hero pk"><div class="sh-hv-sub">Sedang berlangsung</div><div class="sh-hv-big">Hari ke-'+n+'</div><div class="sh-hv-sub">'+(nf?'Nifas':'Haid')+' \u00B7 mulai '+shHaidF(o.m)+'</div></div>'+(n>(nf?60:15)?'<div class="sh-hdw">'+(nf?'Sudah lewat 60 hari. Sisanya dihukumi istihadhah, sebaiknya tanyakan ke ustadzah atau dokter.':'Sudah lewat 15 hari. Kemungkinan istihadhah, sebaiknya tanyakan ke ustadzah atau dokter.')+'</div>':'')+'<button type="button" class="sh-hv-btn" data-hd="end">Sudah suci, akhiri</button><div class="sh-hv-nt">Selama mode aktif, sholat tidak dicatat dan tidak dihitung bolong.</div>'}
+ return '<div class="sh-hv-hero"><div style="font-size:16px;font-weight:800">Tidak sedang haid atau nifas</div><div class="sh-hv-sub">Sholat dicatat seperti biasa</div></div><div class="sh-hv-row2"><button type="button" class="sh-hv-btn2" data-hd="h">Mulai haid</button><button type="button" class="sh-hv-btn2 n" data-hd="n">Mulai nifas</button></div><div class="sh-hv-nt">Selama mode aktif, sholat tidak dicatat dan tidak dihitung bolong.</div>'}
+function shHaidViewR(){var o=shHaidGet(),r=o.r,st=shHaidStats(o),i,h,n,du;if(!r.length&&!o.m)return '<div class="sh-hv-em">Belum ada riwayat.<br>Catatan muncul setelah kamu memakai Mode Haid atau Nifas.</div>';
+ h='<div class="sh-hv-st"><div><b>'+(st.a||'\u2013')+'</b><small>Durasi haid (hari)</small></div><div><b>'+(st.t||'\u2013')+'</b><small>Siklus (hari)</small></div><div><b>'+(st.p||'\u2013')+'</b><small>Perkiraan berikutnya</small></div></div>';
+ if(o.m){n=Math.round((shHaidD(lgK(new Date()))-shHaidD(o.m))/864e5)+1;h+='<div class="sh-hv-hr"><span class="sh-hv-ch'+(o.t==='n'?' n':'')+'">'+(o.t==='n'?'Nifas':'Haid')+'</span><div style="flex:1"><b>Mulai '+shHaidF(o.m)+'</b><small>Berlangsung \u00B7 hari ke-'+n+'</small></div></div>'}
+ for(i=r.length-1;i>=Math.max(0,r.length-10);i--){du=Math.round((shHaidD(r[i].s)-shHaidD(r[i].m))/864e5)+1;h+='<div class="sh-hv-hr"><span class="sh-hv-ch'+(r[i].t==='n'?' n':'')+'">'+(r[i].t==='n'?'Nifas':'Haid')+'</span><div style="flex:1"><b>'+shHaidF(r[i].m)+(r[i].s!==r[i].m?' \u2013 '+shHaidF(r[i].s):'')+'</b><small>'+du+' hari</small></div><button type="button" class="sh-hv-x" data-hdx="'+i+'" aria-label="Hapus">\u00D7</button></div>'}
+ return h+'<div class="sh-hv-nt">Perkiraan hanya hitungan rata-rata, bukan hukum.</div>'}
+function shHaidViewQ(){var o=shHaidGet(),A=shHaidAuto(o),x=o.x||0,q=o.q||0,T=A+x,S=Math.max(0,T-q),pc=T?Math.min(100,Math.round(q/T*100)):0;
+ return '<div class="sh-hv-hero'+(S>0?' pk':'')+'"><div class="sh-hv-sub">Sisa hutang puasa Ramadan</div><div class="sh-hv-big">'+S+' hari</div><div class="sh-hv-sub">Otomatis '+A+' \u00B7 manual '+x+' \u00B7 sudah diqadha '+q+'</div>'+(T?'<div class="sh-hv-pb"><i style="width:'+pc+'%"></i></div>':'')+'</div>'
+ +'<div class="sh-hv-sr"><span><b>Tambah hutang manual</b><small>Untuk Ramadan sebelum memakai fitur ini</small></span><div><button type="button" class="sh-hv-c" data-hq="x-" aria-label="Kurangi">\u2212</button><b class="sh-hv-n">'+x+'</b><button type="button" class="sh-hv-c p" data-hq="x+" aria-label="Tambah">+</button></div></div>'
+ +'<div class="sh-hv-sr"><span><b>Sudah diqadha</b><small>Tekan + setiap selesai qadha 1 hari</small></span><div><button type="button" class="sh-hv-c" data-hq="q-" aria-label="Kurangi">\u2212</button><b class="sh-hv-n">'+q+'</b><button type="button" class="sh-hv-c p" data-hq="q+" aria-label="Tambah">+</button></div></div>'
+ +'<div class="sh-hv-nt">Hari haid dan nifas di bulan Ramadan dihitung otomatis dari kalender Hijriah.</div>'}
+function shHaidSheet(after){var e=document.createElement('div'),tab='h',first=true;e.style.cssText='position:fixed;inset:0;z-index:9996;display:flex;align-items:flex-end;justify-content:center;background:rgba(15,23,42,.4);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)';
+ function draw(){var T=[['h','Haid'],['r','Riwayat'],['q','Qadha puasa']],c=tab==='h'?shHaidViewH():tab==='r'?shHaidViewR():shHaidViewQ();
+  e.innerHTML='<div class="sh-hv-pn"'+''+'><div class="sh-hv-hd"></div><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><b style="font-size:19px;font-weight:800">Siklus</b><button type="button" class="sh-hv-cl" data-hx="1" aria-label="Tutup">\u00D7</button></div><div class="sh-hv-tabs">'+T.map(function(x){return '<button type="button" class="sh-hdtab'+(x[0]===tab?' on':'')+'" data-ht="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'+c+'</div>';first=false;
+  e.querySelectorAll('[data-ht]').forEach(function(x){x.onclick=function(){tab=x.dataset.ht;draw()}});
+  e.querySelectorAll('[data-hd]').forEach(function(x){x.onclick=function(){shHaidToggle(x.dataset.hd);draw();after()}});
+  e.querySelectorAll('[data-hdx]').forEach(function(x){x.onclick=function(){shHaidDel(+x.dataset.hdx);draw();after()}});
+  e.querySelectorAll('[data-hq]').forEach(function(x){x.onclick=function(){shHaidQ(x.dataset.hq);draw();after()}});
+  e.querySelectorAll('[data-hx]').forEach(function(x){x.onclick=function(){e.remove()}})}
+ e.onclick=function(ev){if(ev.target===e)e.remove()};draw();document.body.appendChild(e)}
+function shHaidToggle(c){var o=shHaidGet(),t=lgK(new Date()),tp;if(o.m){tp=o.t==='n'?'nifas':'haid';o.r.push({m:o.m,s:t,t:o.t||'h'});o.m=null;o.t=null;shHaidPut(o);shHaidSuci(tp)}else{o.m=t;o.t=c==='n'?'n':'h';shHaidPut(o);shToast('Mode '+(c==='n'?'Nifas':'Haid')+' aktif. Sholat tidak dicatat dan tidak dihitung bolong.')}}
 function shToast(t){var e=document.createElement('div');e.textContent=t;e.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);max-width:86%;padding:10px 16px;border-radius:14px;background:#334155;color:#fff;font-size:13px;font-weight:700;z-index:99999;text-align:center';document.body.appendChild(e);setTimeout(function(){e.remove()},2200)}
 function shTP(o){
  var w=o.w,k=o.k,dt=o.dt,v=(shLog()[dt]||{})[k],ms=(shLogT()[dt]||{})[k],n=new Date(),
@@ -23014,7 +23121,7 @@ function shProg(){
  var col=function(v){return v==='qadha'?'#C9CDD6':FC[v]};
  var cnt=function(d){var o=lg[lgK(d)]||{};return PK.filter(function(k){return o[k]}).length};
  var heat=function(n){return n?'color-mix(in srgb,#8FD3B0 '+(25+n*15)+'%,var(--theme-surface,#fff))':'var(--theme-surface,#fff)'};
- function tally(ds){var t={utama:0,ikhtiyar:0,boleh:0,makruh:0,uzur:0,qadha:0},miss=0;ds.forEach(function(d){if(d>td)return;var o=lg[lgK(d)]||{},c=0;PK.forEach(function(k){var v=o[k];if(v&&t[v]!==undefined){t[v]++;c++}});if(d<td)miss+=5-c});return{t:t,miss:miss}}
+ function tally(ds){var t={utama:0,ikhtiyar:0,boleh:0,makruh:0,uzur:0,qadha:0},miss=0;ds.forEach(function(d){if(d>td||shIsHaid(d))return;var o=lg[lgK(d)]||{},c=0;PK.forEach(function(k){var v=o[k];if(v&&t[v]!==undefined){t[v]++;c++}});if(d<td)miss+=5-c});return{t:t,miss:miss}}
  function streak(){var n=0,d=new Date(td);if(cnt(d)<5)d.setDate(d.getDate()-1);while(cnt(d)>=5){n++;d.setDate(d.getDate()-1)}return n}
  function draw(){
   var ds=[],h='',lbl='',y,base,i;
@@ -23114,12 +23221,12 @@ function render(){
    if(cur){bc=FC[cur.p.c];bt=FT[cur.p.c]+cur.w.n;bs=(+cur.p.b<+cur.w.b?'Fase ini sampai '+f(cur.p.b)+' \u00B7 ':'')+cur.w.n+' berakhir '+f(cur.w.b)}
    if(tlN)bs+=' \u00B7 Terlarang sholat sunnah ('+tlN.t.toLowerCase()+')';
    var lead='<i></i>';
-   if(cur&&C.show.catat!==false){var done=(shLog()[lgK(new Date(nowD.getFullYear(),nowD.getMonth(),nowD.getDate()-(cur.w.y?1:0)))]||{})[cur.w.k];lead='<button type="button" class="sh-ck'+(done?' on':'')+'" data-ck="1" aria-label="Catat sholat">'+CKS+'</button>'}
+   if(cur&&C.show.catat!==false){var done=(shLog()[lgK(new Date(nowD.getFullYear(),nowD.getMonth(),nowD.getDate()-(cur.w.y?1:0)))]||{})[cur.w.k];lead=shIsHaid(nowD)?'<span class="sh-hdp">'+shHaidTipe(nowD)+'</span>':'<button type="button" class="sh-ck'+(done?' on':'')+'" data-ck="1" aria-label="Catat sholat">'+CKS+'</button>'}
    faseB='<div class="sh-fb" style="--fc:'+bc+'"><div class="sh-fh"><div class="sh-ft"><small>'+(cur?'Sekarang \u00B7 <span data-cd="'+(+cur.w.b)+'"></span>':'Sekarang')+'</small><strong>'+(cur?cur.w.n+'<em>'+FNM[cur.p.c]+'</em>':'Di antara waktu sholat')+'</strong></div>'+lead+'</div>'
     +(cur?fzBar(cur.w,nowD)+'<div class="sh-ff"><span>'+(+cur.p.b<+cur.w.b?'Fase '+FNM[cur.p.c].toLowerCase()+' sampai '+f(cur.p.b):'Fase terakhir')+'</span><span>Berakhir '+f(cur.w.b)+'</span></div>':'')
     +(tlN?'<div class="sh-fx">Terlarang sholat sunnah \u00B7 '+tlN.t.toLowerCase()+'</div>':'')+'</div>';
   }
-  if(day<=nowD&&C.show.catat!==false){var lgd=shLog()[lgK(day)]||{};faseB+='<div class="sh-dr">'+FL.map(function(w){var v=lgd[w.k],fu=isT&&nowD<w.a&&!v;var ro=isT&&C.show.sekarang!==false;return '<button type="button" class="sh-dk'+(v?' on':'')+(fu?' fu':'')+(ro?' ro':'')+'" data-dk="'+w.k+'"'+(ro?' data-ro="1"':'')+' aria-label="'+w.n+(v?', sudah dicatat':', belum dicatat')+'"'+(v?' style="--fc:'+(v==='qadha'?'#C9CDD6':FC[v])+'"':'')+'><span>'+CKS+'</span>'+w.n+'</button>'}).join('')+'</div>'}
+  if(day<=nowD&&C.show.catat!==false){var lgd=shLog()[lgK(day)]||{},hdD=shIsHaid(day);faseB+='<div class="sh-dr">'+FL.map(function(w){var v=lgd[w.k],fu=isT&&nowD<w.a&&!v;var ro=isT&&C.show.sekarang!==false;if(hdD&&!v)return '<button type="button" class="sh-dk sh-dkh" disabled aria-label="'+w.n+', '+shHaidTipe(day).toLowerCase()+'">'+w.n+'</button>';return '<button type="button" class="sh-dk'+(v?' on':'')+(fu?' fu':'')+(ro?' ro':'')+'" data-dk="'+w.k+'"'+(ro?' data-ro="1"':'')+' aria-label="'+w.n+(v?', sudah dicatat':', belum dicatat')+'"'+(v?' style="--fc:'+(v==='qadha'?'#C9CDD6':FC[v])+'"':'')+'><span>'+CKS+'</span>'+w.n+'</button>'}).join('')+'</div>'+(isT&&C.show.haid!==false?shHaidRow():'')}
   if(faseB)faseB='<div class="sh-fs" style="--fc:'+(isT&&C.show.sekarang!==false?bc:'#CBD5E1')+'">'+faseB+'</div>';
   var sel=window.__shFz;
   if(!FL.some(function(w){return w.k===sel}))sel=cur?cur.w.k:(FL.some(function(w){return w.k===nk})?nk:'subuh');
@@ -23146,6 +23253,10 @@ function render(){
  var cb=b.querySelector('#sh-cal');if(cb)cb.onclick=shJad;
  Array.prototype.forEach.call(b.querySelectorAll('details[data-op]'),function(d){d.addEventListener('toggle',function(){window.__shOp=window.__shOp||{};window.__shOp[d.dataset.op]=d.open})});
  var pg=b.querySelector('#sh-prog');if(pg)pg.onclick=shProg;
+ Array.prototype.forEach.call(b.querySelectorAll('[data-hd]'),function(x){x.onclick=function(){shHaidToggle(x.dataset.hd);var sc=shScr(b),y=sc?sc.scrollTop:0;render();sc=shScr(b);if(sc)sc.scrollTop=y}});
+ Array.prototype.forEach.call(b.querySelectorAll('[data-hdx]'),function(x){x.onclick=function(){shHaidDel(+x.dataset.hdx);var sc=shScr(b),y=sc?sc.scrollTop:0;render();sc=shScr(b);if(sc)sc.scrollTop=y}});
+ Array.prototype.forEach.call(b.querySelectorAll('[data-hs]'),function(x){x.onclick=function(){shHaidSheet(function(){var sc=shScr(b),y=sc?sc.scrollTop:0;render();sc=shScr(b);if(sc)sc.scrollTop=y})}});
+ Array.prototype.forEach.call(b.querySelectorAll('[data-hq]'),function(x){x.onclick=function(){shHaidQ(x.dataset.hq);var sc=shScr(b),y=sc?sc.scrollTop:0;render();sc=shScr(b);if(sc)sc.scrollTop=y}});
  Array.prototype.forEach.call(b.querySelectorAll('[data-ck],[data-dk]'),function(x){x.onclick=function(){
   var n=new Date(),dt,k,v;
   if(x.dataset.ck){k=cur.w.k;dt=lgK(new Date(n.getFullYear(),n.getMonth(),n.getDate()-(cur.w.y?1:0)));v=cur.p.c}
@@ -23489,7 +23600,7 @@ function drawCfg(){
   h+=shCD('layout',shIC.grid,'Tata Letak','Susunan daftar waktu sholat',(LY.filter(function(x){return x[0]===cl})[0]||LY[0])[1],'<div class="grid grid-cols-2 gap-2">'+LY.map(function(x){var on=x[0]===cl;
    return '<button type="button" '+(x[3]?'data-p="layout" data-v="'+x[0]+'" ':'aria-disabled="true" ')+'aria-pressed="'+on+'" style="border:2px solid '+(on?A3.a:'transparent')+(x[3]?'':';opacity:.5')+'" class="p-1.5 rounded-2xl text-left transition bg-slate-50'+(on?' shadow-xs':'')+'"><div style="height:62px;padding:10px;border-radius:12px;background:var(--theme-surface,#fff);border:1px solid var(--theme-border,#E2E8F0);overflow:hidden">'+x[4]+'</div><div class="flex items-center gap-1 mt-1.5 px-1"><div class="flex-1 min-w-0 text-[11px] font-extrabold leading-tight '+(on?'text-slate-900':'text-slate-600')+'">'+x[1]+'</div>'+(on?'<span style="width:18px;height:18px;border-radius:50%;background:'+A3.a+';color:'+A3.c+';display:flex;align-items:center;justify-content:center;flex:none"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>':'')+'</div><div class="text-[10px] text-slate-500 px-1 leading-snug">'+(x[3]?x[2]:'Segera tersedia')+'</div></button>'}).join('')+'</div>');
   var SH1=[['imsak','Imsak'],['terbit','Terbit'],['ishraq','Ishraq'],['dhuha','Dhuha'],['tengah','Tengah malam'],['qiyam','Qiyam'],['terlarang','Waktu terlarang sholat'],['fase','Fase waktu sholat']],
-   SH2=[['sekarang','Kartu "Sekarang"','Fase waktu yang sedang berjalan beserta penghitung mundur'],['catat','Pencatatan sholat','Centang harian dan tombol progres'],['kiblat','Tombol arah kiblat','Pintasan di sisi kiri tanggal'],['hijri','Tanggal Hijriyah','Di bawah tanggal Masehi'],['metode','Catatan metode','Keterangan Subuh, Isya, dan ihtiyath di bagian bawah'],['panduan','Panduan di Fase waktu sholat','Catatan kecil di dalam kartu fase']],
+   SH2=[['sekarang','Kartu "Sekarang"','Fase waktu yang sedang berjalan beserta penghitung mundur'],['catat','Pencatatan sholat','Centang harian dan tombol progres'],['haid','Siklus haid dan nifas','Baris kecil di bawah tombol catat sholat'],['kiblat','Tombol arah kiblat','Pintasan di sisi kiri tanggal'],['hijri','Tanggal Hijriyah','Di bawah tanggal Masehi'],['metode','Catatan metode','Keterangan Subuh, Isya, dan ihtiyath di bagian bawah'],['panduan','Panduan di Fase waktu sholat','Catatan kecil di dalam kartu fase']],
    SHN=SH1.concat(SH2).filter(function(x){return C.show[x[0]]}).length,SHL='<div class="text-[11px] font-extrabold text-slate-700 pt-1">';
   h+=shCD('show',shIC.eye,'Yang Ditampilkan','Sembunyikan baris waktu, kartu, dan tombol yang tidak dipakai',SHN+' dari '+(SH1.length+SH2.length)+' aktif','<div>'+SHL+'Baris waktu</div>'+SH1.map(function(x){return TG(x[1],'','show.'+x[0])}).join('')+SHL+'Kartu dan tombol</div>'+SH2.map(function(x){return TG(x[1],x[2],'show.'+x[0])}).join('')+'</div>');
   h+=shGH('Bagian Atas','Lingkaran, model, dan ukuran teks');
