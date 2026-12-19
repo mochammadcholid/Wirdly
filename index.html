@@ -5788,6 +5788,7 @@ html[data-ic-pack="gradient_aura"] :is(#wq,[id^="wq-"],#cal-modal,[id^="cal-"],[
         }
         if (/^Gaya Paket Ikon/i.test(t)) return pick({ line_art: 'Line-Art', solid_bold: 'Solid Bold', duotone_soft: 'Duotone', geometry: 'Geometri', minimal_dots: 'Minimal Dots', gradient_aura: 'Gradient Aura', accent_fill: 'Isian Aksen', accent_line: 'Garis Aksen' }, g.iconPack, 'line_art');
         if (/^Bentuk Wadah Ikon/i.test(t)) return pick({ square: 'Square', rounded: 'Rounded', squircle: 'Squircle', circle: 'Circle', none: 'Tanpa wadah', outline: 'Garis tepi' }, g.iconShape, 'squircle');
+        if (/^Animasi Ikon & Latar/i.test(t)) return (g.iconAnimOff ? 'Ikon mati' : 'Ikon hidup') + ' \u00B7 ' + pick({ none: 'Latar mati', gradient: 'Gradient', custom_emoji: 'Emoji', custom_sketch: 'Sketsa', custom_text: 'Huruf' }, g.bgAnim, 'none');
         if (/^Gaya Animasi/i.test(t)) return pick({ none: 'Tanpa animasi', gradient: 'Gradient', custom_emoji: 'Emoji', custom_sketch: 'Sketsa', custom_text: 'Huruf' }, g.bgAnim, 'none');
       } catch (e) {}
       return '';
@@ -6581,13 +6582,20 @@ html[data-ic-pack="gradient_aura"] :is(#wq,[id^="wq-"],#cal-modal,[id^="cal-"],[
               const iaOff = !!gs.iconAnimOff;
               return `
                 <div>
-                  <div class="font-extrabold text-slate-900">Animasi Ikon</div>
+                  <div class="font-extrabold text-slate-900">Animasi Ikon & Latar Belakang</div>
+                  <div class="text-[10px] text-slate-500">Atur animasi pada ikon dan di latar belakang aplikasi</div>
+                </div>
+                <div>
+                  <div class="text-[11px] font-bold text-slate-700">Animasi Ikon</div>
                   <div class="text-[10px] text-slate-500">Matikan semua animasi ikon (membal, muncul, melayang)</div>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                   <button type="button" onclick="gsSetIconAnim(false)" aria-pressed="${!iaOff}" class="gs-pill ${!iaOff ? 'gs-pill-active' : ''}">Hidup</button>
                   <button type="button" onclick="gsSetIconAnim(true)" aria-pressed="${iaOff}" class="gs-pill ${iaOff ? 'gs-pill-active' : ''}">Mati</button>
                 </div>
+                <div class="pt-3 border-t border-slate-100"></div>
+                <button type="button" onclick="gsToggleLightMode()" aria-pressed="${iaOff && curS === 'none'}" class="gs-pill ${(iaOff && curS === 'none') ? 'gs-pill-active' : ''} w-full">${(iaOff && curS === 'none') ? 'Mode Ringan aktif (ketuk untuk kembali)' : 'Aktifkan Mode Ringan'}</button>
+                <div class="text-[10px] text-slate-500">Mematikan animasi ikon dan animasi latar sekaligus. Efek sentuhan tidak berubah. <b>Masih berat? Di Efek Sentuhan, pilih Riak Air atau kepadatan Ringan.</b></div>
                 <div class="pt-3 border-t border-slate-100"></div>
                 <div>
                   <div class="font-extrabold text-slate-900">Gaya Animasi Latar</div>
@@ -7454,6 +7462,22 @@ html[data-ic-pack="gradient_aura"] :is(#wq,[id^="wq-"],#cal-modal,[id^="cal-"],[
         layer.innerHTML = bgaBuild(style, color);
         layer.style.display = style === 'none' ? 'none' : '';
       });
+    }
+
+    function gsToggleLightMode() {
+      const on = !!globalStudio.iconAnimOff && (globalStudio.bgAnim || 'none') === 'none';
+      if (!on) {
+        globalStudio.lightPrev = { i: !!globalStudio.iconAnimOff, b: globalStudio.bgAnim || 'none' };
+        globalStudio.iconAnimOff = true;
+        globalStudio.bgAnim = 'none';
+      } else {
+        const pv = globalStudio.lightPrev || { i: false, b: 'none' };
+        globalStudio.iconAnimOff = false;
+        globalStudio.bgAnim = pv.b || 'none';
+      }
+      saveGlobalStudio();
+      bgAnimApply();
+      renderGlobalStudioBody();
     }
 
     function gsSetIconAnim(off) {
@@ -10168,7 +10192,7 @@ html[data-ic-pack="gradient_aura"] :is(#wq,[id^="wq-"],#cal-modal,[id^="cal-"],[
           ? `<span class="ic-box absolute -right-0.5 -bottom-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 text-white flex items-center justify-center ring-2 ring-white">${MT_CHECK_SVG(8)}</span>` : '';
         return `
           <div class="flex flex-col items-center gap-1 min-w-0">
-            <div ${missed ? 'onclick="mtOpenCatchup()" role="button" aria-label="Isi susulan"' : ''} class="relative ${missed ? 'cursor-pointer ' : ''}${sq ? 'rounded-xl' : 'rounded-full'} ${cls} flex items-center justify-center font-extrabold text-[13px]" style="${st}width:${size}px;height:${size}px;">${inner}${badge}</div>
+            <div ${missed ? 'onclick="mtOpenCatchup()" role="button" aria-label="Isi susulan"' : (done && !paused ? 'onclick="mtDayPop(\'' + mtDateKey(d) + '\')" role="button" aria-label="Info tanggal"' : '')} class="relative ${missed || (done && !paused) ? 'cursor-pointer ' : ''}${sq ? 'rounded-xl' : 'rounded-full'} ${cls} flex items-center justify-center font-extrabold text-[13px]" style="${st}width:${size}px;height:${size}px;">${inner}${badge}</div>
             <span class="text-[10px] ${isToday ? 'font-extrabold text-slate-800 underline decoration-2 underline-offset-4' : 'font-medium text-slate-400'}">${nm}</span>
           </div>`;
       }).join('')}</div>`;
@@ -10391,6 +10415,46 @@ html[data-ic-pack="gradient_aura"] :is(#wq,[id^="wq-"],#cal-modal,[id^="cal-"],[
       const ram = mtRamadanEnd(); if (ram) opts.push(mk('Hingga akhir Ramadan', ram));
       opts.push(mk('1 tahun', e365));
       return opts;
+    }
+    function mtDayPopClose() { var e = document.getElementById('mt-daypop'); if (e) e.remove(); }
+    function mtDayPop(k) {
+      mtDayPopClose();
+      if (!document.getElementById('mt-daypop-css')) {
+        const st = document.createElement('style'); st.id = 'mt-daypop-css';
+        st.textContent = '#mt-daypop{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(15,23,42,.5);animation:mdpf .18s ease-out}'
+          + '#mt-daypop .mdp-b{width:100%;max-width:380px;max-height:86vh;display:flex;flex-direction:column;overflow:hidden;border-radius:24px;background:var(--theme-surface,#fff);color:var(--theme-text,#0F172A);box-shadow:0 20px 60px rgba(0,0,0,.3);animation:mdpu .24s cubic-bezier(.2,.8,.2,1)}'
+          + '#mt-daypop .mdp-t{position:relative;display:flex;align-items:center;gap:10px;padding:16px 62px 14px 18px;background:linear-gradient(135deg,color-mix(in srgb,var(--pc) 42%,var(--theme-surface,#fff)),color-mix(in srgb,var(--pc) 14%,var(--theme-surface,#fff)))}'
+          + '#mt-daypop .mdp-d{flex:none;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--pc) 70%,var(--theme-surface,#fff));box-shadow:0 0 0 5px color-mix(in srgb,var(--pc) 22%,transparent)}'
+          + '#mt-daypop .mdp-t h4{margin:0;font-size:18px;line-height:1.25;font-weight:800}'
+          + '#mt-daypop .mdp-x{position:absolute;top:12px;right:12px;width:34px;height:34px;padding:0;border:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--theme-surface,#fff) 70%,transparent);color:inherit}'
+          + '#mt-daypop .mdp-x:active{transform:scale(.92)}'
+          + '#mt-daypop .mdp-bd{overflow:auto;padding:6px 18px 20px;-webkit-overflow-scrolling:touch}'
+          + '#mt-daypop .mdp-c{margin-top:12px;padding:14px 14px 12px;border-radius:18px;background:color-mix(in srgb,var(--pc) 11%,var(--theme-surface,#fff));border:1px solid color-mix(in srgb,var(--pc) 32%,transparent)}'
+          + '#mt-daypop .mdp-l{display:inline-flex;margin-bottom:10px;padding:4px 11px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:color-mix(in srgb,var(--pc) 45%,var(--theme-surface,#fff));color:#2E3A33}'
+          + '#mt-daypop .mdp-r{display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-size:14px}'
+          + '#mt-daypop .mdp-r+.mdp-r{border-top:1px dashed color-mix(in srgb,var(--pc) 45%,transparent)}'
+          + '#mt-daypop .mdp-r span{color:var(--theme-muted,#64748B)}'
+          + '@keyframes mdpf{from{opacity:0}to{opacity:1}}@keyframes mdpu{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}'
+          + '@media (prefers-reduced-motion:reduce){#mt-daypop,#mt-daypop .mdp-b{animation:none}}';
+        document.head.appendChild(st);
+      }
+      const ac = mtGetPackTheme().accent, q = mtState.quran, tg = Math.max(1, q.dailyTarget || 1);
+      const pg = mtQDayPages(k), mn = mtMinutesOn(k), d = mtKeyToDate(k), pct = Math.round(pg / tg * 100);
+      let n = 0; const x = new Date(d);
+      while (n < 3650 && mtQDayDone(mtDateKey(x))) { n++; x.setDate(x.getDate() - 1); }
+      const C = 2 * Math.PI * 34, off = C * (1 - Math.min(1, pg / tg));
+      const ttl = new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+      const row = (a, b) => '<div class="mdp-r"><span>' + a + '</span><b>' + b + '</b></div>';
+      const ring = '<svg viewBox="0 0 84 84" width="76" height="76" style="flex:none"><circle cx="42" cy="42" r="34" fill="none" stroke="currentColor" stroke-width="8" opacity=".12"/><circle cx="42" cy="42" r="34" fill="none" stroke="var(--pc)" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 42 42)"/><text x="42" y="47" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">' + pct + '%</text></svg>';
+      const el = document.createElement('div');
+      el.id = 'mt-daypop';
+      el.innerHTML = '<div class="mdp-b" style="--pc:' + ac + '" role="dialog" aria-modal="true"><div class="mdp-t"><span class="mdp-d"></span><h4>' + ttl + '</h4>'
+        + '<button type="button" class="mdp-x" aria-label="Tutup"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
+        + '<div class="mdp-bd"><div class="mdp-c"><span class="mdp-l">Target harian</span><div style="display:flex;align-items:center;gap:16px">' + ring
+        + '<div><div style="font-size:17px;font-weight:800;line-height:1.25">' + (pg >= tg ? 'Target tercapai' : 'Belum mencapai target') + '</div><div style="font-size:13px;color:var(--theme-muted,#64748B);margin-top:2px">' + pg + ' dari ' + tg + ' halaman</div></div></div></div>'
+        + '<div class="mdp-c"><span class="mdp-l">Rincian</span>' + row('Halaman dibaca', pg + ' hlm') + (mn ? row('Waktu membaca', mn + ' menit') : '') + (n ? row('Beruntun', n + ' hari') : '') + '</div></div></div>';
+      el.onclick = function (e) { if (e.target === el || (e.target.closest && e.target.closest('.mdp-x'))) mtDayPopClose(); };
+      (document.getElementById('mt-sheet-feat').parentNode || document.body).appendChild(el);
     }
     function mtOpenCatchup() {
       mtRollover();
@@ -17759,6 +17823,7 @@ window.wqLat=function(){cfg.lat=!cfg.lat;sv(K.lat,cfg.lat);try{stRender()}catch(
 function histRec(s,a){var h=ls('wirdly_quran_hist',[]);if(!Array.isArray(h))h=[];if(h[0]&&h[0].s===s&&h[0].a===a)return;h=h.filter(function(x){return x.s!==s});h.unshift({s:s,a:a});sv('wirdly_quran_hist',h.slice(0,8))}
 function histHtml(){var h=ls('wirdly_quran_hist',[]),p=pos();if(!Array.isArray(h))return '';h=h.filter(function(x,i){return D.meta[x.s-1]&&!(i===0&&p&&p.s===x.s)}).slice(0,6);if(!h.length)return '';return '<div class="wq-hs"><div class="wq-hl">Riwayat baca</div><div class="wq-hr2">'+h.map(function(x){return '<button type="button" onclick="wqGo('+x.s+','+x.a+')"><b>'+esc(D.meta[x.s-1].nama)+'</b><span>ayat '+x.a+'</span></button>'}).join('')+'</div></div>'}
 (function(){var e=document.createElement('style');e.textContent='.wq-hs{margin:2px 0 10px}.wq-hl{font-size:13px;color:var(--text-muted,#64748B);margin:0 2px 6px}.wq-hr2{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.wq-hr2::-webkit-scrollbar{display:none}.wq-hr2 button{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 14px;border-radius:14px;border:1px solid var(--mt-card-border,#E2E8F0);background:var(--mt-card-bg,#fff);color:var(--text-main,#1E293B);text-align:left}.wq-hr2 b{font-size:14px;font-weight:600}.wq-hr2 span{font-size:12px;color:var(--text-muted,#64748B)}';document.head.appendChild(e)})();
+(function(){var e=document.createElement('style');e.textContent='#wq[data-wqls=bento]:has(#wq-tp) .wq-hl{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:4px 4px 8px}#wq[data-wqls=bento]:has(#wq-tp) .wq-hs .wq-hr2 button{border:0;border-radius:18px;padding:11px 15px;background:color-mix(in srgb,var(--accent,#475569) 10%,var(--mt-card-bg,#fff))}#wq[data-wqls=bento]:has(#wq-tp) .wq-hs .wq-hr2 b{font-weight:800}#wq[data-wqls=surface]:has(#wq-tp) .wq-hl{margin:2px 6px 8px}#wq[data-wqls=surface]:has(#wq-tp) .wq-hs .wq-hr2 button{border:0;border-radius:999px;flex-direction:row;align-items:baseline;gap:6px;padding:9px 16px;background:var(--mt-subcard-bg,#F1F5F9)}#wq[data-wqls=zen]:has(#wq-tp) .wq-hs{text-align:center;margin:6px 0 14px}#wq[data-wqls=zen]:has(#wq-tp) .wq-hl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 8px}#wq[data-wqls=zen]:has(#wq-tp) .wq-hs .wq-hr2{justify-content:center;gap:2px}#wq[data-wqls=zen]:has(#wq-tp) .wq-hs .wq-hr2 button{border:0;background:transparent;flex-direction:row;align-items:baseline;gap:6px;padding:6px 10px}#wq[data-wqls=zen]:has(#wq-tp) .wq-hs .wq-hr2 button+button::before{content:"";width:3px;height:3px;border-radius:50%;background:var(--text-muted,#64748B);opacity:.5;align-self:center;margin-right:8px}#wq[data-wqls=classic]:has(#wq-tp) .wq-hl{font-family:Georgia,serif;color:#8A6D2B;border-bottom:1px dotted #B08D3C;display:inline-block;margin:0 2px 8px;padding-bottom:2px}#wq[data-wqls=classic]:has(#wq-tp) .wq-hs .wq-hr2 button{border:1px solid #B08D3C;border-radius:3px;box-shadow:inset 0 0 0 3px color-mix(in srgb,#C9A253 14%,transparent);background:color-mix(in srgb,#C9A253 9%,var(--mt-card-bg,#fff));padding:9px 15px}#wq[data-wqls=classic]:has(#wq-tp) .wq-hs .wq-hr2 b{font-family:Georgia,serif;font-weight:600}#wq[data-wqls=classic]:has(#wq-tp) .wq-hs .wq-hr2 span{font-family:Georgia,serif}#wq[data-wqls=minimal]:has(#wq-tp) .wq-hl{font-size:12px;margin:0 2px 4px}#wq[data-wqls=minimal]:has(#wq-tp) .wq-hs .wq-hr2{gap:14px}#wq[data-wqls=minimal]:has(#wq-tp) .wq-hs .wq-hr2 button{border:0;border-bottom:.5px solid var(--mt-card-border,#E2E8F0);border-radius:0;background:transparent;padding:6px 2px}#wq[data-wqls=minimal]:has(#wq-tp) .wq-hs .wq-hr2 b{font-weight:500}#wq[data-wqls=editorial]:has(#wq-tp) .wq-hl{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#6B6B6B;margin:8px 0 6px}#wq[data-wqls=editorial]:has(#wq-tp) .wq-hs .wq-hr2{gap:20px}#wq[data-wqls=editorial]:has(#wq-tp) .wq-hs .wq-hr2 button{border:0;border-top:1px solid #111;border-radius:0;background:transparent;padding:8px 0 4px;min-width:96px}#wq[data-wqls=editorial]:has(#wq-tp) .wq-hs .wq-hr2 b{font-family:Georgia,serif;font-size:18px;font-weight:400;color:#111}#wq[data-wqls=editorial]:has(#wq-tp) .wq-hs .wq-hr2 span{font-size:13px;color:#6B6B6B}#wq[data-wqls=malam]:has(#wq-tp) .wq-hl{color:#D9B25F;font-size:12px;letter-spacing:.06em}#wq[data-wqls=malam]:has(#wq-tp) .wq-hs .wq-hr2 button{background:#17263D;border:1px solid #263A59;border-left:3px solid #D9B25F;border-radius:12px}#wq[data-wqls=malam]:has(#wq-tp) .wq-hs .wq-hr2 b{color:#E8ECF3}#wq[data-wqls=malam]:has(#wq-tp) .wq-hs .wq-hr2 span{color:#8D9BB3}';document.head.appendChild(e)})();
 function tjEnsure(){latEns();SL.forEach(function(b){if(b._m15p&&window.m15Render){window.m15Render(b,b._m15p,ANAMA,cfg.tj);return}if(!cfg.tj){tjApply(b);return}(b._ss||[]).forEach(function(s){tjLoad(s).then(function(){tjApply(b)},tjErr)})})}
 window.wqTj=function(){cfg.tj=!cfg.tj;sv(K.tj,cfg.tj);stRender();tjEnsure()};
 window.wqLh=function(v){cfg.lh=v;sv(K.lh,v);if(ov)ov.setAttribute('data-lh',v);stRender()};
@@ -21394,7 +21459,7 @@ if(window.DK_MENU)window.DK_MENU.push({k:'psa',t:'Puasa',i:'<svg viewBox="0 0 24
 .nt-vm button{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border-radius:12px;text-align:left;color:inherit;background:none;border:0}.nt-vm button.on{background:rgba(148,163,184,.18)}
 .nt-vm b{display:block;font-size:13.5px}.nt-vm small{display:block;font-size:11px;opacity:.65}.nt-vi{width:34px;height:34px;border-radius:10px;background:rgba(148,163,184,.16);display:flex;align-items:center;justify-content:center;flex:none}.nt-vm button.on .nt-vi{background:var(--theme-accent,#5F8D6B);color:#fff}.nt-vi svg{width:18px;height:18px}
 .nt-list.m-r .nt-item{display:flex;align-items:center;gap:10px;padding:11px 14px}.nt-list.m-r .nt-item>*:not(.nt-dt):not(b){display:none}.nt-list.m-r .nt-item b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nt-list.m-r .nt-dt{order:2;margin:0;flex:none;font-size:10.5px}
-.nt-list.m-f .nt-item{position:relative;padding-right:44px}.nt-list.m-f .nt-item:not(.open)>*:not(.nt-dt):not(b):not(.nt-fx){display:none}.nt-list.m-f .nt-dt{margin-bottom:4px}.nt-list.m-f .nt-item b{display:block}
+.nt-list.m-f .nt-item{position:relative;padding-right:44px}.nt-list.m-f .nt-item:not(.open)>*:not(.nt-dt):not(b):not(.nt-fx){display:none}.nt-list.m-f .nt-item.open p{display:block!important;-webkit-line-clamp:unset!important;max-height:10.5em!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:4px}.nt-list.m-f .nt-dt{margin-bottom:4px}.nt-list.m-f .nt-item b{display:block}
 .nt-fx{position:absolute;right:8px;top:50%;margin-top:-16px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(148,163,184,.16)!important}.nt-fx svg{width:18px;height:18px;transition:transform .2s}.nt-item.open .nt-fx svg{transform:rotate(180deg)}.nt-list.m-f .nt-item.open .nt-fx{top:20px;margin-top:0}
 .nt-grid{column-count:2;column-gap:10px}
 .nt-list.l .nt-grid{column-count:1}
@@ -22910,6 +22975,7 @@ html[data-sh-open] #gs-bg-glow,html[data-sh-open] #gs-bg-tint{z-index:9001!impor
 #sh-loc{flex:1;min-width:0;display:flex;align-items:center;gap:6px;height:44px;padding:0 6px;font-size:17px;font-weight:800}
 #sh-loc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #sh-loc svg,.sh-ib svg{width:20px;height:20px;flex:none;opacity:.7}
+#sh-root #sh-top .sh-ib.m3-floating-pill{background:color-mix(in srgb,var(--theme-surface,#fff) 45%,transparent);border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .sh-ib{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
 .sh-ib:active{background:var(--theme-surface-2,#F1F5F9)}
 #sh-body{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:0}
@@ -23001,7 +23067,9 @@ html[data-sh-open] #gs-bg-glow,html[data-sh-open] #gs-bg-tint{z-index:9001!impor
 .sh-ck{width:30px;height:30px;padding:0;border-radius:50%;border:2px solid var(--fc);background:transparent;flex:none;display:flex;align-items:center;justify-content:center;color:transparent;transition:background-color .2s ease,transform .15s ease}
 .sh-ck:active{transform:scale(.92)}
 .sh-ck.on{background:var(--fc);color:#2E3A33}
-.sh-info{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-left:6px;border-radius:50%;opacity:.7;vertical-align:middle;-webkit-tap-highlight-color:transparent}.sh-info:active{opacity:1;transform:scale(.9)}
+.sh-el{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;font-variant-numeric:tabular-nums;color:var(--theme-muted,#64748B)}.sh-eb{display:inline-flex;align-items:center;gap:4px;padding:2px 0;border-radius:8px;color:inherit;opacity:1;font-size:inherit;text-align:left;-webkit-tap-highlight-color:transparent}.sh-eb:active{opacity:1;transform:scale(.94)}
+.sh-hq{display:inline-block;margin-left:8px;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--theme-muted,#64748B);vertical-align:middle}
+.sh-info{cursor:pointer;text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);text-underline-offset:3px;-webkit-tap-highlight-color:transparent}.sh-info:active{opacity:.7}
 .sh-ckc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.sh-ckb{padding:8px 18px!important;min-height:34px;line-height:1.2;white-space:nowrap;border-radius:999px;border:1px solid rgba(148,163,184,.45)!important;background:rgba(148,163,184,.1)!important;font-size:12px;font-weight:700}.sh-ckb.on{background:var(--theme-accent,#5F8D6B)!important;border-color:var(--theme-accent,#5F8D6B)!important;color:#fff}
 .sh-gl{cursor:pointer}
 .sh-dr{display:flex;margin:-2px 0 14px}
@@ -23606,6 +23674,22 @@ function dial(now,L,st){
   ['subuh','terbit','zuhur','ashar','maghrib','isya'].forEach(function(k){p=ps(hr(T[k]));s+=dot(p[0],p[1],k==='terbit'?3:3.8)});
   p=ps(h);return s+mk(p[0],p[1])+'</svg>';
  }
+ if(st==='fase'){
+  var fk=['subuh','terbit','zuhur','ashar','maghrib','isya'],fb=fk.map(function(k){return hr(T[k])}),fj,fa,fz,fon,fcol=AC,FC=['#9A8CC2','#E4B95A','#DF9F4E','#D5806F','#BE7E9C','#5F6E8E'];
+  for(fj=0;fj<6;fj++){fa=fb[fj];fz=fb[(fj+1)%6];fon=fz>fa?(h>=fa&&h<fz):(h>=fa||h<fz);if(fon)fcol=FC[fj];
+   s+=arc(ang(fa)+2.5,ang(fz)-2.5,FC[fj],fon?.95:.4,'butt',fon?12:8)}
+  fb.forEach(function(x){p=pt(ang(x),62);s+=dot(p[0],p[1],3)});
+  p=pt(ang(h),62);s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="7" style="fill:'+fcol+';stroke:'+BG+';stroke-width:2.5"/>';
+  return s+moonSvg(now,L.lat)+'</svg>';
+ }
+ if(st==='rentang'){
+  var rv=prevP(now),rn=nextP(now);
+  s+='<circle cx="80" cy="80" r="62" fill="none" stroke="currentColor" stroke-width="12" opacity=".1"/>';
+  if(rv&&rn){s+=arc(ang(h),ang(hr(rn.t)),'#E0B15C',.5,'round',12)+arc(ang(hr(rv)),ang(h),'#6FA58F',.95,'round',12)}
+  ['subuh','zuhur','ashar','maghrib','isya'].forEach(function(k){p=pt(ang(hr(T[k])),62);s+=T[k]<=now?'<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.8" style="fill:#6FA58F;stroke:'+BG+';stroke-width:1.5"/>':dot(p[0],p[1],3.4)});
+  p=pt(ang(h),62);s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="6.5" style="fill:'+AC+';stroke:'+BG+';stroke-width:2.5"/>';
+  return s+(day?sunG(80,80,9):mn(80,80,.6))+'</svg>';
+ }
  if(st==='minimal'){
   s+='<circle cx="80" cy="80" r="62" fill="none" stroke="currentColor" stroke-width="3" opacity=".15"/>';
   var pv0=prevP(now);if(pv0)s+=arc(ang(hr(pv0)),ang(h),AC,.9,'round',3);
@@ -23625,13 +23709,25 @@ function dial(now,L,st){
  return s+'</svg>';
 }
 function cdText(ms){
- var t=Math.max(1,Math.ceil(ms/1000)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),sc=t%60;
- return (h?h+' jam ':'')+((h||m)?m+' menit ':'')+sc+' detik lagi';
+ var t=Math.max(1,Math.ceil(ms/60000)),h=Math.floor(t/60),m=t%60;
+ return (h?h+' jam ':'')+((m||!h)?m+' menit ':'')+'lagi';
 }
+var ELH=0;try{ELH=localStorage.getItem('sholat_el_v1')==='1'}catch(e){}
+function elP(now){var L=load(),ks=['isya','maghrib','ashar','zuhur','subuh'],nm=['Isya','Maghrib','Ashar','','Subuh'],en=['','isya','maghrib','ashar','terbit'],d,i,dd,T,e;
+ for(d=0;d>-2;d--){dd=new Date(now.getFullYear(),now.getMonth(),now.getDate()+d);T=sholatTimes(dd,L);for(i=0;i<5;i++)if(T[ks[i]]&&T[ks[i]]<=now){
+  e=i===0?sholatTimes(new Date(dd.getFullYear(),dd.getMonth(),dd.getDate()+1),L).subuh:T[en[i]];
+  return {n:i===3?(shJ(dd)?'Jumat':'Dzuhur'):nm[i],t:T[ks[i]],e:e}}}
+ return null}
+function elInfo(now){var p=elP(now);if(!p)return {txt:'',col:''};var t=Math.max(0,Math.floor((now-p.t)/60000)),h=Math.floor(t/60),m=t%60,x=p.n+' sudah lewat '+(h?h+' jam ':'')+((h&&m)||!h?(m?m+' menit':'kurang dari 1 menit'):'').trim(),col='';
+ return {txt:x,col:col}}
+function elHtml(now){var a='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
+ if(ELH)return '<div class="sh-el"><button type="button" class="sh-eb" data-el="1" aria-label="Tampilkan waktu terlewat" style="opacity:.7"><span>Tampilkan waktu terlewat</span></button></div>';
+ var q=elInfo(now);return '<div class="sh-el"><button type="button" class="sh-eb" data-el="1" aria-label="Sembunyikan waktu terlewat"'+(q.col?' style="color:'+q.col+'"':'')+'><span class="sh-ev">'+q.txt+'</span></button></div>'}
 function cdTick(){
  var el=root&&root.querySelector('.sh-hc');if(!el)return;
  var now=new Date(),np=nextP(now);
  var nt=root.querySelector('.sh-nt');if(nt)nt.textContent=sholatConv(now,CK,load(),true);
+ var ev=root.querySelector('.sh-ev');if(ev){var q=elInfo(now);ev.textContent=q.txt;ev.parentNode.style.color=q.col}
  if(!np)return;
  if(np.t-now<=0){hdr();return}
  el.textContent=cdText(np.t-now);
@@ -23642,9 +23738,9 @@ function hdr(){
  var cd=cdText(np.t-now);
  var nz=new Date(now.getFullYear(),now.getMonth(),now.getDate(),now.getHours(),now.getMinutes());
  var dots='';for(var i=0;i<4;i++)dots+='<i'+(i===CK?' class="on"':'')+'></i>';
- el.innerHTML='<div id="sh-hd" class="sh-hd'+(anim?' '+anim:'')+'"><div class="sh-hl"><div class="sh-hn"><span class="sh-hk">WAKTU BERIKUTNYA</span><span>'+np.n.toUpperCase()+'</span></div>'
- +'<div class="sh-ht">'+shPd(sholatConv(np.t,CK,L))+'</div><div class="sh-hc">'+cd+'</div>'
- +'<div class="sh-hs"><span class="sh-nw">'+(CK?SN[CK]:zn(tz))+' \u00B7 sekarang <span class="sh-nt">'+sholatConv(now,CK,L,true)+'</span></span><button type="button" class="sh-info" data-info="1" aria-label="Apa itu sistem jam ini?"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><path d="M12 7.5h.01"/></svg></button></div></div>'+(C.showDial?'<div class="sh-hr">'+dial(now,L)+'</div>':'')+'<span class="sh-dots'+(dotsOn?' on':'')+'">'+dots+'</span></div>';
+ el.innerHTML='<div id="sh-hd" class="sh-hd'+(anim?' '+anim:'')+'"><div class="sh-hl"><div class="sh-hn"><span class="sh-hk">WAKTU BERIKUTNYA</span><span>'+(function(n){var m=n.match(/^(.*?)\s*\((.*)\)$/);return m?m[1].toUpperCase()+'<small class="sh-hq">'+m[2]+'</small>':n.toUpperCase()})(np.n)+'</span></div>'
+ +'<div class="sh-ht">'+shPd(sholatConv(np.t,CK,L))+'</div><div class="sh-hc">'+cd+'</div>'+elHtml(now)
+ +'<div class="sh-hs"><span class="sh-nw sh-info" data-info="1" role="button" tabindex="0" aria-label="Apa itu sistem jam ini?">'+(CK?SN[CK]:zn(tz))+' \u00B7 sekarang <span class="sh-nt">'+sholatConv(now,CK,L,true)+'</span></span></div></div>'+(C.showDial?'<div class="sh-hr">'+dial(now,L)+'</div>':'')+'<span class="sh-dots'+(dotsOn?' on':'')+'">'+dots+'</span></div>';
  anim='';
 }
 var dotsOn=false,dotsT=0;
@@ -23666,7 +23762,7 @@ function bindSwipe(){
  b.addEventListener('touchstart',function(e){ok=!!(e.target.closest&&e.target.closest('#sh-hd'));moved=false;if(!ok)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
  b.addEventListener('touchend',function(e){if(!ok)return;ok=false;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
   if(Math.abs(dx)>=40&&Math.abs(dx)>=Math.abs(dy)*1.3){moved=true;goClock(dx<0?1:-1)}},{passive:true});
- b.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.sh-info')){e.stopPropagation();shClkPop();return}if(moved){moved=false;return}if(e.target.closest&&e.target.closest('#sh-hd'))goClock(1)});
+ b.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.sh-eb')){e.stopPropagation();ELH=!ELH;try{localStorage.setItem('sholat_el_v1',ELH?'1':'0')}catch(er){}hdr();return}if(e.target.closest&&e.target.closest('.sh-info')){e.stopPropagation();shClkPop();return}if(moved){moved=false;return}if(e.target.closest&&e.target.closest('#sh-hd'))goClock(1)});
 }
 var day=new Date();
 var NM=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],BL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
@@ -24362,7 +24458,7 @@ function drawCfg(){
    SHN=SH1.concat(SH2).filter(function(x){return C.show[x[0]]}).length,SHL='<div class="text-[11px] font-extrabold text-slate-700 pt-1">';
   h+=shCD('show',shIC.eye,'Yang Ditampilkan','Sembunyikan baris waktu, kartu, dan tombol yang tidak dipakai',SHN+' dari '+(SH1.length+SH2.length)+' aktif','<div>'+SHL+'Baris waktu</div>'+SH1.map(function(x){return TG(x[1],'','show.'+x[0])}).join('')+SHL+'Kartu dan tombol</div>'+SH2.map(function(x){return TG(x[1],x[2],'show.'+x[0])}).join('')+'</div>');
   h+=shGH('Bagian Atas','Lingkaran, model, dan ukuran teks');
-  var A2=shAC(),dmH='',DM=[['klasik','Klasik','Cincin waktu, penanda titik, fase bulan'],['matahari','Matahari','Penanda berupa matahari saat siang'],['lintasan','Siang & Malam','Lintasan matahari dan bulan'],['minimal','Minimalis','Cincin tipis, ikon siang/malam']],dsel=C.dialStyle||'klasik';
+  var A2=shAC(),dmH='',DM=[['klasik','Klasik','Cincin waktu, penanda titik, fase bulan'],['matahari','Matahari','Penanda berupa matahari saat siang'],['lintasan','Siang & Malam','Lintasan matahari dan bulan'],['minimal','Minimalis','Cincin tipis, ikon siang/malam'],['fase','Fase Waktu','Cincin terbagi per fase: fajar, pagi, siang, sore, senja, malam'],['rentang','Rentang Waktu','Kemajuan dari sholat terakhir menuju waktu berikutnya']],dsel=C.dialStyle||'klasik';
   if(C.showDial){var nw=new Date(),LL=null;try{LL=load()}catch(e){}
    dmH='<div class="text-[11px] font-extrabold text-slate-700 pt-1">Model lingkaran</div><div class="grid grid-cols-2 gap-2">'+DM.map(function(x){var on=x[0]===dsel,pv='';try{pv=dial(nw,LL,x[0])}catch(e){}
     return '<button type="button" data-p="dialStyle" data-v="'+x[0]+'" aria-pressed="'+on+'" style="border:2px solid '+(on?A2.a:'transparent')+'" class="p-1.5 rounded-2xl text-left transition bg-slate-50'+(on?' shadow-xs':'')+'"><div class="sh-hr" style="width:92px;height:92px;margin:0 auto">'+pv+'</div><div class="text-[11px] font-extrabold mt-1.5 px-1 leading-tight '+(on?'text-slate-900':'text-slate-600')+'">'+x[1]+'</div><div class="text-[10px] text-slate-500 px-1 leading-snug">'+x[2]+'</div></button>'}).join('')+'</div>'}
@@ -24436,7 +24532,8 @@ if(window.DK_MENU)DK_MENU.push({k:'sholat',t:'Sholat',i:IC('<path d="M4 21v-7a8 
 .sh-pd{font-size:.4em;font-weight:700;letter-spacing:0;opacity:.7;margin-left:.3em;white-space:nowrap;font-variant-numeric:normal}
 .sh-ht{white-space:nowrap}
 .sh-hc{white-space:nowrap;font-size:12px;padding:6px 12px}
-.sh-hs{font-size:11.5px}
+.sh-hs,.sh-el{font-size:11.5px}
+#sh-root[data-shl="zen"] .sh-el,#sh-root[data-hs="besar"]:not([data-shl="zen"]) .sh-el{justify-content:center}
 .sh-r{font-size:14.5px;gap:12px}
 .sh-r>span{min-width:0}
 .sh-r b{flex:none;white-space:nowrap}
