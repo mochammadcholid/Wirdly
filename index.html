@@ -1412,6 +1412,25 @@ html body #mt-main-viewport[data-catc] .mt-app-subcard {
 
     /* Ikon tab dock aktif: garis -> isi lembut (seperti tab app bawaan) */
     #m3BottomFloatingToolbar [data-dk-tab][data-on="1"] svg { fill: currentColor; fill-opacity: .26; }
+    /* Pengaturan umum > Animasi Ikon: Mati */
+    html.no-ia svg:not(#_):not(#_),
+    html.no-ia svg path:not(#_):not(#_),
+    html.no-ia [data-mt-pack-icon]:not(#_):not(#_),
+    html.no-ia [data-dk-tab] > span:first-child:not(#_):not(#_),
+    html.no-ia #globalBtnStudioSettings svg:not(#_):not(#_),
+    html.no-ia #globalTabIconMenu:not(#_):not(#_),
+    html.no-ia .dkm-ic:not(#_):not(#_),
+    html.no-ia .dkm-ic svg:not(#_):not(#_),
+    html.no-ia #sh-root .sh-ck:not(#_):not(#_),
+    html.no-ia #sh-root .sh-dk span:not(#_):not(#_),
+    html.no-ia .cal-btn > *:not(#_):not(#_),
+    html.no-ia .cal-ic > *:not(#_):not(#_),
+    html.no-ia .cal-dk > *:not(#_):not(#_),
+    html.no-ia #cal-chv:not(#_):not(#_),
+    html.no-ia #sh-qb-btn svg:not(#_):not(#_),
+    html.no-ia #sh-cal svg:not(#_):not(#_),
+    html.no-ia #sh-prog svg:not(#_):not(#_) { animation: none !important; transition: none !important; will-change: auto !important; }
+    html.no-ia [data-dk-tab]:active > span:first-child:not(#_):not(#_), html.no-ia .dkm-grid button:active .dkm-ic:not(#_):not(#_), html.no-ia button:active svg:not(#_):not(#_) { transform: none !important; }
     /* Animasi ikon menu: menekan lalu membal */
     [data-dk-tab] > span:first-child, #globalBtnStudioSettings svg { transition: transform .22s cubic-bezier(.3,1.6,.5,1); }
     [data-dk-tab]:active > span:first-child { transform: scale(.78); }
@@ -6559,7 +6578,17 @@ html[data-ic-pack="gradient_aura"] :is(#wq,[id^="wq-"],#cal-modal,[id^="cal-"],[
                   class="gs-pill ${active ? 'gs-pill-active' : ''} ${full ? 'col-span-2' : ''}">${o.label}</button>`;
               const curS = gs.bgAnim || 'none';
               const curC = gs.bgAnimColor || 'colorful';
+              const iaOff = !!gs.iconAnimOff;
               return `
+                <div>
+                  <div class="font-extrabold text-slate-900">Animasi Ikon</div>
+                  <div class="text-[10px] text-slate-500">Matikan semua animasi ikon (membal, muncul, melayang)</div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" onclick="gsSetIconAnim(false)" aria-pressed="${!iaOff}" class="gs-pill ${!iaOff ? 'gs-pill-active' : ''}">Hidup</button>
+                  <button type="button" onclick="gsSetIconAnim(true)" aria-pressed="${iaOff}" class="gs-pill ${iaOff ? 'gs-pill-active' : ''}">Mati</button>
+                </div>
+                <div class="pt-3 border-t border-slate-100"></div>
                 <div>
                   <div class="font-extrabold text-slate-900">Gaya Animasi Latar</div>
                   <div class="text-[10px] text-slate-500">Animasi lembut di latar belakang aplikasi</div>
@@ -7399,6 +7428,7 @@ html[data-ic-pack="gradient_aura"] :is(#wq,[id^="wq-"],#cal-modal,[id^="cal-"],[
 
     function bgAnimApply() {
       const gs = globalStudio || {};
+      try { document.documentElement.classList.toggle('no-ia', !!gs.iconAnimOff); } catch (e) {}
       const style = gs.bgAnim || 'none';
       const color = gs.bgAnimColor || 'colorful';
       let extra = '';
@@ -7424,6 +7454,13 @@ html[data-ic-pack="gradient_aura"] :is(#wq,[id^="wq-"],#cal-modal,[id^="cal-"],[
         layer.innerHTML = bgaBuild(style, color);
         layer.style.display = style === 'none' ? 'none' : '';
       });
+    }
+
+    function gsSetIconAnim(off) {
+      globalStudio.iconAnimOff = !!off;
+      saveGlobalStudio();
+      bgAnimApply();
+      renderGlobalStudioBody();
     }
 
     function gsSetBgAnim(id) {
@@ -23902,21 +23939,21 @@ function fzBody(w,now,isT,f){
  +'<div class="sh-fl">'+w.ph.map(function(p){return '<div'+(FPOP[p.c]?' class="sh-fk" data-fp="'+p.c+'" data-pk="'+w.k+'" data-pn="'+w.n+'"':'')+' style="--fc:'+FC[p.c]+'"><s style="background:'+FC[p.c]+'"></s><span>'+FNM[p.c]+'<small>'+fzDur(p.b-p.a)+'</small></span><em>'+shPd(f(p.a)+' \u2013 '+f(p.b))+'</em></div>'}).join('')+'</div>'
 }
 var GL={'Imsak':'Waktu berhenti makan sahur sebagai kehati-hatian, sebelum Subuh masuk. Lamanya di aplikasi ini mengikuti pengaturan menit imsak. Imsak bukan batas akhir sahur, batasnya adalah masuknya Subuh.',
-'Subuh':'Waktu sholat Subuh, mulai terbitnya fajar shadiq (cahaya putih melintang di ufuk timur) sampai \n\nSholat sunnah: qabliyah Subuh 2 rakaat (paling muakkad), dikerjakan ringan dengan bacaan pendek. Setelah Subuh tidak ada sholat sunnah tanpa sebab sampai matahari naik.',
+'Subuh':'Waktu sholat Subuh, mulai terbitnya fajar shadiq (cahaya putih melintang di ufuk timur) sampai matahari terbit. Awalnya dihitung dari sudut matahari di bawah ufuk menurut metode yang kamu pilih.\n\nSholat sunnah: qabliyah Subuh 2 rakaat (paling muakkad), dikerjakan ringan dengan bacaan pendek. Setelah Subuh tidak ada sholat sunnah tanpa sebab sampai matahari naik.',
 'Terbit':'Saat tepi atas matahari muncul di ufuk. Waktu Subuh berakhir di sini. Setelah terbit ada waktu terlarang untuk sholat sampai matahari naik setinggi tombak.',
-'Ishraq':'Awal waktu sholat sunnah setelah matahari naik setinggi sekitar satu tombak, yaitu beberapa menit setelah terbit, saat waktu terlarang berakhir. \n\nSholat sunnah: Ishraq 2 rakaat. Bagi yang duduk berdzikir di tempat sholat Subuh sampai Ishraq, pahalanya seperti haji dan umrah yang sempurna (HR. Tirmidzi).',
-'Dhuha':'Waktu sholat sunnah Dhuha, mulai matahari naik sampai \n\nSholat sunnah: Dhuha, minimal 2 rakaat, umumnya 4 sampai 8 rakaat (maksimal 12 menurut sebagian ulama), salam tiap 2 rakaat. Paling utama saat matahari sudah agak tinggi dan terik.',
-'Dzuhur':'Waktu sholat Dzuhur, mulai matahari tergelincir ke barat (zawal) sampai bayangan benda sama dengan panjangnya (masuk Ashar). \n\nSholat rawatib: 2 rakaat sebelum dan 2 rakaat sesudah Dzuhur (muakkad). Boleh ditambah 2 rakaat lagi sebelum dan sesudahnya (ghairu muakkad).',
-'Jumat':'Pada hari Jumat, sholat Jumat dikerjakan menggantikan Dzuhur bagi yang wajib, mulai matahari tergelincir. \n\nSholat sunnah: qabliyah Jumat (sebelum khutbah, tanpa batas rakaat) dan ba\u2019diyah Jumat 2 rakaat, atau 4 rakaat menurut sebagian ulama.',
-'Ashar':'Waktu sholat Ashar, mulai bayangan benda sama panjang dengan bendanya (Syafi\u2019i, Maliki, Hambali) atau dua kali panjang (Hanafi), sampai matahari terbenam. \n\nSholat sunnah: qabliyah Ashar 4 rakaat (ghairu muakkad), salam tiap 2 rakaat. Setelah Ashar tidak ada rawatib, dan sholat sunnah tanpa sebab dimakruhkan sampai Maghrib.',
-'Maghrib':'Waktu sholat Maghrib, mulai matahari terbenam sempurna sampai hilangnya mega merah di barat. Waktunya relatif singkat, \n\nSholat sunnah: ba\u2019diyah Maghrib 2 rakaat (muakkad), boleh didahului qabliyah singkat 2 rakaat. Setelahnya bisa dilanjut sholat Awwabin 4 sampai 6 rakaat.',
-'Isya':'Waktu sholat Isya, mulai hilangnya mega merah di barat sampai Subuh. Awalnya dihitung dari sudut matahari di bawah ufuk menurut metode yang kamu pilih. \n\nSholat sunnah: ba\u2019diyah Isya 2 rakaat (muakkad), qabliyah 2 rakaat (ghairu muakkad). Setelahnya dianjurkan Witir (1 sampai 11 rakaat, paling ringkas 1 rakaat) jika belum akan tahajud.',
+'Ishraq':'Awal waktu sholat sunnah setelah matahari naik setinggi sekitar satu tombak, yaitu beberapa menit setelah terbit, saat waktu terlarang berakhir. Dikerjakan setelah dzikir di tempat sholat Subuh.\n\nSholat sunnah: Ishraq 2 rakaat. Bagi yang duduk berdzikir di tempat sholat Subuh sampai Ishraq, pahalanya seperti haji dan umrah yang sempurna (HR. Tirmidzi).',
+'Dhuha':'Waktu sholat sunnah Dhuha, mulai matahari naik sampai menjelang Dzuhur. Waktu akhirnya berhenti beberapa menit sebelum istiwa\u2019 (matahari tepat di tengah).\n\nSholat sunnah: Dhuha, minimal 2 rakaat, umumnya 4 sampai 8 rakaat (maksimal 12 menurut sebagian ulama), salam tiap 2 rakaat. Paling utama saat matahari sudah agak tinggi dan terik.',
+'Dzuhur':'Waktu sholat Dzuhur, mulai matahari tergelincir ke barat (zawal) sampai bayangan benda sama dengan panjangnya (masuk Ashar). Aplikasi menambahkan sedikit ihtiyath sebagai kehati-hatian.\n\nSholat rawatib: 2 rakaat sebelum dan 2 rakaat sesudah Dzuhur (muakkad). Boleh ditambah 2 rakaat lagi sebelum dan sesudahnya (ghairu muakkad).',
+'Jumat':'Pada hari Jumat, sholat Jumat dikerjakan menggantikan Dzuhur bagi yang wajib, mulai matahari tergelincir. Waktunya sama dengan Dzuhur.\n\nSholat sunnah: qabliyah Jumat (sebelum khutbah, tanpa batas rakaat) dan ba\u2019diyah Jumat 2 rakaat, atau 4 rakaat menurut sebagian ulama.',
+'Ashar':'Waktu sholat Ashar, mulai bayangan benda sama panjang dengan bendanya (Syafi\u2019i, Maliki, Hambali) atau dua kali panjang (Hanafi), sampai matahari terbenam. Pilihan mazhab ada di Pengaturan.\n\nSholat sunnah: qabliyah Ashar 4 rakaat (ghairu muakkad), salam tiap 2 rakaat. Setelah Ashar tidak ada rawatib, dan sholat sunnah tanpa sebab dimakruhkan sampai Maghrib.',
+'Maghrib':'Waktu sholat Maghrib, mulai matahari terbenam sempurna sampai hilangnya mega merah di barat. Waktunya relatif singkat, jadi dianjurkan disegerakan.\n\nSholat sunnah: ba\u2019diyah Maghrib 2 rakaat (muakkad), boleh didahului qabliyah singkat 2 rakaat. Setelahnya bisa dilanjut sholat Awwabin 4 sampai 6 rakaat.',
+'Isya':'Waktu sholat Isya, mulai hilangnya mega merah di barat sampai Subuh. Awalnya dihitung dari sudut matahari di bawah ufuk menurut metode yang kamu pilih. Waktu utamanya sampai sepertiga atau tengah malam.\n\nSholat sunnah: ba\u2019diyah Isya 2 rakaat (muakkad), qabliyah 2 rakaat (ghairu muakkad). Setelahnya dianjurkan Witir (1 sampai 11 rakaat, paling ringkas 1 rakaat) jika belum akan tahajud.',
 'Matahari terbit':'Sholat dilarang saat matahari terbit sampai naik setinggi sekitar satu tombak (beberapa menit). Setelah itu masuk waktu Ishraq dan Dhuha. Lamanya mengikuti pengaturan menit tombak.',
 'Matahari istiwa\u2019':'Sholat sunnah dilarang sesaat ketika matahari tepat di tengah langit, sampai tergelincir (masuk Dzuhur). Pada hari Jumat sebagian ulama membolehkannya. Lamanya mengikuti pengaturan menit istiwa\u2019.',
 'Matahari menguning':'Sholat sunnah dilarang saat matahari menguning menjelang terbenam sampai Maghrib masuk. Sholat Ashar yang belum dikerjakan tetap boleh dikerjakan di waktu ini.',
 'Ihtiyath':'Tambahan beberapa menit pada jadwal sebagai kehati-hatian, supaya sholat tidak dikerjakan sebelum waktunya karena pembulatan menit atau selisih perhitungan. Lamanya bisa diubah di Pengaturan.',
-'Tengah malam':'Titik tengah antara matahari terbenam (Maghrib) dan Subuh. Waktu ikhtiyar sholat Isya \n\nSetelah titik ini sampai Subuh adalah waktu Witir dan Tahajud. Bagi yang tidur dulu, sholat malam lebih utama dikerjakan di sepertiga malam akhir.',
-'Qiyam (\u2153 malam akhir)':'Awal sepertiga malam terakhir, waktu yang utama untuk sholat tahajud, berdoa, dan istighfar. Dihitung dari Maghrib sampai Subuh dibagi tiga, \n\nSholat sunnah: Tahajud (setelah tidur), minimal 2 rakaat, umumnya 8 rakaat salam tiap 2 rakaat, ditutup Witir 1 sampai 3 rakaat. Boleh juga Hajat dan Taubat. Nabi tidak menambah lebih dari 11 rakaat.'};
+'Tengah malam':'Titik tengah antara matahari terbenam (Maghrib) dan Subuh. Waktu ikhtiyar sholat Isya berakhir di sini menurut sebagian ulama.\n\nSetelah titik ini sampai Subuh adalah waktu Witir dan Tahajud. Bagi yang tidur dulu, sholat malam lebih utama dikerjakan di sepertiga malam akhir.',
+'Qiyam (\u2153 malam akhir)':'Awal sepertiga malam terakhir, waktu yang utama untuk sholat tahajud, berdoa, dan istighfar. Dihitung dari Maghrib sampai Subuh dibagi tiga, diambil bagian akhirnya.\n\nSholat sunnah: Tahajud (setelah tidur), minimal 2 rakaat, umumnya 8 rakaat salam tiap 2 rakaat, ditutup Witir 1 sampai 3 rakaat. Boleh juga Hajat dan Taubat. Nabi tidak menambah lebih dari 11 rakaat.'};
 function shGlPop(k){var d=GL[k];if(!d)return;var old=root.querySelector('.sh-pv');if(old)old.remove();var v=document.createElement('div');v.className='sh-pv';v.innerHTML='<div class="sh-pb" style="--pc:var(--theme-accent,#5F8D6B)" role="dialog" aria-modal="true"><div class="sh-pt"><span class="sh-pd"></span><h4>'+k+'</h4><button type="button" class="sh-px" aria-label="Tutup"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="sh-pbd"><p class="sh-pi">'+d+'</p></div></div>';v.onclick=function(e){if(e.target===v||(e.target.closest&&e.target.closest('.sh-px')))v.remove()};root.appendChild(v)}
 function row(n,t,cls,k){if(k&&C.show[k]===false)return '';return '<div class="sh-r'+(cls?' '+cls:'')+'"><span'+(GL[n]?' class="sh-gl" data-gl="'+n.replace(/"/g,'')+'"':'')+'>'+n+'</span><b>'+shPd(t)+'</b></div>'}
 function render(){
