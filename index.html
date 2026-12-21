@@ -2371,6 +2371,19 @@ html[data-dock="C"] body[data-app-theme="garis"] :is(#globalBottomNavBar, #mt-hd
 body[data-app-theme="garis"] :is(#globalDockRow, #mt-hdr-row, #mt-hdr-tabs, #globalBtnStudioSettings):not(#_):not(#__) { background: transparent !important; box-shadow: none !important; }
 html[data-dock="C"] body[data-app-theme="garis"] #globalBottomNavBar:not(#_) { border-top: 1px solid var(--gr-line, var(--mt-card-border)) !important; }
 html[data-dock="C"] body[data-app-theme="garis"] #mt-hdr:not(#_) { border-bottom: 1px solid var(--gr-line, var(--mt-card-border)) !important; }
+/* Transparan: kartu status sholat cukup satu garis di luar */
+body[data-app-theme="garis"] #sh-root .sh-fs:not(#_) { background: var(--gr-fill, transparent) !important; border: 1.5px solid var(--gr-line, var(--mt-card-border)) !important; box-shadow: none !important; }
+body[data-app-theme="garis"] #sh-root .sh-fs .sh-fb:not(#_) { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+/* Transparan: Kompas kiblat, Progress sholat, Jadwal */
+body[data-app-theme="garis"] :is(#sh-qb, #sh-prog-ov, #sh-jad-ov):not(#_) { background-color: var(--theme-bg) !important; background-image: var(--bg-image) !important; }
+body[data-app-theme="garis"] #sh-qb :is(.lk-top, .qb-st):not(#_) { background: transparent !important; }
+body[data-app-theme="garis"] #sh-qb :is(.qb-pn, .qb-bt, .lk-top .qb-tabs, #qb-cal):not(#_):not(#__) { background: var(--gr-fill, transparent) !important; border: 1.5px solid var(--gr-line, var(--mt-card-border)) !important; box-shadow: none !important; }
+body[data-app-theme="garis"] #sh-qb .lk-top .qb-tab:not(#_):not(#__) { background: transparent !important; box-shadow: none !important; }
+body[data-app-theme="garis"] #sh-qb .lk-top .qb-tab.on:not(#_):not(#__) { background: var(--theme-accent, #475569) !important; color: var(--theme-accent-contrast, #fff) !important; }
+body[data-app-theme="garis"] :is(#sh-prog-ov, #sh-jad-ov) :is(.pg-card, .pg-t button:not(.on), .pg-x, .pg-nv button):not(#_) { background: var(--gr-fill, transparent) !important; border: 1.5px solid var(--gr-line, var(--mt-card-border)) !important; box-shadow: none !important; }
+/* Transparan: kapsul tanggal */
+body[data-app-theme="garis"] #sh-root .sh-dn2:not(#_) { background: var(--gr-fill, transparent) !important; border: 1.5px solid var(--gr-line, var(--mt-card-border)) !important; border-radius: 28px !important; box-shadow: none !important; padding: 8px 10px !important; }
+body[data-app-theme="garis"] #sh-root .sh-d3 .sh-hb:not(#_) { background: transparent !important; }
 </style>
 <style id="mt-wider-surface">
 /* Perlebar area konten Tilawah, Buku, Rencana (hanya sisi kiri-kanan) */
