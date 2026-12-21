@@ -23159,7 +23159,7 @@ asin=function(x){return Math.asin(x)/R},acos=function(x){return Math.acos(x)/R},
 acot=function(x){return Math.atan(1/x)/R},
 fa=function(a){a=a-360*Math.floor(a/360);return a},fh=function(h){return h-24*Math.floor(h/24)};
 var CFG=window.SHOLAT_CFG={highLat:'angle',method:'kemenag',fajr:20,isha:18,asr:1,dhuhaAlt:4.5,ihtiyath:2,imsakMin:10,tombakMin:15,istiwaMin:10,kuningMin:15,elev:0,ghuru:12,show:{imsak:true,terbit:true,ishraq:true,dhuha:true,tengah:true,qiyam:true,terlarang:true,fase:true,sekarang:true,catat:true,haid:true,kiblat:true,hijri:true,metode:true,panduan:true},showDial:true,fmt:24,adj:{subuh:0,zuhur:0,ashar:0,maghrib:0,isya:0}};
-CFG.dialStyle='klasik';CFG.qbStyle='klasik';CFG.layout='bento';CFG.hdrStyle='seimbang';CFG.hdrScale='normal';CFG.nowScale='normal';CFG.nowCap='tidak';window.SHOLAT_DEF=JSON.parse(JSON.stringify(CFG));
+CFG.bga=true;CFG.dialStyle='klasik';CFG.qbStyle='klasik';CFG.layout='bento';CFG.hdrStyle='seimbang';CFG.hdrScale='normal';CFG.nowScale='normal';CFG.nowCap='tidak';window.SHOLAT_DEF=JSON.parse(JSON.stringify(CFG));
 function julian(y,m,d){if(m<=2){y-=1;m+=12}var A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
 function sunPos(jd){var D=jd-2451545,g=fa(357.529+0.98560028*D),q=fa(280.459+0.98564736*D),L=fa(q+1.915*sin(g)+0.020*sin(2*g)),e=23.439-0.00000036*D,RA=fh(atan2(cos(e)*sin(L),cos(L))/15);return{decl:asin(sin(e)*sin(L)),eqt:q/15-RA}}
 function solve(y,m,d,lat,lon,tz){
@@ -23243,6 +23243,7 @@ window.sholatConv=function(dt,sys,loc,withSec){
 #sh-root{position:fixed;inset:0;z-index:9000;display:none;flex-direction:column;background:var(--theme-bg,#F5F7F9);color:var(--theme-text,#1E293B);font-family:inherit;overscroll-behavior:contain}
 #sh-root.on{display:flex}
 #sh-root>.bga-layer{z-index:-1}
+#sh-root[data-bga="0"]>.bga-layer{display:none!important}
 /* Font mengikuti Jenis Huruf aplikasi; kunang-kunang & warna latar tampil di atas halaman sholat */
 #sh-root,#sh-root *,#sh-set,#sh-set *,#sh-sheet,#sh-sheet *{font-family:inherit}
 html[data-sh-open] #gs-bg-glow,html[data-sh-open] #gs-bg-tint{z-index:9001!important}
@@ -23284,7 +23285,7 @@ html[data-sh-open] #gs-bg-glow,html[data-sh-open] #gs-bg-tint{z-index:9001!impor
 #sh-root:is([data-shl="surface"],[data-shl="bento"]) .sh-dn{margin:0 0 12px;padding:12px 14px;background:var(--theme-surface,#fff);border:1px solid var(--theme-border,#E2E8F0);border-radius:var(--ui-card-radius,22px);box-shadow:var(--ux-sh-1,0 1px 2px rgba(15,23,42,.06))}
 #sh-root[data-shl="surface"] .sh-c{display:flex;flex-direction:column;gap:6px;padding:6px;background:var(--theme-surface-2,#F1F5F9);border:1px solid var(--theme-border,#E2E8F0);border-radius:var(--ui-card-radius,24px)}
 #sh-root[data-shl="surface"] .sh-r{padding:13px 14px;border:0;border-radius:calc(var(--ui-card-radius,24px) - 8px);background:var(--theme-surface,#fff);box-shadow:var(--ux-sh-1,0 1px 2px rgba(15,23,42,.05))}
-#sh-root[data-shl="surface"] .sh-r.s{padding:10px 14px;background:color-mix(in srgb,var(--theme-surface,#fff) 55%,transparent);box-shadow:none}
+#sh-root[data-shl="surface"] .sh-r.s{padding:10px 14px;background:var(--theme-surface,#fff);box-shadow:none}
 #sh-root[data-shl="surface"] .sh-r.nx{margin:0;padding:13px 14px;background:var(--theme-accent,#475569);color:var(--theme-accent-contrast,#fff);box-shadow:0 8px 18px -10px var(--theme-accent,#475569)}
 #sh-root[data-shl="surface"] .sh-r.x{background:color-mix(in srgb,#DC2626 7%,var(--theme-surface,#fff))}
 #sh-root:is([data-shl="surface"],[data-shl="bento"]) .sh-h{margin:20px 6px 8px}
@@ -24341,7 +24342,7 @@ var GL={'Imsak':'Waktu berhenti makan sahur sebagai kehati-hatian, sebelum Subuh
 function shGlPop(k){var d=GL[k];if(!d)return;var old=root.querySelector('.sh-pv');if(old)old.remove();var v=document.createElement('div');v.className='sh-pv';v.innerHTML='<div class="sh-pb" style="--pc:var(--theme-accent,#5F8D6B)" role="dialog" aria-modal="true"><div class="sh-pt"><span class="sh-pd"></span><h4>'+k+'</h4><button type="button" class="sh-px" aria-label="Tutup"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="sh-pbd"><p class="sh-pi">'+d+'</p></div></div>';v.onclick=function(e){if(e.target===v||(e.target.closest&&e.target.closest('.sh-px')))v.remove()};root.appendChild(v)}
 function row(n,t,cls,k){if(k&&C.show[k]===false)return '';return '<div class="sh-r'+(cls?' '+cls:'')+'"><span'+(GL[n]?' class="sh-gl" data-gl="'+n.replace(/"/g,'')+'"':'')+'>'+n+'</span><b>'+shPd(t)+'</b></div>'}
 function render(){
- root.setAttribute('data-shl',C.layout||'standar');root.setAttribute('data-hs',C.hdrStyle||'seimbang');root.setAttribute('data-ht',C.hdrScale||'normal');root.setAttribute('data-ns',C.nowScale||'normal');root.setAttribute('data-nc',C.nowCap||'tidak');
+ root.setAttribute('data-bga',C.bga===false?'0':'1');root.setAttribute('data-shl',C.layout||'standar');root.setAttribute('data-hs',C.hdrStyle||'seimbang');root.setAttribute('data-ht',C.hdrScale||'normal');root.setAttribute('data-ns',C.nowScale||'normal');root.setAttribute('data-nc',C.nowCap||'tidak');
  var b=root.querySelector('#sh-body'),L=load(),T=sholatTimes(day,L),f=function(d){if(!d||isNaN(d.getTime()))return '\u2014';return CK?sholatConv(d,CK,L):sholatFmt(d)};
  var isT=day.toDateString()===new Date().toDateString();
  var mgOn=false;try{mgOn=localStorage.getItem('wirdly_cal_magrib')==='1'}catch(e){}
@@ -24696,7 +24697,7 @@ function gps(inSheet){
  }
  tryGps(false,true);
 }
-var C=window.SHOLAT_CFG,CKEY='sholat_cfg_v1',DK=['fajr','isha','ihtiyath','ishaMin','highLat','imsakMin','dhuhaAlt','asr','adj','ghuru','method','show','showDial','dialStyle','qbStyle','layout','hdrStyle','hdrScale','nowScale','nowCap','fmt'],cs=null;
+var C=window.SHOLAT_CFG,CKEY='sholat_cfg_v1',DK=['fajr','isha','ihtiyath','ishaMin','highLat','imsakMin','dhuhaAlt','asr','adj','ghuru','method','show','showDial','bga','dialStyle','qbStyle','layout','hdrStyle','hdrScale','nowScale','nowCap','fmt'],cs=null;
 var MT={auto:['Deteksi otomatis'],kustom:['Kustom sudut'],mcw:['Komite Moonsighting Sedunia (MCW)',18,18,0,'Sebagian AS, sebagian Inggris Raya'],ummulqura:['Komite Ummul Qura, Mekkah',18.5,18,0,'Semenanjung Arab',90],mwl:['Liga Muslim Dunia (MWL)',18,17,0,'Eropa, Timur Jauh, sebagian AS, dan negara lainnya'],isna:['Masyarakat Islam Amerika Utara (ISNA)',15,15,0,'Amerika Utara (AS dan Kanada)'],mesir:['Otoritas Umum Mesir (EGAS)',19.5,17.5,0,'Afrika, Suriah, Lebanon'],karachi:['Universitas Ilmu Islam, Karachi',18,18,0,'Pakistan, Afghanistan, Bangladesh, India, sebagian Eropa'],jakim:['Departemen Pengembangan Islam Malaysia (JAKIM)',18,18,0],muis:['Dewan Majelis Ulama Singapura (MUIS)',20,18,0],kemenag:['Kementerian Agama Republik Indonesia (KEMENAG)',20,18,2],uoif:['Organisasi Islam Prancis (UOIF)',12,12,0],diyanet:['Presidensi Urusan Agama Republik Turki (Diyanet)',18,17,0]};
 function loadCfg(){try{var v=JSON.parse(localStorage.getItem(CKEY));if(v)DK.forEach(function(k){if(v[k]!==undefined)C[k]=(k==='adj'||k==='show')?Object.assign({},SHOLAT_DEF[k],v[k]):v[k]});
   if(v&&v.show&&v.show.fase===false){if(v.show.sekarang===undefined)C.show.sekarang=false;if(v.show.catat===undefined)C.show.catat=false}
@@ -24751,6 +24752,7 @@ function drawCfg(){
    dmH='<div class="text-[11px] font-extrabold text-slate-700 pt-1">Model lingkaran</div><div class="grid grid-cols-2 gap-2">'+DM.map(function(x){var on=x[0]===dsel,pv='';try{pv=dial(nw,LL,x[0])}catch(e){}
     return '<button type="button" data-p="dialStyle" data-v="'+x[0]+'" aria-pressed="'+on+'" style="border:2px solid '+(on?A2.a:'transparent')+'" class="p-1.5 rounded-2xl text-left transition bg-slate-50'+(on?' shadow-xs':'')+'"><div class="sh-hr" style="width:92px;height:92px;margin:0 auto">'+pv+'</div><div class="text-[11px] font-extrabold mt-1.5 px-1 leading-tight '+(on?'text-slate-900':'text-slate-600')+'">'+x[1]+'</div><div class="text-[10px] text-slate-500 px-1 leading-snug">'+x[2]+'</div></button>'}).join('')+'</div>'}
   h+=shCD('dial',shIC.moon,'Lingkaran Matahari &amp; Bulan','Lingkaran di bagian atas halaman sholat',C.showDial?(DM.filter(function(x){return x[0]===dsel})[0]||DM[0])[1]:'Nonaktif','<div>'+TG('Tampilkan lingkaran','Matahari dan bulan di bagian atas','showDial')+'</div>'+dmH);
+  h+=shCD('bga',shIC.moon,'Animasi Latar','Animasi latar belakang di halaman sholat',C.bga?'Aktif':'Nonaktif','<div>'+TG('Tampilkan animasi latar','Matikan agar latar halaman sholat polos','bga')+'</div>');
   var HM=[['seimbang','Seimbang','Teks di kiri, lingkaran sedang di kanan'],['besar','Lingkaran Besar','Lingkaran besar di atas, teks di tengah'],['fokus','Jam Besar','Angka jam menonjol, lingkaran kecil'],['kompak','Kompak','Ringkas, memberi ruang lebih untuk daftar'],['samping','Samping Besar','Lingkaran lebih besar, tetap di samping teks']],hc=C.hdrStyle||'seimbang',
    hA='var(--theme-accent,#475569)',hB='var(--theme-border,#CBD5E1)',
    hCi=function(n){return '<div style="flex:none;width:'+n+'px;height:'+n+'px;border-radius:50%;border:3px solid '+hA+';opacity:.85;box-sizing:border-box"></div>'},
@@ -24811,10 +24813,10 @@ if(window.DK_MENU)DK_MENU.push({k:'sholat',t:'Sholat',i:IC('<path d="M4 21v-7a8 
 #sh-root:is([data-shl="surface"],[data-shl="bento"]) .sh-dn,
 #sh-root:is([data-shl="surface"],[data-shl="bento"]) .sh-hd,
 #sh-root[data-shl="surface"] .sh-r:not(.nx):not(.s):not(.x),
-#sh-root[data-shl="bento"] .sh-r:not(.nx):not(.s):not(.x){background:color-mix(in srgb,var(--theme-surface,#fff) 68%,transparent)}
-#sh-root[data-shl="surface"] .sh-c{background:color-mix(in srgb,var(--theme-surface-2,#F1F5F9) 55%,transparent)}
-#sh-root[data-shl="bento"] .sh-r.s,
-#sh-root[data-shl="surface"] .sh-hc{background:color-mix(in srgb,var(--theme-surface-2,#F1F5F9) 60%,transparent)}
+#sh-root[data-shl="bento"] .sh-r:not(.nx):not(.s):not(.x){background:var(--theme-surface,#fff)}
+#sh-root[data-shl="surface"] .sh-c{background:var(--theme-surface-2,#F1F5F9)}
+#sh-root[data-shl="bento"] .sh-r.s{background:var(--theme-surface-2,#F1F5F9)}
+#sh-root[data-shl="surface"] .sh-hc{background:var(--theme-surface-2,#F1F5F9)}
 
 /* Format jam 12: keterangan (pagi/sore/dll) dibuat kecil agar angka tidak meluber */
 .sh-pd{font-size:.4em;font-weight:700;letter-spacing:0;opacity:.7;margin-left:.3em;white-space:nowrap;font-variant-numeric:normal}
