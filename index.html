@@ -2443,6 +2443,14 @@ body[data-app-theme="garis"] #psa-ui .us[aria-label="Pengaturan tampilan"]:not(#
 body[data-app-theme="garis"] #wt-ov.wt-sp:not(#_0):not(#_1):not(#_2):not(#_3) { background-color: var(--theme-bg) !important; background-image: var(--bg-image) !important; }
 body[data-app-theme="garis"] #wt-ov.wt-sp:not(#_0):not(#_1):not(#_2):not(#_3) .wt-stk { background: var(--bg-image) fixed, var(--theme-bg) !important; }
 body[data-app-theme="garis"] #wt-ov.wt-sp:not(#_0):not(#_1):not(#_2):not(#_3) :is(.wt-sgi, .wt-sgx, .wt-pl) { background: var(--gr-fill, transparent) !important; border: 1.5px solid var(--gr-line, var(--mt-card-border)) !important; box-shadow: none !important; }
+body[data-app-theme="garis"] #nt-root .nt-ds:not(#_):not(#__):not(#___){background:rgba(15,23,42,.2)!important}
+body[data-app-theme="garis"] #nt-root :is(.nt-ds>div, .nt-mn, .nt-lbp, .nt-bgp, .nt-cp, .nt-sel):not(#_):not(#__):not(#___){--pa:65%;background:color-mix(in srgb,var(--mt-card-bg,#fff) var(--pa),transparent)!important;border:1.5px solid var(--gr-line,var(--mt-card-border))!important;-webkit-backdrop-filter:blur(20px) saturate(160%)!important;backdrop-filter:blur(20px) saturate(160%)!important}
+body[data-app-theme="garis"] #nt-root :is(.nt-ds>div, .nt-lbp):not(#_):not(#__):not(#___){--pa:80%}
+body[data-app-theme="garis"][data-garis="kaca"] #nt-root :is(.nt-ds>div, .nt-mn, .nt-lbp, .nt-bgp, .nt-cp, .nt-sel):not(#_):not(#__):not(#___):not(#____){background:color-mix(in srgb,var(--mt-card-bg,#fff) calc(var(--pa) - 20%),transparent)!important}
+body[data-app-theme="garis"] #nt-root .nt-dn input:not(#_):not(#__):not(#___){background:var(--gr-fill,transparent)!important;border:1.5px solid var(--gr-line,var(--mt-card-border))!important}
+
+body[data-app-theme="garis"] #nt-root .nt-shp:has(.nt-ph2):not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8):not(#_9){background:color-mix(in srgb,var(--mt-card-bg,#fff) 65%,transparent)!important;-webkit-backdrop-filter:blur(20px) saturate(160%)!important;backdrop-filter:blur(20px) saturate(160%)!important}
+
 </style>
 <style id="mt-wider-surface">
 /* Perlebar area konten Tilawah, Buku, Rencana (hanya sisi kiri-kanan) */
@@ -7600,7 +7608,7 @@ html[data-ic-pack="gradient_aura"] :is(#wq,[id^="wq-"],#cal-modal,[id^="cal-"],[
       }
       if (style === 'custom_sketch') extra = bgaSketchSel().join(',');
       const sig = 'v5|' + style + '|' + color + (color === 'custom' ? bgaCustomHex() : '') + '|' + (style === 'none' ? '' : bgaDirFor(style)) + '|' + extra;
-      ['#module-maktabah', '#module-tasbih', '#cal-modal .cal-panel', '#sh-root', '#wq', '#nt-root', '#psa-pg', '#wt-ov'].concat(window.wrBgaSelList ? window.wrBgaSelList() : []).forEach(sel => {
+      ['#module-maktabah', '#module-tasbih', '#cal-modal .cal-panel', '#sh-root', '#sh-qb', '#sh-prog-ov', '#wq', '#nt-root', '#psa-pg', '#wt-ov'].concat(window.wrBgaSelList ? window.wrBgaSelList() : []).forEach(sel => {
         const mod = document.querySelector(sel);
         if (!mod) return;
         let layer = mod.querySelector(':scope > .bga-layer');
@@ -22456,7 +22464,7 @@ function addDir(s){
  return s
 }
 function dirHtml(){
- if(dir)return '<div class="nt-dh"><button type="button" data-dir="" aria-label="Kembali">'+IC('<path d="m15 18-6-6 6-6"/>')+'</button>'+IC(FD)+'<b>'+esc(dir)+'</b><button type="button" class="nt-dm" data-dirm="1" aria-label="Kelola folder">'+IC(DOTS)+'</button></div>';
+ if(dir)return '<div class="nt-dh"><button type="button" data-dir="" aria-label="Kembali">'+IC('<path d="M15 5c-4 3-6 5.2-6 7s2 4 6 7"/>')+'</button>'+IC(FD)+'<b>'+esc(dir)+'</b><button type="button" class="nt-dm" data-dirm="1" aria-label="Kelola folder">'+IC(DOTS)+'</button></div>';
  return '<div class="nt-sl">Folder</div><div class="nt-dg">'+dirs().map(function(d){
   var c=list.filter(function(n){return n.f===d}).length;
   return '<button type="button" class="nt-dc" data-dir="'+esc(d)+'">'+IC(FD)+'<span><b>'+esc(d)+'</b><small>'+c+' catatan</small></span></button>'
@@ -23968,6 +23976,8 @@ button.pg-d:active{transform:scale(.92)}
 #sh-msg{margin:8px 4px 0;font-size:12px;color:var(--theme-muted,#64748B);min-height:16px}
 
 /* ===== Halaman Arah Kiblat ===== */
+#sh-prog-ov>.bga-layer{z-index:-1}#sh-prog-ov[data-bga="0"]>.bga-layer{display:none!important}#sh-prog-ov{background-image:var(--bg-image,none)!important}
+#sh-qb>.bga-layer{z-index:-1}#sh-qb[data-bga="0"]>.bga-layer{display:none!important}#sh-qb{background-image:var(--bg-image,none)!important}
 #sh-qb{position:fixed;inset:0;z-index:9200;display:none;flex-direction:column;background:var(--theme-bg,#F5F7F9);color:var(--theme-text,#1E293B);font-family:inherit;overscroll-behavior:contain}
 #sh-qb.on{display:flex;animation:shIn .25s var(--ux-ease,ease)}
 #sh-qb button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -24493,6 +24503,8 @@ function shProg(){
    draw()}});
  }
  ov.className='pg-ov';document.body.appendChild(ov);draw();
+ var bga=function(){ov.setAttribute('data-bga',(window.SHOLAT_CFG||{}).bga===false?'0':'1');if(typeof bgAnimApply==='function'&&!ov.querySelector(':scope>.bga-layer'))bgAnimApply()};
+ bga();new MutationObserver(bga).observe(ov,{childList:true});
 }
 function shScr(el){while(el&&el!==document.body){if(el.scrollHeight>el.clientHeight+2&&/(auto|scroll)/.test(getComputedStyle(el).overflowY))return el;el=el.parentElement}return null}
 var FC={utama:'#8FD3B0',ikhtiyar:'#B9A8F0',boleh:'#9DC4F2',makruh:'#F4D28A',uzur:'#F2B39C'},FT={utama:'Waktu utama ',ikhtiyar:'Waktu ikhtiyar ',boleh:'Waktu boleh ',makruh:'Waktu makruh ',uzur:'Waktu uzur '},FNM={utama:'Utama',ikhtiyar:'Ikhtiyar',boleh:'Boleh',makruh:'Makruh',uzur:'Uzur'};
@@ -24780,6 +24792,7 @@ function openQb(){
   +'<div class="cd-cd">Kalibrasikan perangkat Anda dengan menggerakkannya dalam 3 arah seperti gambar di bawah ini dan jauhkanlah dari medan magnet.<span class="cd-ph" aria-hidden="true"></span>Jika sensor akurasi masih tetap lemah, Anda salah melakukan kalibrasi atau kemungkinan ada masalah dengan sensor perangkat Anda.</div>'
   +'<button type="button" class="cd-ok" id="qb-cdok">Selesai</button></div></div>';
  qb.classList.add('on');document.documentElement.setAttribute('data-sh-lk','1');
+ qb.setAttribute('data-bga',(window.SHOLAT_CFG||{}).bga===false?'0':'1');if(typeof bgAnimApply==='function')bgAnimApply();
  if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
   DeviceOrientationEvent.requestPermission().then(function(r){if(r==='granted')qbStart();else{var m=qbEl('qb-ms');if(m)m.textContent='Izin sensor ditolak. Aktifkan izin gerak dan orientasi di pengaturan browser.'}}).catch(function(){qbStart()});
  }else qbStart();
