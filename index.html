@@ -15481,13 +15481,70 @@ html[data-ic-pack="gradient_aura"] :is(#wq,[id^="wq-"],#cal-modal,[id^="cal-"],[
       if (ord.length > cap.length) h += '<div class="cal-meta" style="padding:8px 2px">+ ' + (ord.length - cap.length) + ' hasil lain. Persempit kata kunci.</div>';
       return h;
     }
+    var nH = '', nD = '', sA = '', sB = '';
+    var wB = '';
+    function wlHtml() {
+      var a = wB.split('-').map(Number), n = new Date();
+      if (!wB || a[0] < 1900) return '';
+      var t = new Date(a[0], a[1] - 1, a[2], 12);
+      if (isoD(t) > isoD(n)) return '';
+      var p = P[pi(a[0], a[1] - 1, a[2])];
+      var mo = (n.getFullYear() - a[0]) * 12 + n.getMonth() - (a[1] - 1);
+      var last = new Date(n.getFullYear(), n.getMonth() + 1, 0).getDate(), ulang = Math.min(a[2], last);
+      if (n.getDate() < ulang) mo--;
+      var rows = [['Weton', t.toLocaleDateString('id-ID', { weekday: 'long' }) + ' ' + p], ['Usia Masehi', Math.floor(mo / 12) + ' tahun ' + mo % 12 + ' bulan']];
+      var h0 = hnum(a[0], a[1] - 1, a[2]), h1 = hnum(n.getFullYear(), n.getMonth(), n.getDate());
+      if (h0 && h1) {
+        var hm = (h1.y - h0.y) * 12 + h1.m - h0.m;
+        if (h1.d < h0.d) hm--;
+        rows.push(['Usia Hijriah', Math.floor(hm / 12) + ' tahun ' + hm % 12 + ' bulan']);
+      }
+      return rows.map(function (r) {
+        return '<div style="padding:10px 12px;border-radius:14px;background:var(--theme-surface-2,#F1F5F9);border:1px solid var(--theme-border,#E2E8F0);color:var(--theme-text);line-height:1.45"><div class="cal-meta" style="font-size:11px">' + r[0] + '</div><div style="font-size:15px;font-weight:800;margin-top:2px">' + r[1] + '</div></div>';
+      }).join('');
+    }
+    function slHtml() {
+      var a = (sA || isoD(new Date())).split('-'), b = sB.split('-');
+      if (!sB || +a[0] < 1900 || +b[0] < 1900) return '';
+      var x = Date.UTC(a[0], a[1] - 1, a[2]), z = Date.UTC(b[0], b[1] - 1, b[2]);
+      if (x > z) { var q = a; a = b; b = q; }
+      var days = Math.abs(z - x) / 864e5;
+      function addM(k) { var last = new Date(Date.UTC(a[0], +a[1] + k, 0)).getUTCDate(); return Date.UTC(a[0], +a[1] - 1 + k, Math.min(+a[2], last)); }
+      var end = Date.UTC(b[0], b[1] - 1, b[2]), mo = (b[0] - a[0]) * 12 + (b[1] - a[1]);
+      if (addM(mo) > end) mo--;
+      var rest = (end - addM(mo)) / 864e5;
+      return [['Hari', days + ' hari'], ['Minggu', Math.floor(days / 7) + ' minggu' + (days % 7 ? ' ' + days % 7 + ' hari' : '')], ['Bulan', mo + ' bulan' + (rest ? ' ' + rest + ' hari' : '')]].map(function (r, i) {
+        return '<div style="' + (i ? '' : 'grid-column:1/-1;') + 'padding:10px 12px;border-radius:14px;background:var(--theme-surface-2,#F1F5F9);border:1px solid var(--theme-border,#E2E8F0);color:var(--theme-text);line-height:1.45"><div class="cal-meta" style="font-size:11px">' + r[0] + '</div><div style="font-size:15px;font-weight:800;margin-top:2px">' + r[1] + '</div></div>';
+      }).join('');
+    }
+    function isoD(t) { return t.getFullYear() + '-' + z2(t.getMonth() + 1) + '-' + z2(t.getDate()); }
+    function nhHtml() {
+      var n = parseInt(nH, 10);
+      if (!(n >= 1 && n <= 99999)) return '';
+      var now = new Date(), td = now;
+      if (nD) {
+        var a = nD.split('-');
+        if (+a[0] < 1900) return '';
+        td = new Date(+a[0], a[1] - 1, +a[2], 12);
+      }
+      var isNow = isoD(td) === isoD(now);
+      return [1, -1].map(function (s) {
+        var t = new Date(td.getFullYear(), td.getMonth(), td.getDate() + s * n, 12),
+            y = t.getFullYear(), mo = t.getMonth(), d = t.getDate(), hn = hnum(y, mo, d);
+        return '<button type="button" data-ymd="' + y + ',' + mo + ',' + d + '" style="text-align:left;padding:10px 12px;border-radius:14px;background:var(--theme-surface-2,#F1F5F9);border:1px solid var(--theme-border,#E2E8F0);color:var(--theme-text);line-height:1.45">' +
+          '<div class="cal-meta" style="font-size:11px">' + n + (s > 0 ? (isNow ? ' hari lagi' : ' hari setelah') : (isNow ? ' hari lalu' : ' hari sebelum')) + '</div>' +
+          '<div style="font-size:15px;font-weight:800;margin-top:2px">' + t.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) + '</div>' +
+          '<div class="cal-meta" style="font-size:12px">' + t.toLocaleDateString('id-ID', { weekday: 'long' }) + ' ' + P[pi(y, mo, d)] + '</div>' +
+          (hn ? '<div class="cal-meta" style="font-size:11px">' + hn.d + ' ' + HN[hn.m - 1] + ' ' + hn.y + ' H</div>' : '') + '</button>';
+      }).join('');
+    }
     function renderS() {
       if (mode === 'h' && !hijriOK) mode = 'm';
       var tabs = [['m', 'Masehi']];
       if (hijriOK) tabs.push(['h', 'Hijriyah']);
-      tabs.push(['p', 'Pasaran']); tabs.push(['g', 'Agenda']);
+      tabs.push(['p', 'Pasaran']); tabs.push(['g', 'Agenda']); tabs.push(['n', 'Hitung']);
       var h = '<div style="display:flex;gap:6px;margin-bottom:12px">';
-      tabs.forEach(function (t) { h += '<button type="button" class="cal-chip' + (mode === t[0] ? ' cal-on' : '') + '" data-m="' + t[0] + '">' + t[1] + '</button>'; });
+      tabs.forEach(function (t) { h += '<button type="button" class="cal-chip' + (mode === t[0] ? ' cal-on' : '') + '" data-m="' + t[0] + '" style="flex:1 1 auto;min-width:0;padding-left:4px;padding-right:4px;white-space:nowrap">' + t[1] + '</button>'; });
       h += '</div>';
       var td = new Date();
       if (mode === 'm') {
@@ -15498,6 +15555,10 @@ html[data-ic-pack="gradient_aura"] :is(#wq,[id^="wq-"],#cal-modal,[id^="cal-"],[
         h += '<div class="cal-lbl">Konversi &amp; lompat ke tanggal Hijriyah</div><div style="display:flex;gap:6px"><input type="number" id="cal-hd" class="cal-in" value="1" min="1" max="30" style="width:56px" aria-label="Tanggal"><select id="cal-hm" class="cal-in" style="flex:1" aria-label="Bulan">';
         HN.forEach(function (n, i) { h += '<option value="' + (i + 1) + '"' + (i + 1 === hn.m ? ' selected' : '') + '>' + n + '</option>'; });
         h += '</select><input type="number" id="cal-hy" class="cal-in" value="' + hn.y + '" style="width:72px" aria-label="Tahun"></div><div style="margin-top:8px"><button type="button" class="cal-btn cal-go" id="cal-gh">Lompat</button></div><div id="cal-cv" style="margin-top:10px;font-size:14px;font-weight:700;line-height:1.6"></div>';
+      } else if (mode === 'n') {
+        h += '<div class="cal-lbl">Mulai dari tanggal</div><input type="date" id="cal-nd" class="cal-in" style="width:100%" aria-label="Tanggal awal" value="' + (nD || isoD(td)) + '"><div class="cal-lbl" style="margin-top:10px">Jumlah hari</div><input type="number" id="cal-nh" class="cal-in" style="width:100%" min="1" max="99999" inputmode="numeric" placeholder="Ketik jumlah hari, contoh 12" aria-label="Jumlah hari" value="' + nH + '"><div id="cal-nr" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">' + nhHtml() + '</div>';
+        h += '<div class="cal-lbl" style="margin-top:14px">Selisih dua tanggal</div><div style="display:flex;gap:8px"><input type="date" id="cal-sa" class="cal-in" style="flex:1;width:0" aria-label="Tanggal pertama" value="' + (sA || isoD(td)) + '"><input type="date" id="cal-s2" class="cal-in" style="flex:1;width:0" aria-label="Tanggal kedua" value="' + sB + '"></div><div id="cal-sl" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">' + slHtml() + '</div>';
+        h += '<div class="cal-lbl" style="margin-top:14px">Weton dan usia</div><input type="date" id="cal-wl" class="cal-in" style="width:100%" aria-label="Tanggal lahir" value="' + wB + '"><div id="cal-wr" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">' + wlHtml() + '</div>';
       } else if (mode === 'g') {
         h += '<div class="cal-lbl">Cari agenda di semua tanggal</div><input type="search" id="ag-q" class="cal-in" style="width:100%" maxlength="80" autocomplete="off" placeholder="Ketik nama agenda" aria-label="Cari agenda" value="' + agEsc(agQ) + '"><div id="ag-sr" style="margin-top:10px">' + agSrHtml() + '</div>';
       } else {
@@ -15522,6 +15583,7 @@ html[data-ic-pack="gradient_aura"] :is(#wq,[id^="wq-"],#cal-modal,[id^="cal-"],[
       $('cal-sv').innerHTML = h;
       cvUpd();
       if (mode === 'g' && $('ag-q')) $('ag-q').focus();
+      if (mode === 'n' && $('cal-nh')) $('cal-nh').focus();
     }
     function cvLong(t) {
       return t.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' \u00b7 ' + P[pi(t.getFullYear(), t.getMonth(), t.getDate())];
@@ -17407,6 +17469,10 @@ html[data-ic-pack="gradient_aura"] :is(#wq,[id^="wq-"],#cal-modal,[id^="cal-"],[
       if (e.target.id === 'cal-qd' || e.target.id === 'cal-hm') cvUpd();
     });
     $('cal-sv').addEventListener('input', function (e) {
+      if (e.target.id === 'cal-nh') { nH = e.target.value.replace(/\D/g, '').slice(0, 5); $('cal-nr').innerHTML = nhHtml(); return; }
+      if (e.target.id === 'cal-nd') { nD = e.target.value === isoD(new Date()) ? '' : e.target.value; $('cal-nr').innerHTML = nhHtml(); return; }
+      if (e.target.id === 'cal-sa' || e.target.id === 'cal-s2') { if (e.target.id === 'cal-sa') sA = e.target.value; else sB = e.target.value; $('cal-sl').innerHTML = slHtml(); return; }
+      if (e.target.id === 'cal-wl') { wB = e.target.value; $('cal-wr').innerHTML = wlHtml(); return; }
       if (e.target.id === 'ag-q') { agQ = e.target.value; var r = $('ag-sr'); if (r) r.innerHTML = agSrHtml(); return; }
       if (e.target.id === 'cal-qd' || e.target.id === 'cal-hd' || e.target.id === 'cal-hy') cvUpd();
     });
