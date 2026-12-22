@@ -21083,10 +21083,10 @@ var P=function(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentCo
 /* Tambah menu baru: DK_MENU.push({k:'id',t:'Nama',i:P('<path d="..."/>'),go:function(){...}}) */
 var M=window.DK_MENU=[
 {k:'quran',t:"Al-Qur'an",i:P('<path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v9c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v10"/><path d="M6 21l6-5 6 5"/>'),go:function(){if(window.wqOpen)wqOpen()}},
-{k:'cal',t:'Kalender',i:P('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>'),go:function(){if(window.calOpen)calOpen()}},
-{k:'plan',t:'Rencana',i:P('<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17"/>'),go:function(){if(window.calOpen)calOpen('p')}},
-{k:'shelf',t:'Rak buku',i:P('<rect x="3" y="4" width="4" height="16" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><path d="m16.5 5.5 3.6-1 2.9 14.3-3.6.9z"/>'),go:function(){if(window.mtOpenShelf)mtOpenShelf()}},
-{k:'note',t:'Catatan',i:P('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>'),go:function(){if(window.ntOpen)ntOpen()}}
+{k:'cal',t:'Kalender',i:P('<g stroke="currentColor"><path fill="currentColor" fill-opacity=".2" d="M3 5h18v5H3z"/><path d="M3 5h18v16H3zM3 10h18M8 2.5v5M16 2.5v5"/></g>'),go:function(){if(window.calOpen)calOpen()}},
+{k:'plan',t:'Rencana',i:P('<g stroke="currentColor"><path fill="currentColor" fill-opacity=".2" d="M12 6h9v12h-9z"/><path d="m3 6 1.5 1.5 3-3M3 12l1.5 1.5 3-3M3 18l1.5 1.5 3-3M12 6h9M12 12h9M12 18h9"/></g>'),go:function(){if(window.calOpen)calOpen('p')}},
+{k:'shelf',t:'Rak buku',i:P('<g stroke="currentColor"><path fill="currentColor" fill-opacity=".2" d="M3 4h4v16H3zM14 5l4-1 3.5 15.5-4 1z"/><path d="M3 4h4v16H3zM7 4h4v16H7zM3 7.5h8M3 16.5h8M14 5l4-1 3.5 15.5-4 1zM14.8 8.5l4-1M16.7 17l4-1"/></g>'),go:function(){if(window.mtOpenShelf)mtOpenShelf()}},
+{k:'note',t:'Catatan',i:P('<g stroke="currentColor"><path fill="currentColor" fill-opacity=".2" d="M4 4h16v11l-5 5H4z"/><path d="M4 4h16v11l-5 5H4zM20 15h-5v5M8 8.5h8M8 12h8M8 15.5h3"/></g>'),go:function(){if(window.ntOpen)ntOpen()}}
 ];
 var sh=null;
 function build(){
@@ -21702,7 +21702,7 @@ function uinit(){uapply();if(!pg._lp){pg._lp=1;lpBind()}if(!pg._ui){pg._ui=1;pg.
 function close(){if(pg&&pg.classList.contains('on')&&window.psaD){window.psaD=0;window.__psaSkip=1;try{history.back()}catch(e){window.__psaSkip=0}}if(ipo)ipo.classList.remove('on');if(pg)pg.classList.remove('on');if(sh)sh.classList.remove('on');clearInterval(tm)}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pg&&pg.classList.contains('on'))close()});
 window.psaOpen=open;window.psaOpenQ=function(){tab='q';open()};window.psaQr=function(){var s=load();qsync(s);return (s.qd&&s.qd.r)||0};
-if(window.DK_MENU)window.DK_MENU.push({k:'psa',t:'Puasa',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 1-7.07 2.93"/><path d="M15 12.7A4 4 0 1 1 11.3 9a3 3 0 0 0 3.7 3.7z"/></svg>',go:open});
+if(window.DK_MENU)window.DK_MENU.push({k:'psa',t:'Puasa',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path fill="currentColor" fill-opacity=".2" d="M10 4a9 9 0 1 0 10.5 11.5A7.5 7.5 0 0 1 10 4z"/><path d="M10 4a9 9 0 1 0 10.5 11.5A7.5 7.5 0 0 1 10 4zM16 3v4M14 5h4M20.5 8.5v3M19 10h3"/></g></svg>',go:open});
 })();
 </script>
 <style>
@@ -25026,7 +25026,7 @@ function openCfg(){if(!cs){cs=document.createElement('div');cs.id='sh-set';cs.in
 function open(){build();day=new Date();paint();dotsFlash();if(typeof bgAnimApply==='function')bgAnimApply();root.classList.add('on');document.documentElement.setAttribute('data-sh-open','1');clearInterval(tm);clearInterval(ts);tm=setInterval(hdr,15000);ts=setInterval(cdTick,1000)}
 function close(){clearInterval(tm);clearInterval(ts);if(typeof closeLk==='function')closeLk();if(typeof closeQb==='function')closeQb();document.documentElement.removeAttribute('data-sh-open');if(root)root.classList.remove('on')}
 window.shOpen=open;window.shClose=close;
-if(window.DK_MENU)DK_MENU.push({k:'sholat',t:'Sholat',i:IC('<path d="M4 21v-7a8 8 0 0 1 16 0v7"/><path d="M2 21h20M12 3v3M9 21v-4a3 3 0 0 1 6 0v4"/>'),go:open});
+if(window.DK_MENU)DK_MENU.push({k:'sholat',t:'Sholat',i:IC('<g stroke="currentColor"><path fill="currentColor" fill-opacity=".2" d="M6 14c0-5 5-5 6-9 1 4 6 4 6 9z"/><path d="M6 14c0-5 5-5 6-9 1 4 6 4 6 9zM12 2v3M2 21v-7h20v7h-3v-2a1.5 1.5 0 0 0-3 0v2h-2.5v-2a1.5 1.5 0 0 0-3 0v2H8v-2a1.5 1.5 0 0 0-3 0v2z"/></g>'),go:open});
 })();
 </script>
 <style id="sh-glass">
