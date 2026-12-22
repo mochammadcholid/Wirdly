@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kiblat Rubu’</title>
+<meta name="claude:search" content="Penentu arah kiblat memakai bayangan matahari, tampil seperti piringan rubu’. Pengguna mengisi lokasi lalu memutar HP sampai bayangan sejajar.">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+body{margin:0;padding:20px 16px;background:#f4f6f9;color:#17202a;font:15px/1.5 system-ui,sans-serif;--dark:#5b6675;--brass:#fff;--face:#f4f6f9;--q:#2457e6;--sh:#8a94a6}
+main{max-width:420px;margin:auto}h1{font-size:1.4rem;margin:0 0 12px;text-align:center}
+section{background:#fff;border:1px solid #e3e7ee;border-radius:18px;padding:16px;margin-bottom:12px}
+h2{font-size:.95rem;font-weight:600;margin:0 0 4px;color:#5b6675}p{margin:6px 0}
+svg{width:100%;display:block}
+#st{font-size:1.05rem;font-weight:600;text-align:center}#info{text-align:center;color:#5b6675;font-size:.85rem}
+#jb,#rq{font-size:1.1rem;font-weight:600}
+summary{cursor:pointer;font-weight:600}
+.f{display:flex;gap:8px;margin-top:10px}label{flex:1;min-width:0;font-size:.85rem}
+input{box-sizing:border-box;width:100%;font:inherit;padding:10px;border:1px solid #d5dbe5;border-radius:10px;background:#fff;color:inherit}
+button{width:100%;margin-top:10px;padding:12px;font:inherit;font-weight:600;border:0;border-radius:12px;background:#2457e6;color:#fff}
+.row{display:flex;gap:12px;align-items:center}.row i{font:24px/1 system-ui}.row p,.row h2{margin:0}
+h3{font-size:.95rem;margin:14px 0 4px}ol{margin:0 0 12px;padding-left:20px}li{margin:4px 0}
+.list{padding:4px 16px}.list>*+*{border-top:1px solid #eceff4}
+.row{display:flex;gap:14px;align-items:center;padding:14px 0;list-style:none}summary::-webkit-details-marker{display:none}
+.row h2,.row p{margin:0}.row h2{font-size:.8rem;font-weight:500}.row p,.row #jb,.row #rq{font-size:1rem;font-weight:600}
+svg.ic{width:22px;height:22px;flex:none;box-sizing:content-box;padding:10px;border-radius:12px;background:#eef1f8;fill:none;stroke:#1f2d4a;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+summary .row,summary.row>div{flex:1}summary.row::after{content:"";width:7px;height:7px;border:solid #8a94a6;border-width:2px 2px 0 0;transform:rotate(45deg)}
+details[open] summary.row::after{transform:rotate(135deg)}details:last-child>p:last-child{padding-bottom:12px}
+</style>
+</head>
+<body><main>
+<h1>Arah Kiblat</h1>
+<section><p id="st" aria-live="polite"></p>
+<svg id="d" viewBox="-160 -160 320 320" role="img" aria-label="Piringan kiblat"></svg>
+<p id="info"></p></section>
+<section class="list">
+<div class="row"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><h2>Bayangan kiblat hari ini</h2><p id="jb"></p></div></div>
+<div class="row"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v10l-8 4-8-4V7zM4 11l8 4 8-4"/></svg><div><h2>Rashdul kiblat</h2><p id="rq"></p></div></div>
+<details><summary class="row"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><h2>Lokasi</h2><p>Ubah lintang dan bujur</p></div></summary>
+<div class="f"><label>Lintang <input id="la" type="number" step="any" value="-6.2"></label>
+<label>Bujur <input id="lo" type="number" step="any" value="106.82"></label></div>
+<button id="gps">Pakai lokasi saya</button></details>
+<details><summary class="row"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.1"/></svg><div><h2>Petunjuk</h2><p>Cara memakai</p></div></summary>
+<h3>Cara 1: piringan dan pulpen (paling teliti)</h3>
+<ol><li>Siapkan pulpen atau lidi yang lurus.</li><li>Letakkan HP di tempat yang kena matahari.</li><li>Ratakan sampai bola di tengah diam dan berwarna hijau.</li><li>Tegakkan pulpen di titik tengah piringan. Pegang ujung atasnya agar tetap tegak.</li><li>Putar HP pelan-pelan sampai bayangan pulpen menimpa garis abu-abu.</li><li>Arah jarum Ka’bah adalah kiblat.</li></ol>
+<h3>Cara 2: bayangan badan (tanpa pulpen)</h3>
+<ol><li>Berdiri membelakangi matahari.</li><li>Hadap lurus ke bayangan badan.</li><li>Putar badan sesuai angka dan arah di atas piringan.</li></ol>
+<h3>Cara 3: jam bayangan kiblat</h3>
+<ol><li>Tunggu jam yang tertulis.</li><li>Ikuti petunjuknya: hadap bayangan, atau hadap ke arah matahari tanpa menatapnya.</li></ol>
+<h3>Cara 4: rashdul kiblat</h3>
+<ol><li>Pada tanggal dan jam tersebut, tegakkan tiang atau gantung bandul.</li><li>Arah dari ujung bayangan ke tiang adalah kiblat.</li></ol></details>
+</section>
+</main>
+<script>
+const R=Math.PI/180,$=i=>document.getElementById(i),n=x=>(x%360+360)%360;
+function jam(la,lo,q){const m=new Date().setHours(0,0,0,0),r=[];
+for(const[a,ket]of[[q,'hadap matahari'],[q+180,'hadap bayangan']]){let p;
+for(let i=0;i<1440;i++){const w=m+i*6e4,s=sun(la,lo,w),d=n(s.az-a+180)-180;
+if(s.alt>5&&s.alt<80&&p!==undefined&&p*d<=0&&Math.abs(d-p)<90)r.push([w,ket]);p=d}}
+$('jb').textContent=r.length?r.sort((x,y)=>x[0]-y[0]).map(([w,k])=>`${new Date(w).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})} ${k}`).join('  ·  '):'Tidak ada hari ini'}
+function sun(la,lo,w=Date.now()){
+const t=w/864e5+2440587.5-2451545,g=(357.529+.98560028*t)*R,
+L=(280.459+.98564736*t+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,e=(23.439-36e-8*t)*R,
+ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),dc=Math.asin(Math.sin(e)*Math.sin(L)),
+H=(280.46061837+360.98564736629*t+lo)*R-ra,p=la*R;
+return{az:n(Math.atan2(-Math.sin(H),Math.tan(dc)*Math.cos(p)-Math.sin(p)*Math.cos(H))/R),
+alt:Math.asin(Math.sin(p)*Math.sin(dc)+Math.cos(p)*Math.cos(dc)*Math.cos(H))/R}}
+function qibla(la,lo){const p=la*R,d=(39.8262-lo)*R;
+return n(Math.atan2(Math.sin(d),Math.cos(p)*Math.tan(21.4225*R)-Math.sin(p)*Math.cos(d))/R)}
+const line=(a,r,c,w,x='')=>`<line x2="${r*Math.sin(a*R)}" y2="${-r*Math.cos(a*R)}" stroke="${c}" stroke-width="${w}" ${x}/>`;
+const text=(a,r,s,f=12)=>`<text x="${r*Math.sin(a*R)}" y="${-r*Math.cos(a*R)+4}" text-anchor="middle" font-size="${f}" fill="#2a2008">${s}</text>`;
+let tilt,flat=false;
+function level(){const v=$('bb');if(!tilt||!v)return;const[b,g]=tilt,c=x=>Math.max(-28,Math.min(28,x*5));flat=Math.hypot(b,g)<(flat?2:1.2);
+$('lv').removeAttribute('display');v.setAttribute('cx',flat?0:c(-g));v.setAttribute('cy',flat?0:c(-b));v.setAttribute('fill',flat?'#1f9d63':'#41557f')}
+addEventListener('deviceorientation',e=>{if(e.beta!=null){tilt=tilt?[tilt[0]+(e.beta-tilt[0])*.2,tilt[1]+(e.gamma-tilt[1])*.2]:[e.beta,e.gamma];level()}});
+function draw(){
+const la=parseFloat($('la').value),lo=parseFloat($('lo').value);
+if(!(Math.abs(la)<=90&&Math.abs(lo)<=180)){$('st').textContent='Isi lintang dan bujur yang benar.';$('d').innerHTML='';$('info').textContent='';return}
+const s=sun(la,lo),q=qibla(la,lo),ok=s.alt>5&&s.alt<80,north=ok?-(s.az+180):0;
+const I='#1f2d4a',G='#b8913f',ring=(r,w,f='none',c=G)=>`<circle r="${r}" fill="${f}" stroke="${c}" stroke-width="${w}"/>`;
+const lbl=(a,r,t,f,c=I)=>`<text x="${r*Math.sin(a*R)}" y="${-r*Math.cos(a*R)+f*.35}" text-anchor="middle" font-size="${f}" fill="${c}" font-family="Georgia,serif">${t}</text>`;
+let h=ring(158,2,'#fff')+ring(136,1,'#fdfbf5')+ring(124,.7)+ring(70,.5)+ring(40,.5);
+for(let i=0;i<360;i++){const l=i%15?(i%5?4:7):12;h+=`<path transform="rotate(${north+i})" d="M0 -136v${l}" stroke="${I}" stroke-width="${i%5?.5:1}"/>`}
+for(let i=0;i<360;i+=15)h+=lbl(north+i,147,i+'°',9);
+['U','TL','T','TG','S','BD','B','BL'].forEach((t,i)=>h+=lbl(north+i*45,108,t,i%2?10:16,i?I:'#b3261e'));
+if(ok)h+=`<path d="M0 0V-100" stroke="#4b5563" stroke-width="8" stroke-linecap="round" opacity=".8"/>`+lbl(14,88,'bayangan',10,'#5b6675');
+const k=q+north,x=70*Math.sin(k*R),y=-70*Math.cos(k*R);
+h+=`<g transform="rotate(${k})"><path d="M0 -123L5 0L0 24L-5 0Z" fill="${I}"/></g>`;
+h+=`<g transform="translate(${x} ${y})">${ring(17,1.5,'#fdfbf5')}<path d="M-9 -5L0 -10L9 -5L0 -1Z" fill="#41557f"/><path d="M-9 -5L0 -1V11L-9 6Z" fill="#1f2d4a"/><path d="M9 -5L0 -1V11L9 6Z" fill="#2c3d63"/><path d="M-9 -1L0 3L9 -1" fill="none" stroke="${G}" stroke-width="2"/></g>`;
+h+=ring(7,2,G)+ring(3,0,I)+'<g id="lv" display="none"><circle r="38" fill="#fff" fill-opacity=".6" stroke="#1f2d4a"/><path d="M-38 0H38M0 -38V38" stroke="#1f2d4a" stroke-width="2"/><circle id="bb" r="9"/></g>';
+$('d').innerHTML=h;level();
+const b=Math.round(n(q-s.az-180));
+$('st').textContent=ok?`Hadap bayangan, putar ${b>180?360-b:b}° ke ${b>180?'kiri':'kanan'}`:s.alt<=5?'Matahari rendah · utara di atas':'Matahari di atas kepala · utara di atas';
+jam(la,lo,q);$('info').textContent=`${q.toFixed(1)}° dari utara`}
+try{const v=JSON.parse(localStorage.kib);$('la').value=v[0];$('lo').value=v[1]}catch(e){}
+function save(){try{localStorage.kib=JSON.stringify([$('la').value,$('lo').value])}catch(e){}draw()}
+$('la').oninput=$('lo').oninput=save;
+$('gps').onclick=()=>{const gagal=()=>$('st').textContent='Lokasi tidak bisa diambil. Isi lintang dan bujur dari Google Maps.';
+if(!navigator.geolocation)return gagal();
+navigator.geolocation.getCurrentPosition(p=>{$('la').value=p.coords.latitude.toFixed(5);$('lo').value=p.coords.longitude.toFixed(5);save()},gagal)};
+function rashdul(){const now=Date.now();let t;
+for(let y=new Date().getFullYear();!t;y++){const k=y%4==0?1:0;
+t=[Date.UTC(y,4,28-k,9,18),Date.UTC(y,6,16-k,9,27)].find(x=>x+3e5>now)}
+const s=Math.ceil((t-now)/6e4);
+$('rq').textContent=new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+(s>0?` (${s>1440?Math.floor(s/1440)+' hari':Math.floor(s/60)+' jam '+s%60+' menit'} lagi)`:' (sekarang!)')}
+rashdul();setInterval(rashdul,30000);
+draw();setInterval(draw,10000);
+</script>
+</body>
+</html>
