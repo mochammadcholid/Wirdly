@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">wirdly</string>
+    <string name="title_activity_main">wirdly</string>
+    <string name="package_name">com.mochammadcholid.wirdly</string>
+    <string name="custom_url_scheme">com.mochammadcholid.wirdly</string>
+</resources>
