@@ -925,36 +925,72 @@
        Emoji kartu (maks. 4) tampil di semua gaya lewat html[data-sf-emo].
        ========================================================================= */
     html[data-surface="none"] :is(.mt-app-card, .surface, #ts-tasbihCardButton, #ts-tasbihVerticalButton),
-    html[data-surface="none"] #cal-modal :is(.cal-surface, .pl-card, .hc, .gl-card, .ws-card) {
+    html[data-surface="none"] #cal-modal :is(.cal-surface, .pl-card, .hc, .gl-card, .ws-card, .sg-card, .hc-card, .td-item, .nt-card, .jr-hero, .jr-card, .jr-it, .cal-detail, .cal-next, .ag-it),
+    html[data-surface="none"] #sh-root :is(.sh-dn, .sh-dn2, .sh-hd, .sh-fb, .sh-fz, .sh-fs),
+    html[data-surface="none"] #sh-root:not([data-shl="bento"]) .sh-c,
+    html[data-surface="none"] #sh-root[data-shl="bento"] .sh-r:not(.nx),
+    html[data-surface="none"] #cal-modal #cal-pl[data-plan-style="b"] .hc > .hc-head,
+    html[data-surface="none"] #wq :is(.wq-hero, .wq-row2, .wq-pgc),
+    html[data-surface="none"] #psa-pg .pc {
       background: transparent; border: 0; border-radius: 0; box-shadow: none;
       border-bottom: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
       -webkit-backdrop-filter: none; backdrop-filter: none;
     }
     html[data-surface="tint"] :is(.mt-app-card, .surface, #ts-tasbihCardButton, #ts-tasbihVerticalButton),
-    html[data-surface="tint"] #cal-modal :is(.cal-surface, .pl-card, .hc, .gl-card, .ws-card) {
+    html[data-surface="tint"] #cal-modal :is(.cal-surface, .pl-card, .hc, .gl-card, .ws-card, .sg-card, .hc-card, .td-item, .nt-card, .jr-hero, .jr-card, .jr-it, .cal-detail, .cal-next, .ag-it),
+    html[data-surface="tint"] #sh-root :is(.sh-dn, .sh-dn2, .sh-hd, .sh-fb, .sh-fz, .sh-fs),
+    html[data-surface="tint"] #sh-root:not([data-shl="bento"]) .sh-c,
+    html[data-surface="tint"] #sh-root[data-shl="bento"] .sh-r:not(.nx),
+    html[data-surface="tint"] #cal-modal #cal-pl[data-plan-style="b"] .hc > .hc-head,
+    html[data-surface="tint"] #wq :is(.wq-hero, .wq-row2, .wq-pgc),
+    html[data-surface="tint"] #psa-pg .pc {
       background-color: color-mix(in srgb, var(--accent) 10%, var(--mt-card-bg));
       border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
       box-shadow: none;
     }
     html[data-surface="outline"] :is(.mt-app-card, .surface, #ts-tasbihCardButton, #ts-tasbihVerticalButton),
-    html[data-surface="outline"] #cal-modal :is(.cal-surface, .pl-card, .hc, .gl-card, .ws-card) {
+    html[data-surface="outline"] #cal-modal :is(.cal-surface, .pl-card, .hc, .gl-card, .ws-card, .sg-card, .hc-card, .td-item, .nt-card, .jr-hero, .jr-card, .jr-it, .cal-detail, .cal-next, .ag-it),
+    html[data-surface="outline"] #sh-root :is(.sh-dn, .sh-dn2, .sh-hd, .sh-fb, .sh-fz, .sh-fs),
+    html[data-surface="outline"] #sh-root:not([data-shl="bento"]) .sh-c,
+    html[data-surface="outline"] #sh-root[data-shl="bento"] .sh-r:not(.nx),
+    html[data-surface="outline"] #cal-modal #cal-pl[data-plan-style="b"] .hc > .hc-head,
+    html[data-surface="outline"] #wq :is(.wq-hero, .wq-row2, .wq-pgc),
+    html[data-surface="outline"] #psa-pg .pc {
       background: transparent; border: 1.5px solid var(--accent); box-shadow: none;
     }
     html[data-surface="paper"] :is(.mt-app-card, .surface, #ts-tasbihCardButton, #ts-tasbihVerticalButton),
-    html[data-surface="paper"] #cal-modal :is(.cal-surface, .pl-card, .hc, .gl-card, .ws-card) {
+    html[data-surface="paper"] #cal-modal :is(.cal-surface, .pl-card, .hc, .gl-card, .ws-card, .sg-card, .hc-card, .td-item, .nt-card, .jr-hero, .jr-card, .jr-it, .cal-detail, .cal-next, .ag-it),
+    html[data-surface="paper"] #sh-root :is(.sh-dn, .sh-dn2, .sh-hd, .sh-fb, .sh-fz, .sh-fs),
+    html[data-surface="paper"] #sh-root:not([data-shl="bento"]) .sh-c,
+    html[data-surface="paper"] #sh-root[data-shl="bento"] .sh-r:not(.nx),
+    html[data-surface="paper"] #cal-modal #cal-pl[data-plan-style="b"] .hc > .hc-head,
+    html[data-surface="paper"] #wq :is(.wq-hero, .wq-row2, .wq-pgc),
+    html[data-surface="paper"] #psa-pg .pc {
       background-color: color-mix(in srgb, #C9A253 14%, var(--mt-card-bg));
       border: 1px solid color-mix(in srgb, #C9A253 38%, transparent);
       box-shadow: none;
     }
     html[data-surface="cloud"] :is(.mt-app-card, .surface, #ts-tasbihCardButton, #ts-tasbihVerticalButton),
-    html[data-surface="cloud"] #cal-modal :is(.cal-surface, .pl-card, .hc, .gl-card, .ws-card) {
+    html[data-surface="cloud"] #cal-modal :is(.cal-surface, .pl-card, .hc, .gl-card, .ws-card, .sg-card, .hc-card, .td-item, .nt-card, .jr-hero, .jr-card, .jr-it, .cal-detail, .cal-next, .ag-it),
+    html[data-surface="cloud"] #sh-root :is(.sh-dn, .sh-dn2, .sh-hd, .sh-fb, .sh-fz, .sh-fs),
+    html[data-surface="cloud"] #sh-root:not([data-shl="bento"]) .sh-c,
+    html[data-surface="cloud"] #sh-root[data-shl="bento"] .sh-r:not(.nx),
+    html[data-surface="cloud"] #cal-modal #cal-pl[data-plan-style="b"] .hc > .hc-head,
+    html[data-surface="cloud"] #wq :is(.wq-hero, .wq-row2, .wq-pgc),
+    html[data-surface="cloud"] #psa-pg .pc {
       background-color: color-mix(in srgb, var(--accent) 8%, var(--mt-card-bg));
       border: 3px solid var(--mt-card-bg);
       border-radius: max(var(--ui-card-radius), 30px);
       box-shadow: 0 6px 0 color-mix(in srgb, var(--accent) 28%, transparent);
     }
     html[data-surface="polaroid"] :is(.mt-app-card, .surface, #ts-tasbihCardButton, #ts-tasbihVerticalButton),
-    html[data-surface="polaroid"] #cal-modal :is(.cal-surface, .pl-card, .hc, .gl-card, .ws-card) {
+    html[data-surface="polaroid"] #cal-modal :is(.cal-surface, .pl-card, .hc, .gl-card, .ws-card, .sg-card, .hc-card, .td-item, .nt-card, .jr-hero, .jr-card, .jr-it, .cal-detail, .cal-next, .ag-it),
+    html[data-surface="polaroid"] #sh-root :is(.sh-dn, .sh-dn2, .sh-hd, .sh-fb, .sh-fz, .sh-fs),
+    html[data-surface="polaroid"] #sh-root:not([data-shl="bento"]) .sh-c,
+    html[data-surface="polaroid"] #sh-root[data-shl="bento"] .sh-r:not(.nx),
+    html[data-surface="polaroid"] #cal-modal #cal-pl[data-plan-style="b"] .hc > .hc-head,
+    html[data-surface="polaroid"] #wq :is(.wq-hero, .wq-row2, .wq-pgc),
+    html[data-surface="polaroid"] #psa-pg .pc {
       background-color: color-mix(in srgb, var(--accent) 6%, var(--mt-card-bg));
       border: 6px solid var(--mt-card-bg); border-bottom-width: 14px;
       border-radius: 6px;
@@ -963,18 +999,32 @@
     html[data-surface="polaroid"] :is(.mt-app-card, .surface, #ts-tasbihCardButton, #ts-tasbihVerticalButton):nth-child(odd) { rotate: -.5deg; }
     html[data-surface="polaroid"] :is(.mt-app-card, .surface, #ts-tasbihCardButton, #ts-tasbihVerticalButton):nth-child(even) { rotate: .5deg; }
     html[data-surface="ticket"] :is(.mt-app-card, .surface, #ts-tasbihCardButton, #ts-tasbihVerticalButton),
-    html[data-surface="ticket"] #cal-modal :is(.cal-surface, .pl-card, .hc, .gl-card, .ws-card) {
+    html[data-surface="ticket"] #cal-modal :is(.cal-surface, .pl-card, .hc, .gl-card, .ws-card, .sg-card, .hc-card, .td-item, .nt-card, .jr-hero, .jr-card, .jr-it, .cal-detail, .cal-next, .ag-it),
+    html[data-surface="ticket"] #sh-root :is(.sh-dn, .sh-dn2, .sh-hd, .sh-fb, .sh-fz, .sh-fs),
+    html[data-surface="ticket"] #sh-root:not([data-shl="bento"]) .sh-c,
+    html[data-surface="ticket"] #sh-root[data-shl="bento"] .sh-r:not(.nx),
+    html[data-surface="ticket"] #cal-modal #cal-pl[data-plan-style="b"] .hc > .hc-head,
+    html[data-surface="ticket"] #wq :is(.wq-hero, .wq-row2, .wq-pgc),
+    html[data-surface="ticket"] #psa-pg .pc {
       border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
       border-radius: 14px; box-shadow: none;
       -webkit-mask: radial-gradient(circle 9px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
       mask: radial-gradient(circle 9px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
     }
     html[data-surface="aurora"] :is(.mt-app-card, .surface, #ts-tasbihCardButton, #ts-tasbihVerticalButton),
-    html[data-surface="aurora"] #cal-modal :is(.cal-surface, .pl-card, .hc, .gl-card, .ws-card) {
+    html[data-surface="aurora"] #cal-modal :is(.cal-surface, .pl-card, .hc, .gl-card, .ws-card, .sg-card, .hc-card, .td-item, .nt-card, .jr-hero, .jr-card, .jr-it, .cal-detail, .cal-next, .ag-it),
+    html[data-surface="aurora"] #sh-root :is(.sh-dn, .sh-dn2, .sh-hd, .sh-fb, .sh-fz, .sh-fs),
+    html[data-surface="aurora"] #sh-root:not([data-shl="bento"]) .sh-c,
+    html[data-surface="aurora"] #sh-root[data-shl="bento"] .sh-r:not(.nx),
+    html[data-surface="aurora"] #cal-modal #cal-pl[data-plan-style="b"] .hc > .hc-head,
+    html[data-surface="aurora"] #wq :is(.wq-hero, .wq-row2, .wq-pgc),
+    html[data-surface="aurora"] #psa-pg .pc {
       background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 18%, var(--mt-card-bg)), color-mix(in srgb, #F2C46D 14%, var(--mt-card-bg)) 50%, color-mix(in srgb, #7FB2FF 16%, var(--mt-card-bg)));
       border: 2px solid color-mix(in srgb, var(--mt-card-bg) 80%, transparent);
       box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--accent) 45%, transparent);
     }
+    /* Menu Waktu: beri jarak dalam agar baris tidak menempel ke tepi kartu (selain Surface & Bento) */
+    html[data-surface]:not([data-surface="plain"]) #sh-root:not([data-shl="surface"], [data-shl="bento"]) .sh-c { padding: 6px 12px; }
     /* Emoji kartu: sampai 4 emoji, 2 di kanan atas dan 2 di kiri bawah */
     html[data-sf-emo="1"] :is(.mt-app-card, .surface, #ts-tasbihCardButton, #ts-tasbihVerticalButton, #ts-tasbihOrbButton) { position: relative; }
     html[data-sf-emo="1"] :is(.mt-app-card, .surface, #ts-tasbihCardButton, #ts-tasbihVerticalButton, #ts-tasbihOrbButton)::before {
@@ -23669,7 +23719,7 @@ sin=function(d){return Math.sin(d*R)},cos=function(d){return Math.cos(d*R)},tan=
 asin=function(x){return Math.asin(x)/R},acos=function(x){return Math.acos(x)/R},atan2=function(y,x){return Math.atan2(y,x)/R},
 acot=function(x){return Math.atan(1/x)/R},
 fa=function(a){a=a-360*Math.floor(a/360);return a},fh=function(h){return h-24*Math.floor(h/24)};
-var CFG=window.SHOLAT_CFG={highLat:'angle',method:'kemenag',fajr:20,isha:18,asr:1,dhuhaAlt:4.5,ihtiyath:2,imsakMin:10,tombakMin:15,istiwaMin:10,kuningMin:15,elev:0,ghuru:12,show:{imsak:true,terbit:true,ishraq:true,dhuha:true,tengah:true,qiyam:true,terlarang:true,fase:true,sekarang:true,catat:true,haid:true,kiblat:true,hijri:true,metode:true,panduan:true,dcd:false,dlewat:false,djam:true},showDial:true,fmt:24,adj:{subuh:0,zuhur:0,ashar:0,maghrib:0,isya:0}};
+var CFG=window.SHOLAT_CFG={highLat:'angle',method:'kemenag',fajr:20,isha:18,asr:1,dhuhaAlt:4.5,ihtiyath:2,imsakMin:10,tombakMin:15,istiwaMin:10,kuningMin:15,elev:0,ghuru:12,show:{imsak:true,terbit:true,ishraq:true,dhuha:true,tengah:true,qiyam:true,terlarang:true,fase:true,sekarang:true,catat:true,progres:true,haid:true,kiblat:true,hijri:true,metode:true,panduan:true,dcd:false,dlewat:false,djam:true},showDial:true,fmt:24,adj:{subuh:0,zuhur:0,ashar:0,maghrib:0,isya:0}};
 CFG.bga=true;CFG.dialStyle='klasik';CFG.qbStyle='klasik';CFG.layout='bento';CFG.hdrStyle='seimbang';CFG.hdrScale='normal';CFG.nowScale='normal';CFG.nowCap='tidak';window.SHOLAT_DEF=JSON.parse(JSON.stringify(CFG));
 function julian(y,m,d){if(m<=2){y-=1;m+=12}var A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
 function sunPos(jd){var D=jd-2451545,g=fa(357.529+0.98560028*D),q=fa(280.459+0.98564736*D),L=fa(q+1.915*sin(g)+0.020*sin(2*g)),e=23.439-0.00000036*D,RA=fh(atan2(cos(e)*sin(L),cos(L))/15);return{decl:asin(sin(e)*sin(L)),eqt:q/15-RA}}
@@ -23854,6 +23904,13 @@ html[data-sh-open] #gs-bg-glow,html[data-sh-open] #gs-bg-tint{z-index:9001!impor
 .sh-fl em{font-style:normal;color:var(--theme-muted,#64748B)}
 .sh-ck{width:30px;height:30px;padding:0;border-radius:50%;border:2px solid var(--fc);background:transparent;flex:none;display:flex;align-items:center;justify-content:center;color:transparent;transition:background-color .2s ease,transform .15s ease}
 .sh-ck:active{transform:scale(.92)}
+.sh-tg{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--theme-border,#E2E8F0);background:var(--theme-surface,#fff);color:var(--theme-text,#1E293B);font-size:12px;font-weight:700;line-height:1.25;text-align:left;transition:background-color .2s,border-color .2s,transform .12s}
+.sh-tg:active{transform:scale(.97)}
+.sh-tg i{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--theme-border,#CBD5E1);color:transparent;transition:background-color .2s,border-color .2s}
+.sh-tg svg{width:12px;height:12px}
+.sh-tg[aria-checked="true"]{border-color:var(--a);background:color-mix(in srgb,var(--a) 10%,var(--theme-surface,#fff))}
+.sh-tg[aria-checked="true"] i{background:var(--a);border-color:var(--a);color:var(--c)}
+@media (prefers-reduced-motion:reduce){.sh-tg,.sh-tg i{transition:none}}
 .sh-ck.on{background:var(--fc);color:#2E3A33}
 .sh-el{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;font-variant-numeric:tabular-nums;color:var(--theme-muted,#64748B)}.sh-eb{display:inline-flex;align-items:center;gap:4px;padding:2px 0;border-radius:8px;color:inherit;opacity:1;font-size:inherit;text-align:left;-webkit-tap-highlight-color:transparent}.sh-eb:active{opacity:1;transform:scale(.94)}
 .sh-hq{display:inline-block;margin-left:8px;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--theme-muted,#64748B);vertical-align:middle}
@@ -24908,7 +24965,7 @@ function render(){
   +'<button type="button" class="sh-an" data-d="-1" aria-label="Hari sebelumnya">'+IC('<path d="M15 5c-4 3-6 5.2-6 7s2 4 6 7"/>')+'</button>'
   +'<button type="button" class="sh-dc" id="sh-cal" aria-label="Jadwal sholat sebulan"><span class="sh-dt">'+NM[day.getDay()]+', '+day.getDate()+' '+BL[day.getMonth()].slice(0,3)+(day.getFullYear()!==nowD.getFullYear()?' '+day.getFullYear():'')+'</span>'+(C.show.hijri===false?'':'<span class="sh-hj">'+hjs+' H</span>')+'</button>'
   +'<button type="button" class="sh-an" data-d="1" aria-label="Hari berikutnya">'+IC('<path d="M9 5c4 3 6 5.2 6 7s-2 4-6 7"/>')+'</button>'
-  +''+(C.show.catat===false?'<span class="sh-hb" style="visibility:hidden" aria-hidden="true"></span>':'<button type="button" class="sh-hb" id="sh-prog" aria-label="Progres sholat">'+IC('<circle cx="12" cy="12" r="9" opacity=".3"/><path d="M12 3a9 9 0 0 1 8.5 6"/><path d="m8.5 12.3 2.4 2.4 4.6-5"/>')+'</button>')+'</div>'
+  +''+(C.show.progres===false?'<span class="sh-hb" style="visibility:hidden" aria-hidden="true"></span>':'<button type="button" class="sh-hb" id="sh-prog" aria-label="Progres sholat">'+IC('<circle cx="12" cy="12" r="9" opacity=".3"/><path d="M12 3a9 9 0 0 1 8.5 6"/><path d="m8.5 12.3 2.4 2.4 4.6-5"/>')+'</button>')+'</div>'
   +(ddf!==0?'<button type="button" class="sh-bk" data-d="0">'+ddl+' \u00B7 kembali ke hari ini</button>':'')+'</div>';
  b.innerHTML='<div id="sh-hdw"></div><div class="sh-pn">'+hdrH
  +(faseB?'<div class="sh-fsw">'+faseB+'</div>':'')+'<div class="sh-sc">'+(CK?'<div class="sh-n" style="margin:0 4px 8px">Jam ditampilkan dalam <b>'+SN[CK]+'</b> \u00B7 geser bagian atas untuk ganti mode</div>':'')+'<div class="sh-c">'+row('Imsak',f(T.imsak),'s','imsak')+row('Subuh',f(T.subuh),wc('subuh'))+row('Terbit',f(T.terbit),'s','terbit')+row('Ishraq',f(T.ishraq),'s','ishraq')
@@ -25232,6 +25289,7 @@ var C=window.SHOLAT_CFG,CKEY='sholat_cfg_v1',DK=['fajr','isha','ihtiyath','ishaM
 var MT={auto:['Deteksi otomatis'],kustom:['Kustom sudut'],mcw:['Komite Moonsighting Sedunia (MCW)',18,18,0,'Sebagian AS, sebagian Inggris Raya'],ummulqura:['Komite Ummul Qura, Mekkah',18.5,18,0,'Semenanjung Arab',90],mwl:['Liga Muslim Dunia (MWL)',18,17,0,'Eropa, Timur Jauh, sebagian AS, dan negara lainnya'],isna:['Masyarakat Islam Amerika Utara (ISNA)',15,15,0,'Amerika Utara (AS dan Kanada)'],mesir:['Otoritas Umum Mesir (EGAS)',19.5,17.5,0,'Afrika, Suriah, Lebanon'],karachi:['Universitas Ilmu Islam, Karachi',18,18,0,'Pakistan, Afghanistan, Bangladesh, India, sebagian Eropa'],jakim:['Departemen Pengembangan Islam Malaysia (JAKIM)',18,18,0],muis:['Dewan Majelis Ulama Singapura (MUIS)',20,18,0],kemenag:['Kementerian Agama Republik Indonesia (KEMENAG)',20,18,2],uoif:['Organisasi Islam Prancis (UOIF)',12,12,0],diyanet:['Presidensi Urusan Agama Republik Turki (Diyanet)',18,17,0]};
 function loadCfg(){try{var v=JSON.parse(localStorage.getItem(CKEY));if(v)DK.forEach(function(k){if(v[k]!==undefined)C[k]=(k==='adj'||k==='show')?Object.assign({},SHOLAT_DEF[k],v[k]):v[k]});
   if(v&&v.show&&v.show.fase===false){if(v.show.sekarang===undefined)C.show.sekarang=false;if(v.show.catat===undefined)C.show.catat=false}
+  if(v&&v.show&&v.show.progres===undefined)C.show.progres=C.show.catat!==false;
   if(localStorage.getItem('sholat_hdr_v3')!=='1'){C.layout='bento';C.hdrStyle='seimbang';C.hdrScale='normal';C.dialStyle='klasik';C.showDial=true;localStorage.setItem('sholat_hdr_v3','1');saveCfg()}}catch(e){}}
 function saveCfg(){var o={};DK.forEach(function(k){o[k]=C[k]});try{localStorage.setItem(CKEY,JSON.stringify(o))}catch(e){}}
 loadCfg();
@@ -25273,10 +25331,13 @@ function drawCfg(){
    ['zen','Zen','Lapang, satu fokus',1,'<div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:2px"><div style="width:34px;height:8px;border-radius:4px;background:var(--theme-accent,#475569)"></div><div style="width:22px;height:4px;border-radius:3px;background:var(--theme-border,#CBD5E1)"></div><div style="width:22px;height:4px;border-radius:3px;background:var(--theme-border,#CBD5E1)"></div></div>']];
   h+=shCD('layout',shIC.grid,'Tata Letak','Susunan daftar waktu sholat',(LY.filter(function(x){return x[0]===cl})[0]||LY[0])[1],'<div class="grid grid-cols-2 gap-2">'+LY.map(function(x){var on=x[0]===cl;
    return '<button type="button" '+(x[3]?'data-p="layout" data-v="'+x[0]+'" ':'aria-disabled="true" ')+'aria-pressed="'+on+'" style="border:2px solid '+(on?A3.a:'transparent')+(x[3]?'':';opacity:.5')+'" class="p-1.5 rounded-2xl text-left transition bg-slate-50'+(on?' shadow-xs':'')+'"><div style="height:62px;padding:10px;border-radius:12px;background:var(--theme-surface,#fff);border:1px solid var(--theme-border,#E2E8F0);overflow:hidden">'+x[4]+'</div><div class="flex items-center gap-1 mt-1.5 px-1"><div class="flex-1 min-w-0 text-[11px] font-extrabold leading-tight '+(on?'text-slate-900':'text-slate-600')+'">'+x[1]+'</div>'+(on?'<span style="width:18px;height:18px;border-radius:50%;background:'+A3.a+';color:'+A3.c+';display:flex;align-items:center;justify-content:center;flex:none"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>':'')+'</div><div class="text-[10px] text-slate-500 px-1 leading-snug">'+(x[3]?x[2]:'Segera tersedia')+'</div></button>'}).join('')+'</div>');
-  var SH1=[['imsak','Imsak'],['terbit','Terbit'],['ishraq','Ishraq'],['dhuha','Dhuha'],['tengah','Tengah malam'],['qiyam','Qiyam'],['terlarang','Waktu terlarang sholat'],['fase','Fase waktu sholat']],
-   SH2=[['sekarang','Kartu "Sekarang"','Fase waktu yang sedang berjalan beserta penghitung mundur'],['catat','Pencatatan sholat','Centang harian dan tombol progres'],['haid','Siklus haid dan nifas','Baris kecil di bawah tombol catat sholat'],['kiblat','Tombol arah kiblat','Pintasan di sisi kiri tanggal'],['hijri','Tanggal Hijriyah','Di bawah tanggal Masehi'],['metode','Catatan metode','Keterangan Subuh, Isya, dan ihtiyath di bagian bawah'],['panduan','Panduan di Fase waktu sholat','Catatan kecil di dalam kartu fase']],
-   SHN=SH1.concat(SH2).filter(function(x){return C.show[x[0]]}).length,SHL='<div class="text-[11px] font-extrabold text-slate-700 pt-1">';
-  h+=shCD('show',shIC.eye,'Yang Ditampilkan','Sembunyikan baris waktu, kartu, dan tombol yang tidak dipakai',SHN+' dari '+(SH1.length+SH2.length)+' aktif','<div>'+SHL+'Baris waktu</div>'+SH1.map(function(x){return TG(x[1],'','show.'+x[0])}).join('')+SHL+'Detik di header atas</div>'+[['dcd','Detik hitung mundur'],['dlewat','Detik waktu sudah lewat'],['djam','Detik jam sekarang']].map(function(x){return TG(x[1],'','show.'+x[0])}).join('')+SHL+'Kartu dan tombol</div>'+SH2.map(function(x){return TG(x[1],x[2],'show.'+x[0])}).join('')+'</div>');
+  var SHG=[['Waktu tambahan',[['imsak','Imsak'],['terbit','Terbit'],['ishraq','Ishraq'],['dhuha','Dhuha'],['tengah','Tengah malam'],['qiyam','Qiyam'],['terlarang','Waktu terlarang']]],
+    ['Kartu & info',[['sekarang','Kartu Sekarang'],['fase','Fase waktu'],['panduan','Panduan fase'],['haid','Haid & nifas'],['hijri','Tanggal Hijriyah'],['metode','Catatan metode']]],
+    ['Tombol',[['catat','Pencatat sholat'],['progres','Progres sholat'],['kiblat','Arah kiblat']]],
+    ['Tampilkan detik',[['dcd','Hitung mundur'],['dlewat','Waktu lewat'],['djam','Jam sekarang']]]],
+   SHA=shAC(),SHT=0,SHN=0,SHH=SHG.map(function(g){return '<div class="text-[11px] font-extrabold text-slate-700 pt-3 pb-1.5">'+g[0]+'</div><div class="grid grid-cols-2 gap-2">'+g[1].map(function(x){var on=!!C.show[x[0]];SHT++;if(on)SHN++;
+     return '<button type="button" role="switch" aria-checked="'+on+'" data-p="show.'+x[0]+'" data-t="1" class="sh-tg" style="--a:'+SHA.a+';--c:'+SHA.c+'"><span>'+x[1]+'</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i></button>'}).join('')+'</div>'}).join('');
+  h+=shCD('show',shIC.eye,'Yang Ditampilkan','Ketuk untuk menampilkan atau menyembunyikan',SHN+' dari '+SHT+' aktif','<div>'+SHH+'</div>');
   h+=shGH('Bagian Atas','Lingkaran, model, dan ukuran teks');
   var A2=shAC(),dmH='',DM=[['klasik','Klasik','Cincin waktu, penanda titik, fase bulan'],['orbit','Orbit','Titik waktu berlabel, busur kemajuan, matahari/bulan di tengah'],['matahari','Matahari','Penanda berupa matahari saat siang'],['lintasan','Siang & Malam','Lintasan matahari dan bulan'],['minimal','Jam Romawi','Jarum jam, angka Romawi dan menit, orbit waktu sholat'],['fase','Jam Analog','Jarum jam sederhana dengan orbit waktu sholat']],dsel=C.dialStyle||'klasik';
   if(C.showDial){var nw=new Date(),LL=null;try{LL=load()}catch(e){}
