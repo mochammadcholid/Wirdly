@@ -15663,7 +15663,20 @@ html[data-ic-pack="custom"][data-ci-time="image"] #dkm-sh [data-k="time"] .dkm-i
       if (a === 'th') { var qm = b.closest('.cal-qm'); if (qm) qm.classList.remove('open'); thForm(); return; }
       if (a === 'lwgo') { loUpdate(); return; }
       if (a === 'lwx') { if (lwDis.indexOf(y) < 0) lwDis.push(y); try { localStorage.setItem(LW_K, JSON.stringify(lwDis)); } catch (er) {} renderC(); return; }
-      if (a === 'menu') { var qm = b.parentNode.querySelector('.cal-qm'); if (qm) { var on = !qm.classList.contains('open'); qm.classList.toggle('open', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); } return; }
+      if (a === 'menu') {
+        var qm = b.parentNode.querySelector('.cal-qm'); if (!qm) return;
+        var po = document.createElement('div'); po.id = 'cal-pop';
+        po.innerHTML = '<div class="cp-bx" role="dialog" aria-label="Tambah"><b class="cp-h">' + new Date(y, m, sel).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' }) + '</b><div class="cp-g">' + qm.innerHTML + '</div></div>';
+        po.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (e.target === po) { po.remove(); return; }
+          var el = e.target.closest('.cp-g>*'); if (!el) return;
+          e.preventDefault();
+          var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+          po.remove(); if (qm.children[i]) qm.children[i].click();
+        });
+        document.body.appendChild(po); return;
+      }
       if (a === 'pc') { agForm = false; agPopSync(); return; }
       if (a === 'sa') { agSubAdd(); return; }
       if (a === 'sx') { agSub.splice(+b.getAttribute('data-i'), 1); $('ag-sl').innerHTML = agSl(); return; }
@@ -15766,7 +15779,7 @@ html[data-ic-pack="custom"][data-ci-time="image"] #dkm-sh [data-k="time"] .dkm-i
         '<div class="cal-day">' + dd.toLocaleDateString('id-ID', { weekday: 'long' }) + (pasaranOn && !wetonOn ? ' ' + P[pi(y, m, sel)] : '') + '</div>' +
         (wetonOn ? '<div class="cal-meta">Weton: ' + dd.toLocaleDateString('id-ID', { weekday: 'long' }) + ' ' + P[pi(y, m, sel)] + '</div>' : '') +
         (dvH === 'h' && hs(y, m, sel) ? '' : '<div class="cal-meta">' + dd.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) + '</div>') +
-        (hh ? '<div class="cal-meta cal-hj">' + hh + '</div>' : '') + '</div><span class="cal-q"><button type="button" class="cal-qb" data-ag="menu" aria-label="Tambah" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="cal-qm"><button type="button" data-ag="th"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.4 5 5.6.7-4 3.8 1 5.5-5-2.7-5 2.7 1-5.5-4-3.8 5.6-.7z"/></svg>Acara tahunan</button><button type="button" data-ag="bg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Bagikan bulan ini</button><button type="button" data-ag="form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Agenda</button>' + (window.WPH ? WPH.addBtn(y, m, sel, '', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="M4 17l5-4 4 3 3-2 4 3"/></svg>Foto') : '') + '</div></span></div>' + bh + agHtml() + lwHtml();
+        (hh ? '<div class="cal-meta cal-hj">' + hh + '</div>' : '') + '</div><span class="cal-q"><button type="button" class="cal-qb" data-ag="menu" aria-label="Tambah" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="cal-qm"><button type="button" data-ag="form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Agenda</button>' + (window.WPH ? WPH.addBtn(y, m, sel, '', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="M4 17l5-4 4 3 3-2 4 3"/></svg>Foto') : '') + '<button type="button" data-ag="th"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.4 5 5.6.7-4 3.8 1 5.5-5-2.7-5 2.7 1-5.5-4-3.8 5.6-.7z"/></svg>Acara tahunan</button><button type="button" data-ag="bg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.8"/><circle cx="6" cy="12" r="2.8"/><circle cx="18" cy="19" r="2.8"/><path d="M8.5 10.6l7-4.2M8.5 13.4l7 4.2"/></svg>Bagikan bulan</button></div></span></div>' + bh + agHtml() + lwHtml();
       renderH();
       renderNext();
     }
@@ -24670,6 +24683,14 @@ html[data-sh-open] #gs-bg-glow,html[data-sh-open] #gs-bg-tint{z-index:9001!impor
 #sh-jad-ov>.bga-layer{z-index:-1}#sh-jad-ov[data-bga="0"]>.bga-layer{display:none!important}
 #sh-jad-ov :is(.pg-card,.pg-x,.pg-nv button,.pg-t button:not(.on),.jd-k:not(.on)){background:color-mix(in srgb,var(--theme-surface,#fff) 55%,transparent)}
 #cal-modal .cal-qm button{white-space:nowrap}
+#cal-pop{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(15,23,42,.42);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:calPopBg .18s ease}
+#cal-pop .cp-bx{width:100%;max-width:310px;padding:18px;border-radius:28px;background:var(--theme-surface,#fff);color:var(--theme-text,#0F172A);box-shadow:0 24px 60px rgba(0,0,0,.28);animation:calPop .24s cubic-bezier(.3,1.4,.5,1)}
+#cal-pop .cp-h{display:block;margin-bottom:14px;text-align:center;font-size:14px;font-weight:800}
+#cal-pop .cp-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#cal-pop .cp-g>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:88px;padding:12px 6px;border:0;border-radius:20px;background:color-mix(in srgb,var(--theme-text,#0F172A) 6%,transparent);color:inherit;font:inherit;font-size:12.5px;font-weight:700;text-align:center;outline:0;-webkit-tap-highlight-color:transparent}
+#cal-pop .cp-g>*:active{transform:scale(.95)}
+#cal-pop .cp-g svg{width:24px;height:24px;flex:none}
+@keyframes calPopBg{from{opacity:0}}@keyframes calPop{from{opacity:0;transform:scale(.9)}}
 #th-ov{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,.45)}
 #th-ov .th-bx{width:100%;max-width:340px;display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:22px;background:var(--theme-surface,#fff);color:var(--theme-text,#0F172A)}
 #th-ov .th-r{display:flex;gap:8px}
