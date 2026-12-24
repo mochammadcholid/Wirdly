@@ -24888,6 +24888,12 @@ button.pg-d:active{transform:scale(.92)}
 #sh-qb.on{display:flex;animation:shIn .25s var(--ux-ease,ease)}
 #sh-qb button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #qb-body{flex:1;min-height:0;display:flex;flex-direction:column}
+#qb-rb{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+#qb-rb>.qb-pn{flex:none;flex-direction:column;container-type:normal;gap:10px;padding:14px 12px 16px}#qb-rb .qb-dial{width:min(100%,360px);height:auto}#rb-d svg{display:block;width:100%;height:100%}
+#rb-st{font-size:18px;font-weight:800;line-height:1.35;text-align:center;color:var(--theme-accent,#475569)}
+#qb-rb>.qb-bt{flex:none;margin-bottom:10px}
+#qb-rb .rb-cd{margin:0 12px;padding:14px 20px;border-radius:28px;background:color-mix(in srgb,var(--theme-text,#1E293B) 5%,var(--theme-bg,#F5F7F9))}
+#qb-rb summary{cursor:pointer;font-size:14px;font-weight:800}#qb-rb h4{margin:12px 0 4px;font-size:13px}#qb-rb ol{margin:0;padding-left:20px;font-size:12.5px;line-height:1.55;color:var(--theme-muted,#64748B)}
 .qb-st{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:8px;padding:14px 20px 12px;background:var(--theme-surface,#fff)}
 .qb-st>div{min-width:0}
 .qb-st span{display:block;font-size:11.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--theme-muted,#64748B)}
@@ -25642,6 +25648,7 @@ function qbPaint(){
  qbS.al=al;
 }
 function qbOri(e){
+ if(qbS.rb)rbLevel(e);
  var h=null;
  if(e.webkitCompassHeading!=null)h=e.webkitCompassHeading;
  else if(e.absolute===true&&e.alpha!=null)h=360-e.alpha;
@@ -25695,20 +25702,85 @@ function qbMapInit(){
  mp.fitBounds(L.latLngBounds(pts),{padding:[44,44]});
  qbS.map=mp;
 }
+/* ===== Rubu' : kiblat dari bayangan matahari ===== */
+function rbSun(la,lo,w){var R=Math.PI/180,t=w/864e5+2440587.5-2451545,g=(357.529+.98560028*t)*R,
+ L=(280.459+.98564736*t+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,e=(23.439-36e-8*t)*R,
+ ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),dc=Math.asin(Math.sin(e)*Math.sin(L)),
+ H=(280.46061837+360.98564736629*t+lo)*R-ra,p=la*R;
+ return{az:(Math.atan2(-Math.sin(H),Math.tan(dc)*Math.cos(p)-Math.sin(p)*Math.cos(H))/R+360)%360,
+ alt:Math.asin(Math.sin(p)*Math.sin(dc)+Math.cos(p)*Math.cos(dc)*Math.cos(H))/R}}
+function rbJam(la,lo,q){var m=new Date().setHours(0,0,0,0),r=[];
+ [[q,'hadap matahari'],[q+180,'hadap bayangan']].forEach(function(x){var p,i,w,s,d;
+  for(i=0;i<1440;i++){w=m+i*6e4;s=rbSun(la,lo,w);d=((s.az-x[0]+540)%360+360)%360-180;
+   if(s.alt>5&&s.alt<80&&p!==undefined&&p*d<=0&&Math.abs(d-p)<90)r.push([w,x[1]]);p=d}});
+ return r.length?r.sort(function(a,b){return a[0]-b[0]}).map(function(x){return new Date(x[0]).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+' '+x[1]}).join(' \u00B7 '):'Tidak ada hari ini'}
+function rbRashdul(){var now=Date.now(),t,y,k,s;
+ for(y=new Date().getFullYear();!t;y++){k=y%4===0?1:0;t=[Date.UTC(y,4,28-k,9,18),Date.UTC(y,6,16-k,9,27)].filter(function(x){return x+3e5>now})[0]}
+ s=Math.ceil((t-now)/6e4);
+ return new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+(s>0?' ('+(s>1440?Math.floor(s/1440)+' hari':Math.floor(s/60)+' jam '+s%60+' menit')+' lagi)':' (sekarang!)')}
+function rbDial(q,north,ok){
+ var R=Math.PI/180,T='var(--theme-text,#1E293B)',BG='var(--theme-bg,#F5F7F9)',AC='var(--theme-accent,#475569)',i,h,st,
+ mix=function(c,p){return 'color-mix(in srgb,'+c+' '+p+'%,'+BG+')'},
+ ring=function(r,f,c,w){return '<circle r="'+r+'" style="fill:'+f+';stroke:'+c+';stroke-width:'+w+'"/>'},
+ lbl=function(a,r,t,f,c,o){return '<text x="'+(r*Math.sin(a*R)).toFixed(1)+'" y="'+(-r*Math.cos(a*R)+f*.35).toFixed(1)+'" text-anchor="middle" font-size="'+f+'" font-weight="600" opacity="'+(o||1)+'" style="fill:'+c+'">'+t+'</text>'};
+ st=(window.SHOLAT_CFG&&window.SHOLAT_CFG.qbStyle)||'klasik';
+ h=st==='minimal'?ring(158,'none',mix(T,40),2)
+ :st==='tebal'?ring(155,mix(AC,26),AC,6)+ring(128,mix(T,8),'none',0)+ring(98,BG,'none',0)
+ :st==='titik'?ring(158,mix(T,9),'none',0)+ring(120,mix(T,6),'none',0)
+ :ring(158,mix(T,10),'none',0)+ring(134,mix(AC,34),'none',0)+ring(98,mix(T,7),'none',0);
+ for(i=0;i<360;i+=2)h+='<path transform="rotate('+(north+i).toFixed(1)+')" d="M0 -154v'+(i%30===0?19:i%10===0?12:7)+'" style="stroke:'+T+';stroke-width:'+(i%30===0?2.6:i%10===0?1.5:.8)+';opacity:'+(i%30===0?1:i%10===0?.9:.7)+'"/>';
+ for(i=0;i<360;i+=30)h+=lbl(north+i,118,i,11,T,.9);
+ QBN.forEach(function(t,i){h+=lbl(north+i*45,i%2?74:76,t,i%2?13:21,i?T:AC,i%2?.45:1)});
+ if(ok)h+='<path d="M0 0V-96" style="stroke:'+T+';stroke-width:8;stroke-linecap:round;opacity:.4"/>'+lbl(28,42,'bayangan',9,T,.7);
+ i=(q+north)*R;
+ h+='<g transform="rotate('+(q+north).toFixed(1)+')"><path d="M0 -92L6 0L0 22L-6 0Z" style="fill:'+AC+'"/>'
+  +'<g transform="translate(0 -141)" style="fill:'+BG+';stroke:'+T+';stroke-width:2.2;stroke-linejoin:round"><path d="M0 -15L14 -7V8L0 16L-14 8V-7Z"/><path fill="none" d="M-14 -7L0 1L14 -7M0 1V16"/></g></g>'
+  +ring(7,BG,AC,2.5)+ring(2.5,T,'none',0)
+  +'<g id="rb-lv" display="none"><circle r="38" style="fill:'+BG+';fill-opacity:.55;stroke:'+T+'"/><path d="M-38 0H38M0 -38V38" style="stroke:'+T+';stroke-width:2"/><circle id="rb-bb" r="9"/></g>';
+ return '<svg viewBox="-160 -160 320 320" role="img" aria-label="Rubu\u2019 kiblat">'+h+'</svg>'}
+function rbBubble(){var v=qbEl('rb-bb'),g=qbS.tl;if(!v||!g)return;
+ var c=function(x){return Math.max(-28,Math.min(28,x*5))},f=qbS.flat=Math.hypot(g[0],g[1])<(qbS.flat?2:1.2);
+ qbEl('rb-lv').removeAttribute('display');v.setAttribute('cx',f?0:c(-g[1]));v.setAttribute('cy',f?0:c(-g[0]));v.style.fill=f?'#1F9D63':'var(--theme-muted,#64748B)'}
+function rbLevel(e){if(e.beta==null||e.gamma==null)return;var t=qbS.tl;
+ qbS.tl=t?[t[0]+(e.beta-t[0])*.2,t[1]+(e.gamma-t[1])*.2]:[e.beta,e.gamma];rbBubble()}
+function rbDraw(){var box=qbEl('rb-d');if(!box)return;
+ var P=load(),q=qibla(P.lat,P.lon).b,s=rbSun(P.lat,P.lon,Date.now()),ok=s.alt>5&&s.alt<80,b=Math.round((q-s.az-180+1080)%360)%360;
+ box.innerHTML=rbDial(q,ok?-(s.az+180):0,ok);rbBubble();
+ qbEl('rb-st').textContent=ok?'Hadap bayangan, putar '+(b>180?360-b:b)+'\u00B0 ke '+(b>180?'kiri':'kanan'):s.alt<=5?'Matahari rendah \u00B7 utara di atas':'Matahari di atas kepala \u00B7 utara di atas';
+ qbEl('rb-az').textContent=ok?Math.round(s.az)%360+'\u00B0':'\u2014';
+ qbEl('rb-pt').textContent=ok?(b>180?360-b:b)+'\u00B0':'\u2014';
+ qbEl('rb-in').textContent=Math.round(q)%360+'\u00B0';
+ qbEl('rb-jb').textContent=rbJam(P.lat,P.lon,q);qbEl('rb-rq').textContent=rbRashdul()}
+function rbHtml(P){
+ var li=function(a){return '<ol><li>'+a.join('</li><li>')+'</li></ol>'};
+ return '<div id="qb-rb" style="display:none"><div class="qb-pn"><div class="qb-dial" id="rb-d"></div><div id="rb-st" aria-live="polite"></div></div>'
+  +'<div class="qb-bt"><div class="qb-tx"><div class="qb-st"><div><span>Matahari</span><b id="rb-az"></b></div><div class="c"><span>Putar</span><b id="rb-pt"></b></div><div class="r"><span>Kiblat</span><b id="rb-in"></b></div></div>'
+  +'<div class="qb-ft">'
++'<div class="qb-row">'+IC('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')+'<div class="qb-lc"><small>Bayangan kiblat hari ini</small><span id="rb-jb"></span></div></div>'
++'<div class="qb-row">'+IC('<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9z"/><path d="M4 7.500l8 4.500 8-4.500M12 12v9"/>')+'<div class="qb-lc"><small>Rashdul kiblat</small><span id="rb-rq"></span></div></div>'
++'<div class="qb-row">'+IC('<path d="M12 21s-7-6.2-7-11.500A7 7 0 0 1 19 9.500C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>')+'<div class="qb-lc"><small>Lokasi</small><span>'+lesc(P.name)+'</span></div></div>'
+  +'</div></div></div>'
+ +'<details class="rb-cd"><summary>Cara memakai</summary>'
+ +'<h4>Piringan dan pulpen (paling teliti)</h4>'+li(['Siapkan pulpen atau lidi yang lurus.','Letakkan HP di tempat yang kena matahari.','Ratakan sampai bola di tengah diam dan berwarna hijau.','Tegakkan pulpen di titik tengah piringan. Pegang ujung atasnya agar tetap tegak.','Putar HP pelan-pelan sampai bayangan pulpen menimpa garis bayangan.','Arah jarum Ka\u2019bah adalah kiblat.'])
+ +'<h4>Bayangan badan (tanpa pulpen)</h4>'+li(['Berdiri membelakangi matahari.','Hadap lurus ke bayangan badan.','Putar badan sesuai angka dan arah di atas piringan.'])
+ +'<h4>Jam bayangan kiblat</h4>'+li(['Tunggu jam yang tertulis.','Ikuti petunjuknya: hadap bayangan, atau hadap ke arah matahari tanpa menatapnya.'])
+ +'<h4>Rashdul kiblat</h4>'+li(['Pada tanggal dan jam tersebut, tegakkan tiang atau gantung bandul.','Arah dari ujung bayangan ke tiang adalah kiblat.'])+'</details></div>'}
 function qbTab(t){
  if(!qb)return;
  qb.querySelectorAll('.qb-tab').forEach(function(b){b.classList.toggle('on',b.dataset.qt===t)});
  var pn=qbEl('qb-pn'),mp=qbEl('qb-mp'),m=qbEl('qb-mm');
  pn.style.display=t==='k'?'':'none';mp.style.display=t==='p'?'':'none';
+ var rb=qbEl('qb-rb'),bt=qb.querySelector('#qb-body>.qb-bt');if(rb)rb.style.display=t==='r'?'':'none';if(bt)bt.style.display=t==='r'?'none':'';
+ clearInterval(qbS.rbt);qbS.rb=t==='r';if(qbS.rb){rbDraw();qbS.rbt=setInterval(rbDraw,10000)}
  if(t!=='p'){if(m)m.textContent='';return}
  if(m)m.textContent='Memuat peta\u2026';
  qbLoadLf(function(){if(m)m.textContent='Garis menunjukkan arah kiblat dari lokasimu ke Ka\u2019bah.';qbMapInit()},function(){if(m)m.textContent='Peta perlu koneksi internet. Coba lagi saat online.'});
 }
-function closeQb(){qbStop();if(qbS.map){try{qbS.map.remove()}catch(e){}qbS.map=null}if(qb)qb.classList.remove('on');document.documentElement.removeAttribute('data-sh-lk')}
+function closeQb(){clearInterval(qbS.rbt);qbS.rb=false;qbStop();if(qbS.map){try{qbS.map.remove()}catch(e){}qbS.map=null}if(qb)qb.classList.remove('on');document.documentElement.removeAttribute('data-sh-lk')}
 function openQb(){
  if(!qb){
   qb=document.createElement('div');qb.id='sh-qb';
-  qb.innerHTML='<div class="lk-top"><button type="button" id="qb-back" class="lk-ib" aria-label="Kembali">'+IC('<path d="M15 5c-4 3-6 5.2-6 7s2 4 6 7"/>')+'</button><h2>Arah Kiblat</h2><div class="qb-tabs"><button type="button" class="qb-tab on" data-qt="k">Kompas</button><button type="button" class="qb-tab" data-qt="p">Peta</button></div></div><div id="qb-body"></div>';
+  qb.innerHTML='<div class="lk-top"><button type="button" id="qb-back" class="lk-ib" aria-label="Kembali">'+IC('<path d="M15 5c-4 3-6 5.2-6 7s2 4 6 7"/>')+'</button><h2>Arah Kiblat</h2><div class="qb-tabs"><button type="button" class="qb-tab on" data-qt="k">Kompas</button><button type="button" class="qb-tab" data-qt="p">Peta</button><button type="button" class="qb-tab" data-qt="r">Rubu\u2019</button></div></div><div id="qb-body"></div>';
   document.body.appendChild(qb);
   qb.querySelector('#qb-back').onclick=closeQb;
   qb.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-qt]');if(b)qbTab(b.dataset.qt);
@@ -25719,7 +25791,7 @@ function openQb(){
  var L=load(),q=qibla(L.lat,L.lon),nm=['Utara','Timur Laut','Timur','Tenggara','Selatan','Barat Daya','Barat','Barat Laut'][Math.round(q.b/45)%8],
  deg=Math.round(q.b)%360,km=Math.round(q.d).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
  qbS.q=q.b;qbS.h=null;qbS.al=false;
- qb.querySelector('#qb-body').innerHTML='<div class="qb-pn" id="qb-pn"><button type="button" id="qb-cal" aria-label="Kalibrasi kompas">'+IC('<path d="M12 12c-2-3-4-4.500-6-4.500a4.500 4.500 0 0 0 0 9c2 0 4-1.500 6-4.500s4-4.500 6-4.500a4.500 4.500 0 0 1 0 9c-2 0-4-1.500-6-4.500z"/>')+'</button><div class="qb-dial">'+qbDial(q.b,0)+'</div></div><div class="qb-pn" id="qb-mp" style="display:none"><div id="qb-map"></div></div>'
+ qb.querySelector('#qb-body').innerHTML='<div class="qb-pn" id="qb-pn"><button type="button" id="qb-cal" aria-label="Kalibrasi kompas">'+IC('<path d="M12 12c-2-3-4-4.500-6-4.500a4.500 4.500 0 0 0 0 9c2 0 4-1.500 6-4.500s4-4.500 6-4.500a4.500 4.500 0 0 1 0 9c-2 0-4-1.500-6-4.500z"/>')+'</button><div class="qb-dial">'+qbDial(q.b,0)+'</div></div><div class="qb-pn" id="qb-mp" style="display:none"><div id="qb-map"></div></div>'+rbHtml(L)
   +'<div class="qb-bt"><div class="qb-tx"><div class="qb-st"><div><span>Utara sejati</span><b id="qb-hd">0\u00B0 U</b></div><div class="c"><span>Ka\u2019bah</span><b id="qb-ka">'+((360-deg)%360)+'\u00B0</b></div><div class="r"><span>Medan magnet</span><b id="qb-mg">\u2014 \u00B5T</b></div></div><div class="qb-ft"><div class="qb-hint" id="qb-hint"></div>'
   +'<div class="qb-row">'+IC('<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9z"/><path d="M4 7.500l8 4.500 8-4.500M12 12v9"/>')+'<span>'+deg+'\u00B0 '+nm+' dari Utara Sejati</span></div>'
   +'<div class="qb-row">'+IC('<path d="M12 21s-7-6.2-7-11.500A7 7 0 0 1 19 9.500C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>')+'<div class="qb-lc"><span>'+lesc(L.name)+'</span><small>\u00B1 '+km+' km dari Ka\u2019bah \u00B7 letakkan HP datar agar akurat</small></div></div>'
@@ -25728,7 +25800,7 @@ function openQb(){
   +'<div class="cd-cd"><div class="cd-r h"><span>Sensor</span><span>Akurasi</span></div><div class="cd-r"><span>Medan Magnet</span><span id="qb-ca1">\u2014</span></div><div class="cd-r"><span>Akselerometer</span><span id="qb-ca2">\u2014</span></div></div>'
   +'<div class="cd-cd">Kalibrasikan perangkat Anda dengan menggerakkannya dalam 3 arah seperti gambar di bawah ini dan jauhkanlah dari medan magnet.<span class="cd-ph" aria-hidden="true"></span>Jika sensor akurasi masih tetap lemah, Anda salah melakukan kalibrasi atau kemungkinan ada masalah dengan sensor perangkat Anda.</div>'
   +'<button type="button" class="cd-ok" id="qb-cdok">Selesai</button></div></div>';
- qb.classList.add('on');document.documentElement.setAttribute('data-sh-lk','1');
+ qb.classList.add('on');document.documentElement.setAttribute('data-sh-lk','1');qbTab('k');
  qb.setAttribute('data-bga',(window.SHOLAT_CFG||{}).bga===false?'0':'1');if(typeof bgAnimApply==='function')bgAnimApply();
  if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
   DeviceOrientationEvent.requestPermission().then(function(r){if(r==='granted')qbStart();else{var m=qbEl('qb-ms');if(m)m.textContent='Izin sensor ditolak. Aktifkan izin gerak dan orientasi di pengaturan browser.'}}).catch(function(){qbStart()});
