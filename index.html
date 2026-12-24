@@ -8044,7 +8044,7 @@ html[data-ic-pack="custom"][data-ci-time="image"] #dkm-sh [data-k="time"] .dkm-i
       }
       if (style === 'custom_sketch') extra = bgaSketchSel().join(',');
       const sig = 'v5|' + style + '|' + color + (color === 'custom' ? bgaCustomHex() : '') + '|' + (style === 'none' ? '' : bgaDirFor(style)) + '|' + extra;
-      ['#module-maktabah', '#module-tasbih', '#cal-modal .cal-panel', '#sh-root', '#sh-qb', '#sh-prog-ov', '#wq', '#nt-root', '#psa-pg', '#wt-ov'].concat(window.wrBgaSelList ? window.wrBgaSelList() : []).forEach(sel => {
+      ['#module-maktabah', '#module-tasbih', '#cal-modal .cal-panel', '#sh-root', '#sh-qb', '#sh-prog-ov', '#sh-jad-ov', '#wq', '#nt-root', '#psa-pg', '#wt-ov'].concat(window.wrBgaSelList ? window.wrBgaSelList() : []).forEach(sel => {
         const mod = document.querySelector(sel);
         if (!mod) return;
         let layer = mod.querySelector(':scope > .bga-layer');
@@ -24581,6 +24581,9 @@ html[data-sh-open] #gs-bg-glow,html[data-sh-open] #gs-bg-tint{z-index:9001!impor
 .sh-hdr{display:flex;align-items:center;justify-content:space-between;margin-top:6px;padding:6px 10px;border-radius:10px;background:rgba(148,163,184,.14)}
 .sh-hdr button{border:0;background:none;color:inherit;font-size:18px;line-height:1;opacity:.6;padding:0 4px}
 /* Jadwal sholat bulanan */
+#sh-jad-ov{background-color:var(--theme-bg,#fff);background-image:var(--bg-image,none)}
+#sh-jad-ov>.bga-layer{z-index:-1}#sh-jad-ov[data-bga="0"]>.bga-layer{display:none!important}
+#sh-jad-ov :is(.pg-card,.pg-x,.pg-nv button,.pg-t button:not(.on),.jd-k:not(.on)){background:color-mix(in srgb,var(--theme-surface,#fff) 55%,transparent)}
 #sh-jad-ov .jd-h{display:block;margin-top:1px;font-size:11px;font-weight:700;color:var(--theme-muted,#64748B)}
 #sh-jad-ov .jd-c{padding:6px 6px 8px}
 #sh-jad-ov .jd-r{display:grid;grid-template-columns:34px repeat(6,1fr);align-items:center;text-align:center;padding:7px 0;border-radius:10px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
@@ -25257,6 +25260,7 @@ function shJad(){
   var g=ov.querySelector('.jd-g'),gx=0,gy=0;
   g.ontouchstart=function(e){gx=e.touches[0].clientX;gy=e.touches[0].clientY};
   g.ontouchend=function(e){var dx=e.changedTouches[0].clientX-gx,dy=e.changedTouches[0].clientY-gy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){cm=new Date(cm.getFullYear(),cm.getMonth()+(dx<0?1:-1),1);sel=1;draw()}};
+  ov.setAttribute('data-bga',(window.SHOLAT_CFG||{}).bga===false?'0':'1');if(typeof bgAnimApply==='function')bgAnimApply();
   var go=ov.querySelector('.jd-go');go.onclick=function(){day=new Date(+go.dataset.go);ov.remove();render()};
  }
  document.body.appendChild(ov);draw();
