@@ -2397,6 +2397,16 @@ body[data-app-theme="garis"][data-garis="polos"] #sh-root .sh-fb { border-color:
 body[data-app-theme="garis"] .wt-tzr .wt-czi:not(#_) { background: var(--gr-fill, transparent) !important; border: 1.5px solid var(--gr-line, var(--mt-card-border)) !important; }
 body[data-app-theme="garis"] .wt-cz-b .wt-czi:not(#_) { background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--gr-line, var(--mt-card-border)) !important; }
 body[data-app-theme="garis"] #sh-root #sh-top .sh-ib.m3-floating-pill { background: var(--gr-fill, transparent) !important; border: 1.5px solid var(--gr-line, var(--mt-card-border)) !important; }
+/* Transparan: poles tata letak zen menu Sholat */
+body[data-app-theme="garis"] #sh-root[data-shl="zen"]:not(#_) .sh-hd { border: 0 !important; background: transparent !important; padding-top: 10px !important; }
+body[data-app-theme="garis"] #sh-root[data-shl="zen"]:not(#_) .sh-r + .sh-r { border-top: 1px solid color-mix(in srgb, var(--mt-card-border, #94a3b8) 30%, transparent) !important; }
+/* Transparan: poles tata letak standar menu Sholat */
+body[data-app-theme="garis"] #sh-root[data-shl="standar"]:not(#_) .sh-hd { margin: 0 16px 10px !important; padding: 14px 16px 12px !important; border-radius: var(--ui-card-radius, 24px) !important; }
+body[data-app-theme="garis"] #sh-root[data-shl="standar"]:not(#_) .sh-c { padding: 0 !important; }
+body[data-app-theme="garis"] #sh-root[data-shl="standar"]:not(#_) .sh-r { padding: 13px 16px !important; border-radius: 16px !important; }
+body[data-app-theme="garis"] #sh-root[data-shl="standar"]:not(#_) .sh-r.s { padding: 10px 16px !important; }
+body[data-app-theme="garis"] #sh-root[data-shl="standar"]:not(#_) :is(.sh-hd, .sh-dn, .sh-r:not(.nx)) { border: 1px solid var(--gr-line, color-mix(in srgb, var(--mt-card-border, #94a3b8) 55%, transparent)) !important; }
+body[data-app-theme="garis"] #sh-root[data-shl="standar"]:not(#_) .sh-r.nx { margin-left: 0 !important; margin-right: 0 !important; background: color-mix(in srgb, var(--theme-accent, #475569) 12%, transparent) !important; border: 1.5px solid color-mix(in srgb, var(--theme-accent, #475569) 45%, transparent) !important; color: var(--theme-text) !important; box-shadow: none !important; }
 /* Transparan: Kalender */
 body[data-app-theme="garis"] #cal-modal :is(.pl-card, .hc-card, .hc-form, .td-item, .td-quick, .nt-fc, .pl-stat, .cal-detail, .cal-docks, .cal-qb, .hc-range, .sg-card:not([data-prs-card]), .sg-tile:not(.on)) { background: var(--gr-fill, transparent) !important; border: 1.5px solid var(--gr-line, var(--mt-card-border)) !important; box-shadow: none !important; }
 body[data-app-theme="garis"] #cal-modal .cal-btn:not(.cal-on):not(.cal-go) { background: var(--gr-fill, transparent) !important; border: 1.5px solid var(--gr-line, var(--mt-card-border)) !important; box-shadow: none !important; }
@@ -7640,7 +7650,42 @@ html[data-ic-pack="custom"][data-ci-time="image"] #dkm-sh [data-k="time"] .dkm-i
     function gsPickGroup(i) { gsIconGroup = i; gsIconSel = GS_EMOJI_ITEMS[GS_ICON_GROUPS[i][1]][0]; gsRenderIconPopup(); }
     function gsOpenIconPopup() { gsIconPop = true; gsRenderIconPopup(); }
     function gsCloseIconPopup() { gsIconPop = false; gsRenderIconPopup(); }
-    function gsPickIcon(k) { gsIconSel = k; gsRenderIconPopup(); }
+    function gsPickIcon(k) {
+      gsIconSel = k;
+      const el = document.getElementById('gsIconPopup');
+      const inp = el && el.querySelector('.ie-inp');
+      const it = GS_EMOJI_ITEMS.find(i => i[0] === k);
+      const isEmo = globalStudio.iconPack !== 'custom' || (globalStudio.customIcons || {})[k] === 'emoji';
+      if (!inp || inp !== document.activeElement || !it || !isEmo) { gsRenderIconPopup(); return; }
+      // Keyboard sedang terbuka: perbarui di tempat agar kolom isian tidak hilang
+      el.querySelectorAll('[data-ik]').forEach(b => {
+        const a = b.dataset.ik === k;
+        b.setAttribute('aria-pressed', a);
+        b.style.borderColor = a ? 'var(--accent)' : 'transparent';
+        b.style.background = a ? 'color-mix(in srgb, var(--accent) 12%, transparent)' : '';
+        b.classList.toggle('bg-slate-50', !a);
+      });
+      el.querySelector('[data-iname]').textContent = it[1];
+      inp.dataset.k = k;
+      inp.setAttribute('aria-label', 'Emoji ' + it[1]);
+      inp.value = (globalStudio.emojiMap || {})[k] || it[2];
+      inp.select();
+    }
+
+    function gsTypeEmoji(inp) {
+      const k = inp.dataset.k;
+      const first = gsEmoGraphemes(inp.value).pop();
+      const map = Object.assign({}, globalStudio.emojiMap);
+      if (first) map[k] = first; else delete map[k];
+      globalStudio.emojiMap = map;
+      saveGlobalStudio();
+      syncStudioToBothModules();
+      renderGlobalStudioBody();
+      const span = document.querySelector('#gsIconPopup [data-ik="' + k + '"] span');
+      const it = GS_EMOJI_ITEMS.find(i => i[0] === k);
+      if (span && it) span.textContent = first || it[2];
+      if (first) { inp.value = first; inp.select(); }
+    }
 
     function gsRenderIconPopup() {
       const sheet = document.getElementById('globalStudioSettingsSheet');
@@ -7683,17 +7728,17 @@ html[data-ic-pack="custom"][data-ci-time="image"] #dkm-sh [data-k="time"] .dkm-i
               const c = custom ? (gs.customIcons || {})[ik] || 'default' : 'emoji';
               const pic = (gs.customImages || {})[ik];
               const view = c === 'emoji' ? emo(ik, def) : c === 'image' && pic ? `<img src="${pic}" alt="" class="w-6 h-6">` : c === 'round' ? '●' : '<span class="text-[10px] opacity-50">Bawaan</span>';
-              return `<button type="button" onclick="gsPickIcon('${ik}')" aria-pressed="${ik === k}" style="border:2px solid ${ik === k ? 'var(--accent)' : 'transparent'};${ik === k ? 'background:color-mix(in srgb, var(--accent) 12%, transparent)' : ''}" class="chip-btn rounded-2xl ${ik === k ? '' : 'bg-slate-50'} py-2.5 px-0.5 flex flex-col items-center gap-1.5 transition">
+              return `<button type="button" onclick="gsPickIcon('${ik}')" onmousedown="event.preventDefault()" data-ik="${ik}" aria-pressed="${ik === k}" style="border:2px solid ${ik === k ? 'var(--accent)' : 'transparent'};${ik === k ? 'background:color-mix(in srgb, var(--accent) 12%, transparent)' : ''}" class="chip-btn rounded-2xl ${ik === k ? '' : 'bg-slate-50'} py-2.5 px-0.5 flex flex-col items-center gap-1.5 transition">
                 <span class="text-xl h-7 flex items-center">${view}</span><span class="text-[10px] font-bold leading-tight truncate w-full text-center">${name}</span></button>`;
             }).join('')}
           </div>
           <div class="px-4 pt-3 border-t border-slate-100 space-y-2.5 shrink-0" style="padding-bottom:calc(1rem + env(safe-area-inset-bottom, 0px))">
-            <div class="font-extrabold text-sm">${n}</div>
+            <div data-iname class="font-extrabold text-sm">${n}</div>
             ${custom ? `<div class="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-slate-100">
               ${[['default', 'Default'], ['round', 'Bulat'], ['emoji', 'Emoji'], ['image', 'Gambar']].map(([v, t]) =>
                 `<button type="button" onclick="gsSetCustomIcon('${k}', '${v}')" aria-pressed="${cur === v}" style="${cur === v ? on : ''}" class="chip-btn py-2.5 rounded-xl text-[11px] font-extrabold transition">${t}</button>`).join('')}
             </div>` : ''}
-            ${cur === 'emoji' ? `<input type="text" value="${emo(k, d)}" aria-label="Emoji ${n}" onfocus="this.select()" onchange="gsSetEmoji('${k}', this.value)" class="ie-inp w-full text-center text-xl py-1.5">` : ''}
+            ${cur === 'emoji' ? `<input type="text" value="${emo(k, d)}" aria-label="Emoji ${n}" data-k="${k}" onfocus="this.select()" oninput="gsTypeEmoji(this)" class="ie-inp w-full text-center text-xl py-1.5">` : ''}
             ${cur === 'image' ? `<div class="ie-up">
               <label>${img ? 'Ganti gambar' : 'Pilih gambar'}<input type="file" accept="image/png,image/jpeg,image/webp" onchange="gsUploadIcon('${k}', this)" class="sr-only"></label>
               ${img ? `<button type="button" onclick="gsRemoveIcon('${k}')">Hapus</button>` : ''}
@@ -19330,9 +19375,7 @@ function read(){
 #wr-pdf[data-pm=side][data-zb] #wr-pscroll{scroll-snap-type:none;overflow-y:auto}
 #wr-pdf[data-pm=side] #wr-ppages{flex-direction:row;align-items:stretch;gap:0;padding:0;height:max-content;min-height:100%}
 #wr-pdf[data-pm=side] .wr-pp{scroll-snap-align:center;scroll-snap-stop:always}
-#wr-pdf[data-pm=scroll]:not([data-zb]):not([data-asc]) #wr-pscroll{scroll-snap-type:y mandatory}
-#wr-pdf[data-pm=scroll]:not([data-zb]) #wr-ppages{padding-top:0;padding-bottom:0;gap:0}
-#wr-pdf[data-pm=scroll]:not([data-zb]) .wr-pp{scroll-snap-align:center;scroll-snap-stop:always}
+#wr-pdf[data-pm=scroll]:not([data-zb]) #wr-pscroll{overflow-x:hidden}
 #wr-pdf:not([data-ps]) #wr-ppos,#wr-pdf[data-ps=none] #wr-ppos{display:none!important}
 #wr-pscrub{flex:none;display:flex;align-items:center;gap:6px;padding:4px 8px calc(env(safe-area-inset-bottom,0px) + 4px);min-height:54px;box-sizing:border-box;background:var(--theme-surface,#fff);border-top:1px solid var(--theme-border,#E2E8F0);color:var(--theme-text,#334155);-webkit-user-select:none;user-select:none}
 #wr-pscrub button{flex:none;border:0;width:38px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;background:transparent;color:inherit;border-radius:12px;opacity:.75}
@@ -20671,7 +20714,7 @@ function pxOpen(p,blob){
 }
 function pxBuild(goCur){
  var sc=$('wr-pscroll'),box=$('wr-ppages'),side=PX.mode==='side',
-  fit=side||PX.zoom<=1,
+  fit=side,
   frac=goCur||side||!sc.scrollHeight?0:sc.scrollTop/sc.scrollHeight;
  PX.tok++;PX.r={};
  if(PX.io){PX.io.disconnect();PX.io=null}
@@ -20680,7 +20723,7 @@ function pxBuild(goCur){
  w=Math.max(120,w);h=Math.round(w*PX.ratio);PX.w=w;
  m=side?Math.max(8,(cw-w)/2):0;
  var my=Math.max(0,(sc.clientHeight-h)/2);
- for(var i=1;i<=PX.n;i++)html+='<div class="wr-pp" data-pg="'+i+'" style="width:'+w+'px;height:'+h+'px'+(side?';margin:6px '+m.toFixed(3)+'px 0':fit?';margin:'+my.toFixed(3)+'px 0':'')+'"></div>';
+ for(var i=1;i<=PX.n;i++)html+='<div class="wr-pp" data-pg="'+i+'" style="width:'+w+'px;height:'+h+'px'+(side?';margin:6px '+m.toFixed(3)+'px 0':'')+'"></div>';
  box.innerHTML=html;
  if('IntersectionObserver' in window){
   PX.io=new IntersectionObserver(function(es){
@@ -20688,7 +20731,7 @@ function pxBuild(goCur){
   },{root:sc,rootMargin:side?'0px 120%':'120% 0px'});
   Array.prototype.forEach.call(box.children,function(c){PX.io.observe(c)});
  }
- if(goCur||fit)pxGo(PX.cur);else sc.scrollTop=frac*sc.scrollHeight;
+ if(goCur||side)pxGo(PX.cur);else sc.scrollTop=frac*sc.scrollHeight;
  pxPos();
 }
 function pxRender(i){
@@ -20748,19 +20791,8 @@ function pxScroll(){
  clearTimeout(PX.st);PX.st=setTimeout(pxSettle,160);
 }
 function pxSettle(){
- var el=$('wr-pdf');
- if(PX.touch||!PX.doc||el.hasAttribute('data-asc'))return;
- pxPos();
- var sc=$('wr-pscroll'),t=$('wr-ppages').children[PX.cur-1];
- if(!t||!sc.clientWidth)return;
- /* halaman muat/sedikit lebih besar dari layar: ke tengah; jauh lebih besar (zoom): tetap bisa digeser di dalam halaman */
- var fit=function(pos,start,size,view){var ex=size-view;return ex<=view*.35?start+ex/2:Math.max(start,Math.min(start+ex,pos))};
- var side=PX.mode==='side',x=sc.scrollLeft,y=sc.scrollTop,
-  wx=side||PX.zoom>1?fit(x,t.offsetLeft,t.offsetWidth,sc.clientWidth):x,
-  wy=side?y:fit(y,t.offsetTop,t.offsetHeight,sc.clientHeight);
- wx=Math.max(0,Math.min(sc.scrollWidth-sc.clientWidth,wx));
- wy=Math.max(0,Math.min(sc.scrollHeight-sc.clientHeight,wy));
- if((Math.abs(x-wx)>2||Math.abs(y-wy)>2)&&sc.scrollTo)sc.scrollTo({left:wx,top:wy,behavior:'smooth'});
+ /* tanpa tarikan skrip: mode samping memakai snap CSS, mode bawah bergulir bebas */
+ if(!PX.touch&&PX.doc)pxPos();
 }
 function pxSaveLp(){
  if(!PX.p)return;
@@ -20881,7 +20913,7 @@ function pxWire(){
    if(x>.72){pxStep(1);return}
   }
   $('wr-pdf').classList.toggle('hid');
-  if(PX.mode==='side'||PX.zoom<=1)pxBuild(true);
+  if(PX.mode==='side')pxBuild(true);
  });
  $('wr-pset').addEventListener('click',pxSetClick);
  $('wr-pset').addEventListener('input',function(e){if(e.target.getAttribute('data-pbr')){lsSet('wirdly_wr_pb',e.target.value);pxStyle()}});
