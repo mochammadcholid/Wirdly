@@ -24585,6 +24585,25 @@ html[data-sh-open] #gs-bg-glow,html[data-sh-open] #gs-bg-tint{z-index:9001!impor
 #sh-jad-ov .jd-c{padding:6px 6px 8px}
 #sh-jad-ov .jd-r{display:grid;grid-template-columns:34px repeat(6,1fr);align-items:center;text-align:center;padding:7px 0;border-radius:10px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
 #sh-jad-ov .jd-r[data-t]{cursor:pointer}
+#sh-jad-ov .jd-r[data-t]:not(.td):nth-child(odd){background:color-mix(in srgb,var(--theme-text,#0F172A) 5%,transparent)}
+#sh-jad-ov .jd-hd{position:sticky;top:0;z-index:1;box-shadow:0 -14px 0 var(--theme-surface-2,#F1F5F9);background:var(--theme-surface-2,#F1F5F9);font-size:10.5px}
+#sh-jad-ov .jd-i .jd-r{grid-template-columns:52px 1fr 1.4fr;font-size:14px}
+#sh-jad-ov .jd-n{font-size:16px;font-weight:800}
+#sh-jad-ov .jd-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:10px 8px;text-align:center}
+#sh-jad-ov .jd-g i{font-style:normal;font-size:10px;font-weight:700;opacity:.6}
+#sh-jad-ov .jd-k{min-height:44px;padding:4px 0;border:1.5px solid transparent;border-radius:12px;background:var(--theme-surface,#fff);color:var(--theme-text,#0F172A);font-size:13px;font-weight:800}
+#sh-jad-ov .jd-k small{display:block;font-size:10px;opacity:.65}
+#sh-jad-ov .jd-k.jm{color:var(--theme-accent,#475569)}
+#sh-jad-ov .jd-k.td{border-color:var(--theme-accent,#475569)}
+#sh-jad-ov .jd-k.on{background:var(--theme-accent,#475569);color:var(--theme-accent-contrast,#fff)}
+#sh-jad-ov .jd-cari{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;padding:8px 14px;border-radius:99px;background:var(--theme-surface-2,#F1F5F9);font-size:12px;font-weight:800}
+#sh-jad-ov .jd-cari input{border:0;background:transparent;color:inherit;font:inherit}
+#sh-jad-ov .jd-g{touch-action:pan-y}
+#sh-jad-ov .jd-t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+#sh-jad-ov .jd-t.jd-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+#sh-jad-ov .jd-t div{padding:8px 4px;border-radius:12px;background:var(--theme-surface,#fff);text-align:center;font-size:17px;font-weight:800}
+#sh-jad-ov .jd-t small{display:block;font-size:10px;opacity:.6}
+#sh-jad-ov .jd-go{width:100%;margin-top:10px;padding:10px;border:0;border-radius:99px;background:var(--theme-surface,#fff);color:var(--theme-text,#0F172A);font-size:12px;font-weight:800}
 #sh-jad-ov .jd-hd{position:sticky;top:-1px;z-index:1;padding:6px 0;font-size:10.5px;color:var(--theme-muted,#64748B);background:var(--theme-surface-2,#F1F5F9)}
 #sh-jad-ov .jd-d{display:flex;flex-direction:column;align-items:center;line-height:1.1}
 #sh-jad-ov .jd-d b{font-size:13px;font-weight:800}
@@ -25203,28 +25222,42 @@ function shTD(o){
 function shJad(){
  var old=document.getElementById('sh-jad-ov');if(old)old.remove();
  var ov=document.createElement('div');ov.id='sh-jad-ov';ov.className='pg-ov';
- var L=load(),td=new Date(),cm=new Date(day.getFullYear(),day.getMonth(),1),
+ var L=load(),td=new Date(),cm=new Date(day.getFullYear(),day.getMonth(),1),md='s',sel=day.getDate(),
  HN=['Min','Sen','Sel','Rab','Kam','Jum','Sab'],
  tf=function(d){return String(CK?sholatConv(d,CK,L):sholatFmt(d)).replace(/\s*(dini hari|pagi|siang|sore|malam)/g,'')},
  days=function(){var n=new Date(cm.getFullYear(),cm.getMonth()+1,0).getDate(),a=[];for(var i=1;i<=n;i++)a.push(new Date(cm.getFullYear(),cm.getMonth(),i));return a};
  function draw(){
   var ds=days(),h1=hijri(ds[0],0).replace(/^\d+\s/,''),h2=hijri(ds[ds.length-1],0).replace(/^\d+\s/,''),
   hl=h1===h2?h1:h1+' – '+h2.replace(/\s\d{4}$/,h1.slice(-4)===h2.slice(-4)?'':'');
-  var rows=ds.map(function(d){var T=sholatTimes(d,L),t=d.toDateString()===td.toDateString();
-   return '<div class="jd-r'+(t?' td':'')+(d.getDay()===5?' jm':'')+'" data-t="'+d.getTime()+'"><span class="jd-d"><b>'+d.getDate()+'</b><i>'+HN[d.getDay()]+'</i></span>'
-   +[T.subuh,T.terbit,T.zuhur,T.ashar,T.maghrib,T.isya].map(function(x){return '<span>'+tf(x)+'</span>'}).join('')+'</div>'}).join('');
+  var ist=md==='i',tb=function(T){var n=Math.round((12-T.h.istiwa)*60);return (n>0?'+':'')+n};
+  if(sel>ds.length)sel=ds.length;
+  var cells=['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(function(n){return '<i>'+n+'</i>'}).join('')+new Array((ds[0].getDay()+6)%7+1).join('<span></span>')
+   +ds.map(function(d){var n=d.getDate();return '<button type="button" class="jd-k'+(n===sel?' on':'')+(d.toDateString()===td.toDateString()?' td':'')+(d.getDay()===5?' jm':'')+'" data-d="'+n+'">'+n+(ist?'<small>'+tb(sholatTimes(d,L))+'</small>':'')+'</button>'}).join('');
+  var sd=ds[sel-1],ST=sholatTimes(sd,L),bx=function(n,v){return '<div><small>'+n+'</small>'+v+'</div>'},
+  det='<div class="pg-card"><b>'+['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][sd.getDay()]+', '+sel+' '+BL[sd.getMonth()]+'</b><div class="jd-t'+(ist?' jd-2':'')+'">'
+   +(ist?bx('Tambahan',tb(ST)+' menit')+bx('12.00 Istiwa\u2019',sholatFmt(ST.istiwa).replace(/\s*(dini hari|pagi|siang|sore|malam)/g,''))
+    :['subuh','terbit','zuhur','ashar','maghrib','isya'].map(function(k,i){return bx(['Subuh','Terbit','Dzuhur','Ashar','Maghrib','Isya'][i],tf(ST[k]))}).join(''))
+   +'</div><button type="button" class="jd-go" data-go="'+sd.getTime()+'">Buka tanggal ini</button></div>';
   ov.innerHTML='<div class="pg-h"><button type="button" class="pg-x" data-x="1" aria-label="Tutup">'+IC('<path d="M18 6 6 18M6 6l12 12"/>')+'</button><div>Jadwal sholat</div><span style="flex:1"></span><button type="button" class="pg-x" data-sh="1" aria-label="Bagikan">'+IC('<path d="M12 3v12M8 7l4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>')+'</button><button type="button" class="pg-x" data-cl="1" aria-label="Kalender">'+IC('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>')+'</button></div>'
+   +'<div class="pg-t"><button type="button" data-md="s"'+(ist?'':' class="on"')+'>Sholat</button><button type="button" data-md="i"'+(ist?' class="on"':'')+'>Istiwa\u2019</button></div>'
    +'<div class="pg-sc"><div class="pg-nv"><button type="button" data-o="-1" aria-label="Bulan sebelumnya">'+IC('<path d="M15 5c-4 3-6 5.2-6 7s2 4 6 7"/>')+'</button><span style="text-align:center">'+BL[cm.getMonth()]+' '+cm.getFullYear()+'<small class="jd-h">'+hl+'</small></span><button type="button" data-o="1" aria-label="Bulan berikutnya">'+IC('<path d="M9 5c4 3 6 5.2 6 7s-2 4-6 7"/>')+'</button></div>'
-   +'<div class="pg-card jd-c"><div class="jd-r jd-hd"><span></span><span>Subuh</span><span>Terbit</span><span>Dzuhur</span><span>Ashar</span><span>Maghrib</span><span>Isya</span></div>'+rows+'</div>'
-   +'<div class="sh-n" style="text-align:center">'+shLocName()+' · '+(CK?SN[CK]:'Waktu setempat')+' · Ketuk baris untuk membuka harinya</div></div>';
+   +'<label class="jd-cari">Cari tanggal<input type="date" value="'+cm.getFullYear()+'-'+('0'+(cm.getMonth()+1)).slice(-2)+'-'+('0'+sel).slice(-2)+'"></label>'
+   +(ist?'<div class="sh-n" style="text-align:center;margin-bottom:8px">Jam setempat + tambahan (menit) = jam Istiwa\u2019</div>':'')
+   +'<div class="pg-card jd-g">'+cells+'</div>'+det
+   +'<div class="sh-n" style="text-align:center">'+shLocName()+' · '+(CK&&!ist?SN[CK]:'Waktu setempat')+' · Ketuk tanggal untuk melihat rinciannya</div></div>';
   Array.prototype.forEach.call(ov.querySelectorAll('button'),function(x){x.onclick=function(){
    if(x.dataset.x){ov.remove();return}
    if(x.dataset.cl){ov.remove();goCal();return}
-   if(x.dataset.sh){var tx='Jadwal sholat '+BL[cm.getMonth()]+' '+cm.getFullYear()+' – '+shLocName()+'\nTgl | Subuh | Terbit | Dzuhur | Ashar | Maghrib | Isya\n'+days().map(function(d){var T=sholatTimes(d,L);return d.getDate()+' | '+[T.subuh,T.terbit,T.zuhur,T.ashar,T.maghrib,T.isya].map(tf).join(' | ')}).join('\n');
+   if(x.dataset.md){md=x.dataset.md;draw();return}
+   if(x.dataset.sh){var tx=md==='i'?'Jadwal Istiwa\u2019 '+BL[cm.getMonth()]+' '+cm.getFullYear()+' – '+shLocName()+'\nTgl : tambahan (menit)\n'+days().map(function(d){return d.getDate()+' : '+tb(sholatTimes(d,L))}).join('\n'):'Jadwal sholat '+BL[cm.getMonth()]+' '+cm.getFullYear()+' – '+shLocName()+'\nTgl | Subuh | Terbit | Dzuhur | Ashar | Maghrib | Isya\n'+days().map(function(d){var T=sholatTimes(d,L);return d.getDate()+' | '+[T.subuh,T.terbit,T.zuhur,T.ashar,T.maghrib,T.isya].map(tf).join(' | ')}).join('\n');
     if(navigator.share){navigator.share({text:tx}).catch(function(){})}else{try{navigator.clipboard.writeText(tx);shToast('Jadwal disalin')}catch(e){}}return}
    cm=new Date(cm.getFullYear(),cm.getMonth()+parseInt(x.dataset.o,10),1);draw()}});
-  Array.prototype.forEach.call(ov.querySelectorAll('.jd-r[data-t]'),function(r){r.onclick=function(){day=new Date(+r.dataset.t);ov.remove();render()}});
-  var t=ov.querySelector('.jd-r.td');if(t&&t.scrollIntoView)t.scrollIntoView({block:'center'});
+  Array.prototype.forEach.call(ov.querySelectorAll('.jd-k'),function(x){x.onclick=function(){sel=+x.dataset.d;draw()}});
+  var cari=ov.querySelector('.jd-cari input');cari.onchange=function(){var v=cari.value.split('-');if(v.length<3||+v[0]<1900)return;cm=new Date(+v[0],v[1]-1,1);sel=+v[2];draw()};
+  var g=ov.querySelector('.jd-g'),gx=0,gy=0;
+  g.ontouchstart=function(e){gx=e.touches[0].clientX;gy=e.touches[0].clientY};
+  g.ontouchend=function(e){var dx=e.changedTouches[0].clientX-gx,dy=e.changedTouches[0].clientY-gy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){cm=new Date(cm.getFullYear(),cm.getMonth()+(dx<0?1:-1),1);sel=1;draw()}};
+  var go=ov.querySelector('.jd-go');go.onclick=function(){day=new Date(+go.dataset.go);ov.remove();render()};
  }
  document.body.appendChild(ov);draw();
 }
