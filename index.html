@@ -1514,15 +1514,15 @@ html body #mt-main-viewport[data-catc] .mt-app-subcard {
     #cal-modal .cal-dk-on > [data-mt-pack-icon] { animation: dkTabPop .55s cubic-bezier(.2,1.4,.4,1); }
     @media (prefers-reduced-motion: reduce) { #cal-modal .cal-btn > *, #cal-modal .cal-ic > *, #cal-modal .cal-dk > *, #cal-modal #cal-chv { transition: none !important; animation: none !important; } }
     /* Rencana: tab, centang tugas, tambah, hapus */
-    #cal-modal .pl-tab > svg, #cal-modal .td-plus > *, #cal-modal .pl-del > *, #cal-modal .hb-ic, #cal-modal .hb-cat, #cal-modal .td-chk, #cal-modal .td-chk > * { transition: transform .22s cubic-bezier(.3,1.6,.5,1) !important; }
-    #cal-modal .pl-tab:active > svg, #cal-modal .pl-del:active > * { transform: scale(.78); }
+    #cal-modal .pl-tab svg, #cal-modal .td-plus > *, #cal-modal .pl-del > *, #cal-modal .hb-ic, #cal-modal .hb-cat, #cal-modal .td-chk, #cal-modal .td-chk > * { transition: transform .22s cubic-bezier(.3,1.6,.5,1) !important; }
+    #cal-modal .pl-tab:active svg, #cal-modal .pl-del:active > * { transform: scale(.78); }
     #cal-modal .pl-del:active > * { transform: scale(.8) rotate(-12deg); }
     #cal-modal .td-plus:active > * { transform: scale(.8) rotate(90deg); }
     #cal-modal .hb-ic:active, #cal-modal .hb-cat:active { transform: scale(.88) !important; }
     #cal-modal .td-chk:active { transform: scale(.8) !important; }
-    #cal-modal .pl-tab-on > svg { animation: dkTabPop .55s cubic-bezier(.2,1.4,.4,1); }
+    #cal-modal .pl-tab-on svg { animation: dkTabPop .55s cubic-bezier(.2,1.4,.4,1); }
     #cal-modal .td-chk.on > * { animation: shCkPop .5s cubic-bezier(.2,1.5,.4,1); }
-    @media (prefers-reduced-motion: reduce) { #cal-modal .pl-tab > svg, #cal-modal .td-plus > *, #cal-modal .pl-del > *, #cal-modal .hb-ic, #cal-modal .hb-cat, #cal-modal .td-chk, #cal-modal .td-chk > * { transition: none !important; animation: none !important; } }
+    @media (prefers-reduced-motion: reduce) { #cal-modal .pl-tab svg, #cal-modal .td-plus > *, #cal-modal .pl-del > *, #cal-modal .hb-ic, #cal-modal .hb-cat, #cal-modal .td-chk, #cal-modal .td-chk > * { transition: none !important; animation: none !important; } }
     /* Tilawah: ikon tombol mengecil lalu membal; tambah berputar, kurangi menciut */
     #mt-main-viewport .mt-btn-press > svg, #mt-main-viewport .mt-btn-press > [data-mt-pack-icon] { transition: transform .22s cubic-bezier(.3,1.6,.5,1) !important; }
     #mt-main-viewport .mt-btn-press:active > svg, #mt-main-viewport .mt-btn-press:active > [data-mt-pack-icon] { transform: scale(.78); }
@@ -2973,9 +2973,9 @@ html[data-ic-pack="custom"][data-ci-time="image"] #dkm-sh [data-k="time"] .dkm-i
             <span id="cal-bar-ttl" style="display:none;font-size:18px;font-weight:800;letter-spacing:-.01em">Rencana</span>
             <div id="cal-bar-l">
               <button type="button" id="cal-td" class="cal-btn">Hari ini</button>
-              <button type="button" id="cal-sb" class="cal-btn cal-sq" aria-label="Cari tanggal"><span data-mt-pack-icon="search" data-size="18"></span></button>
-              <button type="button" id="cal-ab" class="cal-btn cal-sq" aria-label="Daftar agenda"><span data-mt-pack-icon="agenda" data-size="18"></span></button>
-              <button type="button" id="cal-fb" class="cal-btn cal-sq" style="display:none" aria-label="Tampilkan hari besar dan puasa"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+              <button type="button" id="cal-sb" class="cal-btn cal-sq" aria-label="Cari tanggal"><span data-tk="csearch"><span data-mt-pack-icon="search" data-size="18"></span></span></button>
+              <button type="button" id="cal-ab" class="cal-btn cal-sq" aria-label="Daftar agenda"><span data-tk="cagenda"><span data-mt-pack-icon="agenda" data-size="18"></span></span></button>
+              <button type="button" id="cal-fb" class="cal-btn cal-sq" style="display:none" aria-label="Tampilkan hari besar dan puasa"><span data-tk="cfilter"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span></button>
               <div id="cal-fm"></div>
             </div>
             <div style="display:flex;gap:8px"><button type="button" id="cal-gb2" class="cal-btn cal-sq" aria-label="Pengaturan kalender"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button><button type="button" class="cal-btn cal-sq" onclick="calClose()" aria-label="Tutup"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -3010,12 +3010,12 @@ html[data-ic-pack="custom"][data-ci-time="image"] #dkm-sh [data-k="time"] .dkm-i
           <!-- PLANNER: kerangka saja (konten diisi satu per satu: Habit, To-Do, Catatan, Goals, Wishlist) -->
           <div id="cal-pl" style="display:none">
             <div class="pl-tabs" id="pl-tabs">
-              <button type="button" data-t="habit" class="pl-tab pl-tab-on"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8L12 3z"/></svg>Habit</button>
-              <button type="button" data-t="todo" class="pl-tab"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>To-Do</button>
-              <button type="button" data-t="note" class="pl-tab"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></svg>Catatan</button>
-              <button type="button" data-t="goal" class="pl-tab"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Goals</button>
-              <button type="button" data-t="jr" class="pl-tab"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>Jurnal</button>
-            <button type="button" data-t="wish" class="pl-tab"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="5" rx="1.5"/><path d="M5 13v7h14v-7M12 8v12M12 8c-1.5-4-5-4-5-1.5S10.5 8 12 8zM12 8c1.5-4 5-4 5-1.5S13.5 8 12 8z"/></svg>Wishlist</button>
+              <button type="button" data-t="habit" class="pl-tab pl-tab-on"><span data-tk="rhabit"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8L12 3z"/></svg></span>Habit</button>
+              <button type="button" data-t="todo" class="pl-tab"><span data-tk="rtodo"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span>To-Do</button>
+              <button type="button" data-t="note" class="pl-tab"><span data-tk="rnote"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></svg></span>Catatan</button>
+              <button type="button" data-t="goal" class="pl-tab"><span data-tk="rgoal"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>Goals</button>
+              <button type="button" data-t="jr" class="pl-tab"><span data-tk="rjr"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg></span>Jurnal</button>
+            <button type="button" data-t="wish" class="pl-tab"><span data-tk="rwish"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="5" rx="1.5"/><path d="M5 13v7h14v-7M12 8v12M12 8c-1.5-4-5-4-5-1.5S10.5 8 12 8zM12 8c1.5-4 5-4 5-1.5S13.5 8 12 8z"/></svg></span>Wishlist</button>
             </div>
             <div class="pl-card">
               <div class="pl-top">
@@ -3039,7 +3039,7 @@ html[data-ic-pack="custom"][data-ci-time="image"] #dkm-sh [data-k="time"] .dkm-i
             <div id="pl-body"></div>
           </div>
         </div>
-        <button type="button" id="cal-fab" class="cal-fab" aria-label="Tambah item baru" style="display:none"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="cal-fab-lbl">Habit</span></button>
+        <button type="button" id="cal-fab" class="cal-fab" aria-label="Tambah item baru" style="display:none"><span data-tk="cadd"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span id="cal-fab-lbl">Habit</span></button>
         <div id="cal-add" role="dialog" aria-modal="true" aria-label="Tambah Item Baru">
           <div class="add-bd" data-close="1"></div>
           <div class="add-card">
@@ -6826,27 +6826,6 @@ html[data-ic-pack="custom"][data-ci-time="image"] #dkm-sh [data-k="time"] .dkm-i
                 `;
               }).join('')}
             </div>
-            ${gs.iconPack === 'custom' ? [['Dock', 0, 4], ['Menu', 4, 9], ['Pintasan lain', 9, 12]].map(([judul, a, b]) => `
-            <div class="ie-title">${judul}</div>
-            <div class="ie-group">
-              ${GS_EMOJI_ITEMS.slice(a, b).map(([k, n, d]) => {
-                const cur = (gs.customIcons || {})[k] || 'default';
-                const img = (gs.customImages || {})[k];
-                return `
-                <div class="ie-row">
-                  <div class="ie-head"><span>${n}</span>${cur === 'emoji' ? `<span class="text-base">${((gs.emojiMap || {})[k] || d).replace(/</g, '&lt;')}</span>` : cur === 'image' && img ? `<img src="${img}" alt="" class="w-5 h-5" />` : ''}</div>
-                  <div class="ie-seg">
-                    ${[['default', 'Default'], ['round', 'Bulat'], ['emoji', 'Emoji'], ['image', 'Gambar']].map(([v, t]) => `
-                      <button type="button" aria-pressed="${cur === v}" onclick="gsSetCustomIcon('${k}', '${v}')" style="${cur === v ? `background-color:${accent};color:${contrast};` : ''}">${t}</button>`).join('')}
-                  </div>
-                  ${cur === 'image' ? `
-                  <div class="ie-up">
-                    <label>${img ? 'Ganti gambar' : 'Pilih gambar'}<input type="file" accept="image/png,image/jpeg,image/webp" onchange="gsUploadIcon('${k}', this)" class="sr-only" /></label>
-                    ${img ? `<button type="button" onclick="gsRemoveIcon('${k}')">Hapus</button>` : ''}
-                  </div>` : ''}
-                </div>`;
-              }).join('')}
-            </div>`).join('') : ''}
             ${['emoji', 'custom'].includes(gs.iconPack) ? `
             <div class="text-[10px] font-bold text-slate-500">Warna Emoji</div>
             <div class="grid grid-cols-2 gap-2">
@@ -6856,16 +6835,7 @@ html[data-ic-pack="custom"][data-ci-time="image"] #dkm-sh [data-k="time"] .dkm-i
                   class="p-2.5 rounded-2xl border text-xs font-extrabold ${(gs.emojiColor || 'color') === v ? '' : 'bg-slate-50 border-slate-200 text-slate-700'}">${n}</button>
               `).join('')}
             </div>
-            <div class="text-[10px] font-bold text-slate-500">Ganti Emoji (ketuk, lalu pilih dari keyboard)</div>
-            <div class="grid grid-cols-4 gap-2">
-              ${GS_EMOJI_ITEMS.map(([k, n, d]) => `
-                <label class="flex flex-col items-center gap-1 text-[10px] text-slate-600">
-                  <input type="text" value="${((gs.emojiMap || {})[k] || d).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}" aria-label="Emoji ${n}" onfocus="this.select()" onchange="gsSetEmoji('${k}', this.value)"
-                    class="ie-inp w-full text-center text-xl py-1.5" />
-                  <span>${n}</span>
-                </label>
-              `).join('')}
-            </div>` : ''}
+            <button type="button" onclick="gsOpenIconPopup()" style="background-color:${accent};color:${contrast};" class="chip-btn w-full py-2.5 rounded-2xl text-xs font-extrabold">Atur ikon</button>` : ''}
           </div>
 
           <div class="bg-white border border-slate-200/80 rounded-3xl p-4 shadow-2xs space-y-3">
@@ -7642,7 +7612,97 @@ html[data-ic-pack="custom"][data-ci-time="image"] #dkm-sh [data-k="time"] .dkm-i
 
     var GS_EMOJI_ITEMS = [['maktabah', 'Bacaan', '📗'], ['tasbih', 'Tasbih', '📿'], ['menu', 'Menu', '🗂️'], ['gear', 'Pengaturan', '⚙️'],
       ['quran', 'Al-Qur\'an', '📖'], ['cal', 'Kalender', '📅'], ['plan', 'Rencana', '✅'], ['shelf', 'Rak buku', '📚'], ['note', 'Catatan', '📝'],
-      ['psa', 'Puasa', '🌙'], ['sholat', 'Sholat', '🕌'], ['time', 'Waktu', '⏰']];
+      ['psa', 'Puasa', '🌙'], ['sholat', 'Sholat', '🕌'], ['time', 'Waktu', '⏰'],
+      ['tbook', 'Buku', '📘'], ['tcal', 'Khatam', '🗓️'], ['ttarget', 'Target', '🎯'], ['tgrid', 'Tata letak', '🔲'], ['ttimer', 'Timer baca', '⏱️'], ['tgoal', 'Tahunan', '🏆'],
+      ['sloc', 'Lokasi saya', '📍'], ['scfg', 'Atur sholat', '🔧'], ['skib', 'Kiblat', '🧭'], ['sprog', 'Progres', '📊'],
+      ['csearch', 'Cari', '🔍'], ['cagenda', 'Agenda', '📋'], ['cfilter', 'Saring', '🎚️'], ['cadd', 'Tambah', '➕'],
+      ['rhabit', 'Habit', '🔁'], ['rtodo', 'To-Do', '☑️'], ['rnote', 'Catatan', '🗒️'], ['rgoal', 'Goals', '🏁'], ['rjr', 'Jurnal', '📔'], ['rwish', 'Wishlist', '🎁']];
+
+    // Ikon halaman Tilawah: satu aturan CSS untuk tiap kunci
+    (function () {
+      const css = GS_EMOJI_ITEMS.slice(12).map(([k, n, d]) => {
+        const e = `html[data-ic-pack="emoji"] [data-tk="${k}"]`, c = `html[data-ic-pack="custom"][data-ci-${k}=`, t = `[data-tk="${k}"]`;
+        const em = `${e}, ${c}"emoji"] ${t}`, im = `${c}"image"] ${t}`;
+        return `${e}>*, ${c}"emoji"] ${t}>*, ${im}>*{display:none!important}
+          ${e}::after, ${c}"emoji"] ${t}::after{content:var(--em-${k},"${d}");font-size:18px;line-height:1;font-style:normal}
+          html[data-em-tint][data-ic-pack="emoji"] ${t}::after, html[data-em-tint]${c.slice(4)}"emoji"] ${t}::after{filter:var(--em-filter)}
+          ${im}::after{content:"";width:22px;height:22px;background:var(--ig-${k}) center/contain no-repeat}
+          ${c}"round"] ${t}{border-radius:50%;background:color-mix(in srgb,currentColor 12%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,currentColor 12%,transparent)}`;
+      }).join('\n');
+      const st = document.createElement('style');
+      st.textContent = '[data-tk]{display:inline-flex;align-items:center;justify-content:center}\n' + css;
+      document.head.appendChild(st);
+    })();
+
+    // Popup atur ikon (Emoji & Custom)
+    var gsIconPop = false, gsIconSel = 'maktabah', gsIconGroup = 0;
+    const GS_ICON_GROUPS = [['Dock', 0, 4], ['Menu', 4, 9], ['Pintasan', 9, 12], ['Tilawah', 12, 18], ['Sholat', 18, 22], ['Kalender', 22, 26], ['Rencana', 26, 32]];
+    function gsPickGroup(i) { gsIconGroup = i; gsIconSel = GS_EMOJI_ITEMS[GS_ICON_GROUPS[i][1]][0]; gsRenderIconPopup(); }
+    function gsOpenIconPopup() { gsIconPop = true; gsRenderIconPopup(); }
+    function gsCloseIconPopup() { gsIconPop = false; gsRenderIconPopup(); }
+    function gsPickIcon(k) { gsIconSel = k; gsRenderIconPopup(); }
+
+    function gsRenderIconPopup() {
+      const sheet = document.getElementById('globalStudioSettingsSheet');
+      let el = document.getElementById('gsIconPopup');
+      const gs = globalStudio;
+      if (!gsIconPop || !['emoji', 'custom'].includes(gs.iconPack)) { if (el) el.remove(); return; }
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'gsIconPopup';
+        el.className = 'fixed inset-0 z-10 flex items-center justify-center text-xs';
+        el.style.cssText = 'padding:18px;background:rgba(15,23,42,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:shpf .18s ease-out';
+        el.onclick = e => { if (e.target === el) gsCloseIconPopup(); };
+        sheet.appendChild(el);
+      }
+      const esc = t => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+      const on = `background-color:var(--accent);color:${tsIsLightHex(gs.accent) ? '#09090B' : '#FFFFFF'};`;
+      const custom = gs.iconPack === 'custom';
+      const emo = (k, d) => esc((gs.emojiMap || {})[k] || d);
+      const [k, n, d] = GS_EMOJI_ITEMS.find(i => i[0] === gsIconSel) || GS_EMOJI_ITEMS[0];
+      const cur = custom ? (gs.customIcons || {})[k] || 'default' : 'emoji';
+      const img = (gs.customImages || {})[k];
+      const scroll = el.querySelector('[data-scroll]');
+      const top = scroll ? scroll.scrollTop : 0;
+      const chips = el.querySelector('[data-chips]');
+      const left = chips ? chips.scrollLeft : 0;
+      el.innerHTML = `
+        <div role="dialog" aria-label="Atur ikon" class="bg-white text-slate-900 w-full max-w-sm flex flex-col overflow-hidden" style="max-height:86vh;border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,.3);${scroll ? '' : 'animation:shpu .24s cubic-bezier(.2,.8,.2,1)'}">
+          <div class="flex items-center justify-between gap-2 p-4 shrink-0" style="background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 30%,transparent),color-mix(in srgb,var(--accent) 8%,transparent))">
+            <div><div class="font-extrabold text-base">Atur ikon</div><div class="text-[10px] text-slate-500">Ketuk ikon, lalu ubah di bawah</div></div>
+            <button type="button" onclick="gsCloseIconPopup()" aria-label="Tutup" class="chip-btn w-9 h-9 shrink-0 rounded-full bg-white font-extrabold">✕</button>
+          </div>
+          <div data-chips class="flex gap-1.5 overflow-x-auto px-4 pt-3 pb-1 shrink-0" style="scrollbar-width:none">
+            ${GS_ICON_GROUPS.map(([g, x, y], i) => {
+              const ubah = custom ? GS_EMOJI_ITEMS.slice(x, y).filter(([ik]) => ((gs.customIcons || {})[ik] || 'default') !== 'default').length : 0;
+              return `<button type="button" onclick="gsPickGroup(${i})" aria-pressed="${i === gsIconGroup}" style="${i === gsIconGroup ? on : ''}" class="chip-btn shrink-0 px-3.5 py-2 rounded-full text-[11px] font-extrabold ${i === gsIconGroup ? '' : 'bg-slate-100'}">${g}${ubah ? ` <span class="opacity-60">${ubah}</span>` : ''}</button>`;
+            }).join('')}
+          </div>
+          <div data-scroll class="clean-scroll overflow-y-auto px-4 py-2 grid grid-cols-4 gap-2 content-start" style="min-height:0;height:184px">
+            ${GS_EMOJI_ITEMS.slice(GS_ICON_GROUPS[gsIconGroup][1], GS_ICON_GROUPS[gsIconGroup][2]).map(([ik, name, def]) => {
+              const c = custom ? (gs.customIcons || {})[ik] || 'default' : 'emoji';
+              const pic = (gs.customImages || {})[ik];
+              const view = c === 'emoji' ? emo(ik, def) : c === 'image' && pic ? `<img src="${pic}" alt="" class="w-6 h-6">` : c === 'round' ? '●' : '<span class="text-[10px] opacity-50">Bawaan</span>';
+              return `<button type="button" onclick="gsPickIcon('${ik}')" aria-pressed="${ik === k}" style="border:2px solid ${ik === k ? 'var(--accent)' : 'transparent'};${ik === k ? 'background:color-mix(in srgb, var(--accent) 12%, transparent)' : ''}" class="chip-btn rounded-2xl ${ik === k ? '' : 'bg-slate-50'} py-2.5 px-0.5 flex flex-col items-center gap-1.5 transition">
+                <span class="text-xl h-7 flex items-center">${view}</span><span class="text-[10px] font-bold leading-tight truncate w-full text-center">${name}</span></button>`;
+            }).join('')}
+          </div>
+          <div class="px-4 pt-3 border-t border-slate-100 space-y-2.5 shrink-0" style="padding-bottom:calc(1rem + env(safe-area-inset-bottom, 0px))">
+            <div class="font-extrabold text-sm">${n}</div>
+            ${custom ? `<div class="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-slate-100">
+              ${[['default', 'Default'], ['round', 'Bulat'], ['emoji', 'Emoji'], ['image', 'Gambar']].map(([v, t]) =>
+                `<button type="button" onclick="gsSetCustomIcon('${k}', '${v}')" aria-pressed="${cur === v}" style="${cur === v ? on : ''}" class="chip-btn py-2.5 rounded-xl text-[11px] font-extrabold transition">${t}</button>`).join('')}
+            </div>` : ''}
+            ${cur === 'emoji' ? `<input type="text" value="${emo(k, d)}" aria-label="Emoji ${n}" onfocus="this.select()" onchange="gsSetEmoji('${k}', this.value)" class="ie-inp w-full text-center text-xl py-1.5">` : ''}
+            ${cur === 'image' ? `<div class="ie-up">
+              <label>${img ? 'Ganti gambar' : 'Pilih gambar'}<input type="file" accept="image/png,image/jpeg,image/webp" onchange="gsUploadIcon('${k}', this)" class="sr-only"></label>
+              ${img ? `<button type="button" onclick="gsRemoveIcon('${k}')">Hapus</button>` : ''}
+            </div>` : ''}
+          </div>
+        </div>`;
+      el.querySelector('[data-scroll]').scrollTop = top;
+      el.querySelector('[data-chips]').scrollLeft = left;
+    }
 
     // Kosong = kembali ke emoji bawaan
     function gsSetEmoji(k, text) {
@@ -7652,7 +7712,7 @@ html[data-ic-pack="custom"][data-ci-time="image"] #dkm-sh [data-k="time"] .dkm-i
       globalStudio.emojiMap = map;
       saveGlobalStudio();
       syncStudioToBothModules();
-      renderGlobalStudioBody();
+      renderGlobalStudioBody(); gsRenderIconPopup();
     }
 
     // Potong tengah jadi persegi, kecilkan ke 96px (PNG agar transparansi tetap)
@@ -7668,7 +7728,7 @@ html[data-ic-pack="custom"][data-ci-time="image"] #dkm-sh [data-k="time"] .dkm-i
         globalStudio.customImages = Object.assign({}, globalStudio.customImages, { [k]: c.toDataURL('image/png') });
         saveGlobalStudio();
         syncStudioToBothModules();
-        renderGlobalStudioBody();
+        renderGlobalStudioBody(); gsRenderIconPopup();
       };
       im.onerror = () => { URL.revokeObjectURL(url); alert('Gambar tidak bisa dibuka.'); };
       im.src = url;
@@ -7685,7 +7745,7 @@ html[data-ic-pack="custom"][data-ci-time="image"] #dkm-sh [data-k="time"] .dkm-i
       globalStudio.customIcons = Object.assign({}, globalStudio.customIcons, { [k]: v });
       saveGlobalStudio();
       syncStudioToBothModules();
-      renderGlobalStudioBody();
+      renderGlobalStudioBody(); gsRenderIconPopup();
     }
 
     function gsSetEmojiColor(v) {
@@ -9096,6 +9156,11 @@ html[data-ic-pack="custom"][data-ci-time="image"] #dkm-sh [data-k="time"] .dkm-i
     }
 
     function mtGetPackIconSVG(name, size = 17) {
+      const k = { 'book-open': 'tbook', calendar: 'tcal', target: 'ttarget', grid: 'tgrid' }[name];
+      const svg = mtGetPackIconRaw(name, size);
+      return k ? `<span data-tk="${k}">${svg}</span>` : svg;
+    }
+    function mtGetPackIconRaw(name, size = 17) {
       const pack = mtState?.settings?.iconPack || 'line-art';
       const isAura = pack === 'gradient-aura';
       const gaId = isAura ? `ga-mt-${++gaUid}` : '';
@@ -11485,8 +11550,8 @@ html[data-ic-pack="custom"][data-ci-time="image"] #dkm-sh [data-k="time"] .dkm-i
       if (c.isQuran) {
         if (mtProgVisible()) h += mtProgramCard();
       } else {
-        if (mtFeatOn('showTimer')) h += mtFeatCard('mtOpenTimer()', MT_IC_TIMER, 'Timer baca', mtState.timer.running ? 'Sesi sedang berjalan' : `Hari ini ${mtFmtMin(mtMinutesOn(mtDateKey()))}`, mtState.timer.running ? 'Buka' : 'Mulai');
-        if (mtFeatOn('showYearGoal')) { const n = mtFinishedBooks().filter(x => x.y === String(new Date().getFullYear())).length; h += mtFeatCard('mtOpenYear()', MT_IC_GOAL, `Target ${new Date().getFullYear()} • ${n} dari ${mtState.yearGoal.target} buku`, 'Riwayat selesai & rekap tahun', 'Buka'); }
+        if (mtFeatOn('showTimer')) h += mtFeatCard('mtOpenTimer()', `<span data-tk="ttimer">${MT_IC_TIMER}</span>`, 'Timer baca', mtState.timer.running ? 'Sesi sedang berjalan' : `Hari ini ${mtFmtMin(mtMinutesOn(mtDateKey()))}`, mtState.timer.running ? 'Buka' : 'Mulai');
+        if (mtFeatOn('showYearGoal')) { const n = mtFinishedBooks().filter(x => x.y === String(new Date().getFullYear())).length; h += mtFeatCard('mtOpenYear()', `<span data-tk="tgoal">${MT_IC_GOAL}</span>`, `Target ${new Date().getFullYear()} • ${n} dari ${mtState.yearGoal.target} buku`, 'Riwayat selesai & rekap tahun', 'Buka'); }
       }
       return h;
     }
@@ -24793,7 +24858,7 @@ function build(){
  root=document.createElement('div');root.id='sh-root';
  root.innerHTML='<div id="sh-top"><button type="button" class="sh-ib m3-floating-pill" id="sh-back" aria-label="Tutup">'+IC('<path d="M15 5c-4 3-6 5.2-6 7s2 4 6 7"/>')+'</button>'
  +'<button type="button" id="sh-loc" aria-label="Pilih lokasi"><span id="sh-locn"></span>'+IC('<path d="M5 9c3 4 5.2 6 7 6s4-2 7-6"/>')+'</button>'
- +'<button type="button" class="sh-ib m3-floating-pill" id="sh-gps" aria-label="Pakai lokasi saya">'+IC('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/>')+'</button><button type="button" class="sh-ib m3-floating-pill" id="sh-cfg" aria-label="Pengaturan">'+IC('<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3" fill="none"/>',1.8).replace('fill="none"','fill="currentColor" fill-opacity=".14"')+'</button></div>'
+ +'<button type="button" class="sh-ib m3-floating-pill" id="sh-gps" aria-label="Pakai lokasi saya"><span data-tk="sloc">'+IC('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/>')+'</span></button><button type="button" class="sh-ib m3-floating-pill" id="sh-cfg" aria-label="Pengaturan"><span data-tk="scfg">'+IC('<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3" fill="none"/>',1.8).replace('fill="none"','fill="currentColor" fill-opacity=".14"')+'</span></button></div>'
  +'<div id="sh-body"></div>';
  document.body.appendChild(root);
  sheet=document.createElement('div');sheet.id='sh-sheet';
@@ -25308,11 +25373,11 @@ function render(){
  
  var ddf=Math.round((new Date(day.getFullYear(),day.getMonth(),day.getDate())-new Date(nowD.getFullYear(),nowD.getMonth(),nowD.getDate()))/864e5),
  ddl=ddf===0?'Hari ini':ddf===-1?'Kemarin':ddf===1?'Besok':ddf>0?ddf+' hari lagi':(-ddf)+' hari lalu',
- hdrH='<div class="sh-dn2"><div class="sh-d3">'+(C.show.kiblat===false?'<span class="sh-hb" style="visibility:hidden" aria-hidden="true"></span>':'<button type="button" class="sh-hb" id="sh-qb-btn" aria-label="Arah kiblat">'+IC('<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>')+'</button>')
+ hdrH='<div class="sh-dn2"><div class="sh-d3">'+(C.show.kiblat===false?'<span class="sh-hb" style="visibility:hidden" aria-hidden="true"></span>':'<button type="button" class="sh-hb" id="sh-qb-btn" aria-label="Arah kiblat"><span data-tk="skib">'+IC('<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>')+'</span></button>')
   +'<button type="button" class="sh-an" data-d="-1" aria-label="Hari sebelumnya">'+IC('<path d="M15 5c-4 3-6 5.2-6 7s2 4 6 7"/>')+'</button>'
   +'<button type="button" class="sh-dc" id="sh-cal" aria-label="Jadwal sholat sebulan"><span class="sh-dt">'+NM[day.getDay()]+', '+day.getDate()+' '+BL[day.getMonth()].slice(0,3)+(day.getFullYear()!==nowD.getFullYear()?' '+day.getFullYear():'')+'</span>'+(C.show.hijri===false?'':'<span class="sh-hj">'+hjs+' H</span>')+'</button>'
   +'<button type="button" class="sh-an" data-d="1" aria-label="Hari berikutnya">'+IC('<path d="M9 5c4 3 6 5.2 6 7s-2 4-6 7"/>')+'</button>'
-  +''+(C.show.progres===false?'<span class="sh-hb" style="visibility:hidden" aria-hidden="true"></span>':'<button type="button" class="sh-hb" id="sh-prog" aria-label="Progres sholat">'+IC('<circle cx="12" cy="12" r="9" opacity=".3"/><path d="M12 3a9 9 0 0 1 8.5 6"/><path d="m8.5 12.3 2.4 2.4 4.6-5"/>')+'</button>')+'</div>'
+  +''+(C.show.progres===false?'<span class="sh-hb" style="visibility:hidden" aria-hidden="true"></span>':'<button type="button" class="sh-hb" id="sh-prog" aria-label="Progres sholat"><span data-tk="sprog">'+IC('<circle cx="12" cy="12" r="9" opacity=".3"/><path d="M12 3a9 9 0 0 1 8.5 6"/><path d="m8.5 12.3 2.4 2.4 4.6-5"/>')+'</span></button>')+'</div>'
   +(ddf!==0?'<button type="button" class="sh-bk" data-d="0">'+ddl+' \u00B7 kembali ke hari ini</button>':'')+'</div>';
  b.innerHTML='<div id="sh-hdw"></div><div class="sh-pn">'+hdrH
  +(faseB?'<div class="sh-fsw">'+faseB+'</div>':'')+'<div class="sh-sc">'+(CK?'<div class="sh-n" style="margin:0 4px 8px">Jam ditampilkan dalam <b>'+SN[CK]+'</b> \u00B7 geser bagian atas untuk ganti mode</div>':'')+'<div class="sh-c">'+row('Imsak',f(T.imsak),'s','imsak')+row('Subuh',f(T.subuh),wc('subuh'))+row('Terbit',f(T.terbit),'s','terbit')+row('Ishraq',f(T.ishraq),'s','ishraq')
