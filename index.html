@@ -23534,6 +23534,13 @@ window.ntOpen=function(){
     return null;
   }
 
+  /* Dipakai tiap menu: daftar [selektor, penutup] urut dari lapisan teratas. Tanpa penutup = elemen dihapus. */
+  window.mtTutupAtas=function(list){
+    for(var i=0;i<list.length;i++){var a=document.querySelectorAll(list[i][0]);
+      if(a.length){var el=a[a.length-1];if(list[i][1])list[i][1](el);else el.remove();return true;}}
+    return false;
+  };
+
   /* Menutup SATU layer paling atas. true = ada yang ditutup (aplikasi tidak boleh keluar). */
   function closeTopLayer(){
     var i,e;
@@ -24265,7 +24272,7 @@ sin=function(d){return Math.sin(d*R)},cos=function(d){return Math.cos(d*R)},tan=
 asin=function(x){return Math.asin(x)/R},acos=function(x){return Math.acos(x)/R},atan2=function(y,x){return Math.atan2(y,x)/R},
 acot=function(x){return Math.atan(1/x)/R},
 fa=function(a){a=a-360*Math.floor(a/360);return a},fh=function(h){return h-24*Math.floor(h/24)};
-var CFG=window.SHOLAT_CFG={highLat:'angle',method:'kemenag',fajr:20,isha:18,asr:1,dhuhaAlt:4.5,ihtiyath:2,imsakMin:10,tombakMin:15,istiwaMin:10,kuningMin:15,elev:0,ghuru:12,show:{imsak:true,terbit:true,ishraq:true,dhuha:true,tengah:true,qiyam:true,terlarang:true,fase:true,sekarang:true,catat:true,progres:true,haid:true,kiblat:true,hijri:true,metode:true,panduan:true,dcd:false,dlewat:false,djam:true},showDial:true,fmt:24,adj:{subuh:0,zuhur:0,ashar:0,maghrib:0,isya:0}};
+var CFG=window.SHOLAT_CFG={highLat:'angle',method:'kemenag',fajr:20,isha:18,asr:1,dhuhaAlt:4.5,ihtiyath:2,imsakMin:10,tombakMin:15,istiwaMin:10,kuningMin:15,elev:0,ghuru:12,show:{imsak:true,terbit:true,ishraq:true,dhuha:true,tengah:true,qiyam:true,terlarang:true,fase:true,sekarang:true,catat:true,progres:true,haid:true,kiblat:true,hijri:true,metode:true,panduan:true,dcd:false,dlewat:false,djam:true},showDial:true,fmt:24,geser:0,adj:{subuh:0,zuhur:0,ashar:0,maghrib:0,isya:0}};
 CFG.bga=true;CFG.dialStyle='klasik';CFG.qbStyle='klasik';CFG.layout='bento';CFG.hdrStyle='seimbang';CFG.hdrScale='normal';CFG.nowScale='normal';CFG.nowCap='tidak';window.SHOLAT_DEF=JSON.parse(JSON.stringify(CFG));
 function julian(y,m,d){if(m<=2){y-=1;m+=12}var A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
 function sunPos(jd){var D=jd-2451545,g=fa(357.529+0.98560028*D),q=fa(280.459+0.98564736*D),L=fa(q+1.915*sin(g)+0.020*sin(2*g)),e=23.439-0.00000036*D,RA=fh(atan2(cos(e)*sin(L),cos(L))/15);return{decl:asin(sin(e)*sin(L)),eqt:q/15-RA}}
@@ -24329,6 +24336,13 @@ window.shAutoM=function(loc){var a=loc&&loc.lat,o=loc&&loc.lon,T={kemenag:['Keme
  loc=loc||(window.sholatLoc?sholatLoc():null);var p=shAutoM(loc).v,sv={fajr:C0.fajr,isha:C0.isha,ihtiyath:C0.ihtiyath,ishaMin:C0.ishaMin};
  C0.fajr=p[1];C0.isha=p[2];C0.ihtiyath=p[3];C0.ishaMin=p[4];
  try{return inner(date,loc)}finally{C0.fajr=sv.fajr;C0.isha=sv.isha;C0.ihtiyath=sv.ihtiyath;C0.ishaMin=sv.ishaMin}};})();
+/* Geser Jam Manual: geser semua waktu hasil hitungan (menit), rumus tidak diubah */
+(function(){var inner=window.sholatTimes;window.sholatTimes=function(date,loc){
+ var r=inner(date,loc),g=((window.SHOLAT_CFG||{}).geser||0)*60000;if(!g)return r;
+ var m=function(d){return new Date(d.getTime()+g)};
+ for(var k in r)if(r[k] instanceof Date)r[k]=m(r[k]);
+ r.terlarang.forEach(function(x){x.a=m(x.a);x.b=m(x.b)});
+ return r};})();
 window.sholatHM=function(hh,mm){mm=('0'+mm).slice(-2);if(CFG.fmt==12)return (hh%12||12)+':'+mm+' '+(hh<4?'dini hari':hh<11?'pagi':hh<15?'siang':hh<19?'sore':'malam');return ('0'+hh).slice(-2)+':'+mm};
 window.sholatFmt=function(dt){if(!dt||isNaN(dt.getTime()))return '\u2014';return sholatHM(dt.getHours(),dt.getMinutes())};
 /* Konversi waktu (Date) ke sistem jam: 0 zona (WIB/WITA/WIT), 1 istiwa', 2 pertengahan, 3 ghurubiyah. Hasil "HH:MM" */
@@ -25073,9 +25087,11 @@ function build(){
  sheet.querySelector('#sh-q').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();doFind()}};
  sheet.querySelector('#sh-qr').onclick=function(e){var b=e.target.closest&&e.target.closest('[data-r]');if(b)pickFind(+b.dataset.r)};
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('on')){
-  /* tombol kembali: tutup lapisan teratas dulu (popup, siklus haid, progres, jadwal) */
-  var top=['.sh-pv','.sh-bk','#sh-prog-ov','#sh-jad-ov'];for(var i=0;i<top.length;i++){var a=document.querySelectorAll(top[i]);if(a.length){a[a.length-1].remove();return}}
-  if(cs&&cs.classList.contains('on'))cs.classList.remove('on');else if(sheet.classList.contains('on'))sheet.classList.remove('on');else if(qb&&qb.classList.contains('on'))closeQb();else if(lk&&lk.classList.contains('on'))closeLk();else close()}});
+  /* tombol kembali: popup -> sheet -> halaman dalam -> keluar Sholat */
+  var off=function(el){el.classList.remove('on')};
+  if(!window.mtTutupAtas([['.sh-pv'],['body>.sh-bk'],['#sh-qb.on #qb-cd.on',off],['#sh-lk.on #lk-menu.on',off],
+   ['#sh-set.on',off],['#sh-sheet.on',off],
+   ['#sh-prog-ov'],['#sh-jad-ov'],['#sh-qb.on',closeQb],['#sh-lk.on',closeLk]]))close()}});
 }
 var CK=0,anim='',tm=0,ts=0;
 try{CK=parseInt(localStorage.getItem('sholat_clock_v1'),10)||0}catch(e){}if(CK<0||CK>3)CK=0;
@@ -25866,10 +25882,34 @@ function lkDraw(){
  +'<div id="lk-menu" class="lk-menu"><button type="button" data-a="edit">Sunting</button><button type="button" data-a="method">Metode Perhitungan</button><button type="button" data-a="gps">GPS/Jaringan</button><button type="button" data-a="find">Cari (Peta)</button><button type="button" data-a="manual">Pilih Manual</button></div></div>'
  +'<div class="lk-meta">'+D[now.getDay()]+', '+now.getDate()+' '+M[now.getMonth()]+' '+now.getFullYear()+' '+f(now)+' GMT'+(tz>=0?'+':'')+tz+'<br>'+lesc(mn)+'</div>'
  +'<div class="lk-tm">'+P.map(function(q){return '<div><span>'+q[0]+'</span><b>'+f(T[q[1]])+'</b></div>'}).join('')+'</div>'
+ +'<div class="lk-it" style="display:flex;align-items:center;gap:12px;margin:10px 0"><div style="flex:1"><b>Lokasi Otomatis</b><br><small>Perbarui bila pindah lebih dari 20 km</small></div><button type="button" id="lk-oto" role="switch" aria-checked="'+otoOn()+'" aria-label="Lokasi Otomatis" class="relative w-12 h-7 rounded-full shrink-0 transition" style="background-color:'+(otoOn()?shAC().a:'var(--theme-surface-3)')+'"><span class="absolute top-0.5 w-6 h-6 rounded-full bg-white shadow transition-all" style="left:'+(otoOn()?'22px':'2px')+'"></span></button></div>'
  +'<div class="lk-hd">Lokasi Tersimpan</div>';
  h+=sv.length?sv.map(function(q,i){return '<div class="lk-it"><button type="button" class="lk-s" data-li="'+i+'"><b>'+lesc(q.name)+'</b><small>'+dms(q.lat,'N','S')+' '+dms(q.lon,'E','W')+'</small></button><button type="button" class="lk-ib" data-del="'+i+'" aria-label="Hapus lokasi">'+x+'</button></div>'}).join(''):'<div class="lk-em">Tidak ada lokasi tersimpan</div>';
  b.innerHTML=h;
 }
+/* Lokasi Otomatis */
+var OTK='sholat_loc_oto',otoBusy=false;
+function otoOn(){try{return localStorage.getItem(OTK)==='1'}catch(e){return false}}
+function otoSet(v){try{localStorage.setItem(OTK,v?'1':'0')}catch(e){}}
+function otoKm(a,b){var r=Math.PI/180,x=Math.sin((b.lat-a.lat)*r/2),y=Math.sin((b.lon-a.lon)*r/2);return 12742*Math.asin(Math.min(1,Math.sqrt(x*x+Math.cos(a.lat*r)*Math.cos(b.lat*r)*y*y)))}
+function otoSegar(){if(!root)return;paint();if(qb&&qb.classList.contains('on')){closeQb();openQb()}}
+function otoCek(){
+ if(!otoOn()||otoBusy||document.hidden||!navigator.geolocation)return;
+ otoBusy=true;
+ navigator.geolocation.getCurrentPosition(function(p){
+  otoBusy=false;
+  var la=+p.coords.latitude.toFixed(4),lo=+p.coords.longitude.toFixed(4);
+  if(!otoOn()||!(otoKm(load(),{lat:la,lon:lo})>20))return;
+  var v={name:'Lokasi saya ('+la+', '+lo+')',lat:la,lon:lo,auto:true};
+  save(v);otoSegar();shToast('Lokasi diperbarui');
+  try{var c=new AbortController();setTimeout(function(){c.abort()},6000);
+   fetch('https://nominatim.openstreetmap.org/reverse?format=json&zoom=12&accept-language=id&lat='+la+'&lon='+lo,{signal:c.signal}).then(function(r){return r.json()}).then(function(j){
+    var a=j.address||{},nm=a.suburb||a.village||a.town||a.city_district||a.county||a.city,cu=load();
+    if(nm&&cu.lat===la&&cu.lon===lo){v.name=nm;save(v);otoSegar()}
+   }).catch(function(){})}catch(e){}
+ },function(){otoBusy=false},{enableHighAccuracy:false,timeout:15000,maximumAge:120000});
+}
+document.addEventListener('visibilitychange',otoCek);
 function closeLk(){if(lk)lk.classList.remove('on');document.documentElement.removeAttribute('data-sh-lk')}
 function openLoc(){
  if(!lk){
@@ -25884,13 +25924,14 @@ function openLoc(){
    if(c.id==='lk-back'){closeLk();return}
    if(c.id==='lk-cfg'){openCfg();return}
    if(c.id==='lk-add'){openSheet(true);return}
+   if(c.id==='lk-oto'){otoSet(!otoOn());lkDraw();otoCek();return}
    var a=c.dataset.a;
    if(a==='edit'){openSheet(false)}
    else if(a==='method'){shTab='hit';shOpen.method=true;openCfg()}
    else if(a==='gps'){gps(false)}
    else if(a==='find'){openFind()}
    else if(a==='manual'){openSheet(true)}
-   else if(c.dataset.li!==undefined){var q=locs()[+c.dataset.li];if(q){save({name:q.name,lat:q.lat,lon:q.lon,auto:false});paint();toast('Lokasi: '+q.name)}}
+   else if(c.dataset.li!==undefined){var q=locs()[+c.dataset.li];if(q){otoSet(false);save({name:q.name,lat:q.lat,lon:q.lon,auto:false});paint();toast('Lokasi: '+q.name)}}
    else if(c.dataset.del!==undefined){var l=locs();l.splice(+c.dataset.del,1);saveLocs(l);lkDraw()}
   };
  }
@@ -25917,7 +25958,7 @@ function doFind(){
 function pickFind(i){
  var z=FD[i];if(!z)return;
  var nm=String(z.display_name).split(',')[0].trim()||'Lokasi',la=+(+z.lat).toFixed(4),lo=+(+z.lon).toFixed(4);
- save({name:nm,lat:la,lon:lo,auto:false});addLoc({name:nm,lat:la,lon:lo});paint();sheet.classList.remove('on');toast('Lokasi: '+nm);
+ otoSet(false);save({name:nm,lat:la,lon:lo,auto:false});addLoc({name:nm,lat:la,lon:lo});paint();sheet.classList.remove('on');toast('Lokasi: '+nm);
 }
 
 function msg(t){var m=sheet.querySelector('#sh-msg');if(m)m.textContent=t||''}
@@ -25926,7 +25967,7 @@ function manual(){
  var n=sheet.querySelector('#sh-in-n').value.trim()||'Lokasi saya';
  var la=parseFloat(sheet.querySelector('#sh-in-la').value.replace(',','.')),lo=parseFloat(sheet.querySelector('#sh-in-lo').value.replace(',','.'));
  if(!(la>=-90&&la<=90&&lo>=-180&&lo<=180)){msg('Lintang harus −90 sampai 90, bujur −180 sampai 180.');return}
- save({name:n,lat:la,lon:lo,auto:false});if(lkAdd)addLoc({name:n,lat:la,lon:lo});paint();sheet.classList.remove('on');toast('Lokasi disimpan');
+ otoSet(false);save({name:n,lat:la,lon:lo,auto:false});if(lkAdd)addLoc({name:n,lat:la,lon:lo});paint();sheet.classList.remove('on');toast('Lokasi disimpan');
 }
 function toast(t){
  if(!root)return;var hs=(lk&&lk.classList.contains('on'))?lk:root,e=hs.querySelector('#sh-toast');
@@ -25969,7 +26010,7 @@ function gps(inSheet){
  }
  tryGps(false,true);
 }
-var C=window.SHOLAT_CFG,CKEY='sholat_cfg_v1',DK=['fajr','isha','ihtiyath','ishaMin','highLat','imsakMin','dhuhaAlt','asr','adj','ghuru','method','show','showDial','bga','dialStyle','qbStyle','layout','hdrStyle','hdrScale','nowScale','nowCap','fmt'],cs=null;
+var C=window.SHOLAT_CFG,CKEY='sholat_cfg_v1',DK=['fajr','isha','ihtiyath','ishaMin','highLat','imsakMin','dhuhaAlt','asr','adj','ghuru','method','show','showDial','bga','dialStyle','qbStyle','layout','hdrStyle','hdrScale','nowScale','nowCap','fmt','geser'],cs=null;
 var MT={auto:['Deteksi otomatis'],kustom:['Kustom sudut'],mcw:['Komite Moonsighting Sedunia (MCW)',18,18,0,'Sebagian AS, sebagian Inggris Raya'],ummulqura:['Komite Ummul Qura, Mekkah',18.5,18,0,'Semenanjung Arab',90],mwl:['Liga Muslim Dunia (MWL)',18,17,0,'Eropa, Timur Jauh, sebagian AS, dan negara lainnya'],isna:['Masyarakat Islam Amerika Utara (ISNA)',15,15,0,'Amerika Utara (AS dan Kanada)'],mesir:['Otoritas Umum Mesir (EGAS)',19.5,17.5,0,'Afrika, Suriah, Lebanon'],karachi:['Universitas Ilmu Islam, Karachi',18,18,0,'Pakistan, Afghanistan, Bangladesh, India, sebagian Eropa'],jakim:['Departemen Pengembangan Islam Malaysia (JAKIM)',18,18,0],muis:['Dewan Majelis Ulama Singapura (MUIS)',20,18,0],kemenag:['Kementerian Agama Republik Indonesia (KEMENAG)',20,18,2],uoif:['Organisasi Islam Prancis (UOIF)',12,12,0],diyanet:['Presidensi Urusan Agama Republik Turki (Diyanet)',18,17,0]};
 function loadCfg(){try{var v=JSON.parse(localStorage.getItem(CKEY));if(v)DK.forEach(function(k){if(v[k]!==undefined)C[k]=(k==='adj'||k==='show')?Object.assign({},SHOLAT_DEF[k],v[k]):v[k]});
   if(v&&v.show&&v.show.fase===false){if(v.show.sekarang===undefined)C.show.sekarang=false;if(v.show.catat===undefined)C.show.catat=false}
@@ -26004,6 +26045,9 @@ function drawCfg(){
   h+=shCD('asr',shIC.sun,'Ashar','Pilihan mazhab untuk bayangan Ashar',C.asr==2?'Hanafi':'Syafi\u2019i \u00B7 Maliki \u00B7 Hanbali',CH('asr',[[1,'Syafi\u2019i','Maliki \u00B7 Hanbali'],[2,'Hanafi','']],C.asr)+shAsrInfo());
   h+=shCD('hl',shIC.globe,'Lintang Tinggi','Penyesuaian Subuh dan Isya di wilayah yang malamnya sangat pendek atau tanpa senja',({middle:'Pertengahan Malam',seventh:'Satu ke Tujuh Malam',angle:'Berbasis Sudut (standar)',none:'Tidak Ada'})[C.highLat||'angle'],CH('highLat',[['middle','Pertengahan Malam','Subuh dan Isya paling jauh di tengah malam'],['seventh','Satu ke Tujuh Malam','Malam dibagi 7, Subuh dan Isya di 1/7 malam'],['angle','Berbasis Sudut (standar)','Bagian malam sebanding sudut: sudut / 60'],['none','Tidak Ada','Tanpa penyesuaian']],C.highLat||'angle'));
  }else if(shTab==='adj'){
+  var gs=C.geser||0,gt=(gs>0?'+':gs<0?'\u2212':'')+Math.abs(gs)+' mnt';
+  h+=shCD('geser',shIC.now,'Geser Jam Manual','Majukan atau mundurkan semua waktu sholat',gs?gt:'Otomatis','<div>'+ST('Geser','Per 1 menit, \u221260 sampai +60','geser',-60,60,1,' mnt',1)+'</div>');
+  if(gs)h+='<div class="flex items-center justify-between gap-2 px-1"><span class="text-[10px] font-extrabold text-slate-500">Jam digeser '+gt+'</span><button type="button" data-p="geser" data-v="0" class="chip-btn px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-extrabold">Kembali ke otomatis</button></div>';
   h+=shCD('adj',shIC.shield,'Penyesuaian','Pengaman dan batas waktu','Ihtiyath '+C.ihtiyath+' mnt \u00B7 Imsak '+C.imsakMin+' mnt','<div>'+ST('Ihtiyath','Tambahan pengaman pada tiap waktu sholat','ihtiyath',0,5,1,' mnt')+ST('Imsak','Sebelum Subuh','imsakMin',0,20,1,' mnt')+ST('Dhuha mulai','Ketinggian matahari','dhuhaAlt',3,8,0.5,'\u00B0')+'</div>');
   h+=shCD('koreksi',shIC.pm,'Koreksi Manual','Tambah atau kurangi menit pada tiap waktu sholat',(function(){var n=Object.keys(C.adj).filter(function(k){return C.adj[k]}).length;return n?n+' waktu dikoreksi':'Tanpa koreksi'})(),'<div>'+['subuh','zuhur','ashar','maghrib','isya'].map(function(k){return ST(k==='zuhur'?'Dzuhur':k.charAt(0).toUpperCase()+k.slice(1),'','adj.'+k,-10,10,1,' mnt',1)}).join('')+'</div>');
  }else{
@@ -26080,6 +26124,7 @@ function openCfg(){if(!cs){cs=document.createElement('div');cs.id='sh-set';cs.in
 function open(){build();day=new Date();paint();dotsFlash();if(typeof bgAnimApply==='function')bgAnimApply();root.classList.add('on');document.documentElement.setAttribute('data-sh-open','1');clearInterval(tm);clearInterval(ts);tm=setInterval(hdr,15000);ts=setInterval(cdTick,1000)}
 function close(){clearInterval(tm);clearInterval(ts);if(typeof closeLk==='function')closeLk();if(typeof closeQb==='function')closeQb();document.documentElement.removeAttribute('data-sh-open');if(root)root.classList.remove('on')}
 window.shOpen=open;window.shClose=close;
+otoCek();
 if(window.DK_MENU)DK_MENU.push({k:'sholat',t:'Sholat',i:IC('<g stroke="currentColor"><path d="M5.5 13v-1c0-4 5-4.5 6.5-8 1.5 3.5 6.5 4 6.5 8v1zM2.5 20v-5.5a1.5 1.5 0 0 1 3 0V20M18.5 20v-5.5a1.5 1.5 0 0 1 3 0V20M2.5 20H8v-3a1.5 1.5 0 0 1 3 0v3h2v-3a1.5 1.5 0 0 1 3 0v3h5.5"/></g>'),go:open});
 })();
 </script>
