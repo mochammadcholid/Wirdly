@@ -25341,7 +25341,7 @@ function dial(now,L,st){
    if(CK)s+=tx(180,17,SN[CK],5.6,700,.7);
    s+=ln(h2,0,f(.43),'currentColor',f(.085))+ln(m2*6,0,f(.66),AC,f(.058))+ln(s2*6,-f(.15),f(.73),OR,f(.018))+cir(s2*6,f(.73),f(.038),'fill:'+OR)
     +cir(0,0,f(.065),'fill:'+BG+';stroke:'+AC+';stroke-width:'+f(.045));
-   return s.replace('<svg ','<svg class="sh-jm" ')+'</svg>';
+   return s.replace('<svg viewBox="0 0 160 160"','<svg class="sh-jm" viewBox="27 27 106 106"')+'</svg>';
   }
   for(k=0;k<60;k++){var mj=k%5===0;s+=ln(k*6,r-(mj?7:4.5),r-2.5,'currentColor',mj?1.6:.7,mj?.85:.4)}
   if(rm){['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'].forEach(function(v,n){s+=tx(n*30,r-13,v,7,800)+tx(n*30,r-25,n?n*5:60,4.6,500,.45)})}
@@ -26452,6 +26452,12 @@ if(window.DK_MENU)DK_MENU.push({k:'sholat',t:'Sholat',i:IC('<g stroke="currentCo
 #sh-root[data-hs="samping"]:not([data-shl="zen"]) .sh-hn{font-size:17px}
 #sh-root[data-hs="samping"]:not([data-shl="zen"]) .sh-ht{font-size:clamp(30px,9.5vw,38px);margin:4px 0 8px}
 #sh-root[data-hs="samping"]:not([data-shl="zen"]) .sh-hc{font-size:12px;padding:5px 10px}
+#sh-root[data-hs="seimbang"]:not([data-shl="zen"]) .sh-hr{width:clamp(136px,41vw,160px);height:clamp(136px,41vw,160px)}
+#sh-root[data-hs="fokus"]:not([data-shl="zen"]) .sh-hd{align-items:center}
+#sh-root[data-hs="fokus"]:not([data-shl="zen"]) .sh-hr{width:clamp(112px,33vw,132px);height:clamp(112px,33vw,132px);margin-top:0}
+#sh-root[data-hs="fokus"]:not([data-shl="zen"]) .sh-ht{font-size:clamp(36px,11.5vw,48px)}
+#sh-root[data-hs="kompak"]:not([data-shl="zen"]) .sh-hr{width:clamp(108px,31vw,124px);height:clamp(108px,31vw,124px)}
+#sh-root[data-hs="samping"][data-shl="standar"] .sh-hd{padding-left:16px;padding-right:16px}
 </style>
 <script id="wph-module">
 (function(){
