@@ -2638,6 +2638,18 @@ html body #wq-st .wq-sc.wqg .wq-bdg,html body #wq-st .wq-sc.wqg .wq-xb{border-ra
 #wq-sh .wq-tfs .wq-tft{position:sticky;top:0;z-index:2}
 #wq-sh .wq-tfs .wq-tfa{overflow:visible;padding:4px 2px 16px;-webkit-mask-image:none;mask-image:none}
 #wq-sh .wq-tfs .wq-tfp p{font-size:17px;line-height:1.9;hyphens:manual}
+/* tafsir sebagai popup, mengikuti warna halaman Al-Qur'an */
+#wq-sh .wq-sc.wq-tfs:not(#_):not(#__){position:absolute;top:5%;bottom:5%;left:12px;right:12px;width:auto;height:auto;max-height:none;margin:0 auto;max-width:560px;padding:0;border-radius:24px;background:var(--mt-card-bg,#fff)!important}
+#wq-sh .wq-tfs::before{display:none}
+#wq-sh .wq-tfs>div:first-child{flex:none;margin:0!important;padding:14px 16px;background:color-mix(in srgb,var(--accent,#475569) 14%,transparent);border-bottom:1px solid var(--mt-card-border,#E2E8F0)}
+#wq-sh .wq-tfs>div:first-child b{font-size:16px!important}
+#wq-sh .wq-tfs #wq-pbd{padding:12px 14px 16px}
+#wq-sh .wq-tfs #wq-pbd>.wq-ar{text-align:center;padding:6px 4px;margin-bottom:12px!important}
+#wq-sh .wq-tfs #wq-pbd>.wq-ar+p,#wq-sh .wq-tfs .wq-tfa{border:1px solid var(--mt-card-border,#E2E8F0);border-radius:18px;padding:14px;background:var(--mt-subcard-bg,#F8FAFC)}
+#wq-sh .wq-tfs #wq-pbd>.wq-ar+p::before,#wq-sh .wq-tfs .wq-tfa::before{display:table;margin-bottom:8px;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--accent,#475569) 16%,transparent);color:var(--accent,#475569);font-size:11px;font-weight:800;letter-spacing:.04em;line-height:1.5}
+#wq-sh .wq-tfs #wq-pbd>.wq-ar+p::before{content:"TERJEMAHAN"}
+#wq-sh .wq-tfs #wq-pbd>.wq-ar+p:empty{display:none}
+#wq-sh .wq-tfs .wq-tfa::before{content:"TAFSIR"}
 .wq-tft{flex:none;display:flex;gap:2px;padding:3px;border-radius:14px;background:var(--mt-subcard-bg,#F1F5F9);margin:0 0 12px}
 .wq-tfx{flex:1;height:36px;border-radius:11px;border:0;background:transparent;font-size:13px;font-weight:700;color:var(--text-muted,#64748B);transition:background .18s,color .18s,box-shadow .18s}
 .wq-tfx.on{background:var(--mt-card-bg,#fff);color:var(--text-main,#0F172A);box-shadow:0 1px 3px rgba(0,0,0,.14)}
@@ -18267,7 +18279,7 @@ var D=null,ov=null,open=false,cur={s:1,a:1},io=null;
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function an(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
 var CN='wirdly-quran-v1',DK='wirdly_quran_dl',busy=null,pct=0,emsg='';
-var G=[{id:'ar',t:'Al-Qur\u2019an (teks Arab)',d:'114 surah beserta daftar surah',fs:['quran-ar.json','surah-meta.json']},{id:'ai',t:'Al-Qur\u2019an (teks Indonesia)',d:'Teks Arab gaya Indonesia',fs:['quran-ar-id.json']},{id:'id',t:'Terjemahan Indonesia',d:'Kemenag, via Tanzil',fs:['quran-id.json']},{id:'tm',t:'Tafsir Muntakhab',d:'Tafsir Al-Muntakhab, bahasa Indonesia',fs:['tafsir-muntakhab.json']},{id:'jl',t:'Tafsir Jalalayn',d:'Tafsir Jalalayn, bahasa Indonesia',fs:['tafsir-jalalayn.json']},{id:'tf',t:'Tafsir Kemenag',d:'Tafsir Kemenag RI, 114 surah (equran.id)',fs:['tafsir-kemenag.json']}];
+var G=[{id:'ar',t:'Al-Qur\u2019an (teks Arab)',d:'114 surah beserta daftar surah',fs:['quran-ar.json','surah-meta.json']},{id:'ai',t:'Al-Qur\u2019an (teks Indonesia)',d:'Teks Arab gaya Indonesia',fs:['quran-ar-id.json']},{id:'wr',t:'Al-Qur\u2019an (Warsh)',d:'Teks Arab riwayat Warsh',fs:['quran-warsh.json']},{id:'ql',t:'Al-Qur\u2019an (Qalun)',d:'Teks Arab riwayat Qalun',fs:['quran-qalun.json']},{id:'id',t:'Terjemahan Indonesia',d:'Kemenag, via Tanzil',fs:['quran-id.json']},{id:'tm',t:'Tafsir Muntakhab',d:'Tafsir Al-Muntakhab, bahasa Indonesia',fs:['tafsir-muntakhab.json']},{id:'jl',t:'Tafsir Jalalayn',d:'Tafsir Jalalayn, bahasa Indonesia',fs:['tafsir-jalalayn.json']},{id:'tf',t:'Tafsir Kemenag',d:'Tafsir Kemenag RI, 114 surah (equran.id)',fs:['tafsir-kemenag.json']}];
 function cacheGet(f){if(!window.caches)return Promise.resolve(null);return caches.open(CN).then(function(c){return c.match('./'+f)}).catch(function(){return null})}
 var SRC=['https://mochammadcholid.github.io/Wirdly/','https://raw.githubusercontent.com/mochammadcholid/Wirdly/main/','./'];
 function fetchSrc(f,opt){var i=0;return (function next(){if(i>=SRC.length)return Promise.reject(0);return fetch(SRC[i++]+f,opt).then(function(r){if(!r.ok)throw 0;return r}).catch(next)})()}
@@ -18276,11 +18288,11 @@ function getJ(f){return cacheGet(f).then(function(m){return m?m.json().catch(fun
 var PG=null,PSM=null;
 function pmBuild(){PSM=null;if(PG){PSM={};PG.forEach(function(x,i){PSM[x[0]+':'+x[1]]=i+1})}}
 function loadAi(){if(D.ai)return Promise.resolve();return getJ('quran-ar-id.json').then(function(x){if(!Array.isArray(x)||x.length!==114)throw 0;D.ai=x})}
-function useTx(){var id=cfg.tx==='id'&&!!D.ai,r=!!RW&&!!D.rw;D.ar=r?D.rw:id?D.ai:D.u;cfg.font=r?(RW==='w'?'WarshKFGQPC':'QaloonKFGQPC'):id?'LPMQ':(['AmiriQuran','ScheherazadeNew'].indexOf(ls('wirdly_quran_font',''))>-1?ls('wirdly_quran_font',''):'UthmanicHafs');SM=null;if(r){D.id=D.ar.map(function(x){return x.map(function(){return''})});cfg.trv=false;cfg.lat=false;JZ=JZR}else if(RW){RW='';cfg.tx='u'}}
+function useTx(){var id=cfg.tx==='id'&&!!D.ai,r=!!RW&&!!D.rw;D.ar=r?D.rw:id?D.ai:D.u;cfg.font=r?(RW==='w'?'WarshKFGQPC':'QaloonKFGQPC'):id?(ls('wirdly_quran_font_id','')==='WrAmiriQ'?'WrAmiriQ':'LPMQ'):(['AmiriQuran','ScheherazadeNew'].indexOf(ls('wirdly_quran_font',''))>-1?ls('wirdly_quran_font',''):'UthmanicHafs');SM=null;if(r){D.id=D.ar.map(function(x){return x.map(function(){return''})});cfg.trv=false;cfg.lat=false;JZ=JZR}else if(RW){RW='';cfg.tx='u'}}
 function loadRw(){return getJ(RW==='w'?'quran-warsh.json':'quran-qalun.json').then(function(x){if(!Array.isArray(x)||x.length!==114)throw 0;D.rw=x})}
 var JZR=[[1,1],[2,141],[2,251],[3,91],[4,24],[4,147],[5,84],[6,112],[7,87],[8,41],[9,94],[11,6],[12,53],[15,1],[17,1],[18,74],[21,1],[23,1],[25,21],[27,58],[29,46],[33,31],[36,27],[39,31],[41,46],[46,1],[51,31],[58,1],[67,1],[78,1]];
 function txGo(){return(RW?loadRw():cfg.tx==='id'?loadAi():Promise.resolve()).then(useTx,function(){useTx();toast('Teks gagal dimuat, memakai Utsmani')})}
-function tjOn(){return cfg.tj&&!RW&&cfg.font!=='LPMQ'}
+function tjOn(){return cfg.tj&&!RW&&cfg.tx!=='id'}
 function load(){if(D)return Promise.resolve(D);return Promise.all(['quran-ar.json','quran-id.json','surah-meta.json'].map(getJ)).then(function(a){D={ar:a[0],u:a[0],id:a[1],meta:a[2]};return txGo().then(function(){return getJ('quran-pages.json').then(function(x){PG=!RW&&Array.isArray(x)&&x.length>=600?x:null;pmBuild()},function(){PG=null;PSM=null}).then(function(){/* Mode mushaf 15 baris dinonaktifkan: tidak memuat mushaf15.json */return Promise.resolve()}).then(function(){return D})})})}
 function bsm(){return RW?'<span style="font-family:UthmanicHafs">'+esc(D.u[0][0])+'</span>':esc(D.ar[0][0])}
 function hasB(s){return s!==1&&s!==9}
@@ -18366,9 +18378,12 @@ window.wqOpen=function(force){
  if(!ov)build();open=true;ov.classList.add('on');applyTheme();applyType();wlOn();document.documentElement.style.overflow='hidden';
  history.pushState({wq:1},'');
  ov.innerHTML='<div class="wq-bar"><button class="wq-b" onclick="wqClose()" aria-label="Tutup">✕</button><b>Al-Qur\'an</b></div><div class="wq-body wq-m">Memuat…</div>';
- load().then(function(){var p=pos(),tp=window.mtGetQuranPage?window.mtGetQuranPage():0;if(tp>0&&PG&&PG[tp-1]&&(!p||pageOf(p.s,p.a)!==tp)){p={s:PG[tp-1][0],a:PG[tp-1][1]};cur=p;sv(K.pos,p)}if((cfg.ob||force)&&p&&D.meta[p.s-1])wqGo(p.s,p.a);else list()}).catch(function(){ov.querySelector('.wq-body').textContent='Data Al-Qur\'an belum bisa dimuat. Cek koneksi lalu buka lagi.'});
+ load().then(function(){var p=pos(),tp=window.mtGetQuranPage?window.mtGetQuranPage():0;if(tp>0&&PG&&PG[tp-1]&&(!p||pageOf(p.s,p.a)!==tp)){p={s:PG[tp-1][0],a:PG[tp-1][1]};cur=p;sv(K.pos,p)}var bk=null;try{bk=JSON.parse(sessionStorage.getItem('wq_back'));sessionStorage.removeItem('wq_back')}catch(e){}if(bk&&D.meta[bk.s-1]){wqGo(bk.s,Math.min(bk.a,D.ar[bk.s-1].length));wqSt(1);return}if((cfg.ob||force)&&p&&D.meta[p.s-1])wqGo(p.s,p.a);else list()}).catch(function(){ov.querySelector('.wq-body').textContent='Data Al-Qur\'an belum bisa dimuat. Cek koneksi lalu buka lagi.'});
 };
 window.wqClose=closeUI;
+/* muat ulang (ganti mushaf/reset): kembali ke ayat yang sedang dibaca */
+function wqStay(){try{sessionStorage.setItem('wq_back',JSON.stringify(cur))}catch(e){}}
+window.addEventListener('load',function(){try{if(sessionStorage.getItem('wq_back'))setTimeout(function(){wqOpen(true)},300)}catch(e){}});
 window.wqNotify=function(m){toast(m)};
 window.wqNotifyTasbih=function(m){var t=getEl('wq-ts');t.innerHTML=esc(m)+' <button type="button" onclick="wqToTasbih()" style="margin-left:8px;padding:2px 12px;border-radius:999px;background:var(--accent,#475569);color:var(--accent-contrast,#fff);font-weight:700">Dzikir</button>';t.className='on act';clearTimeout(t._h);t._h=setTimeout(function(){t.className=''},6000)};
 window.wqToTasbih=function(){closeUI();setTimeout(function(){if(window.switchGlobalApp)window.switchGlobalApp('tasbih')},350)};
@@ -18878,8 +18893,8 @@ function stRender(){
  sg+='<div class="wq-lb" style="margin-top:14px">Cara pindah halaman</div>'+seg([['swipe','Geser saja'],['edge','Ketuk tepi'],['float','Kapsul bawah'],['cap','Ketuk Hal · Juz']],cfg.nav,'wqNv',2)+'<p class="wq-m" style="margin:10px 0 0;line-height:1.5">'+NVD[cfg.nav]+(EV==='h'?'':' Hanya untuk gaya Gulir ke samping.')+'</p>';
  var BSQ=[['cap','Kapsul'],['bar','Bar penuh'],['min','Minimalis'],['dock','Dock ikon']],BSD={cap:'Bar bulat melayang, bawaan.',bar:'Bar penuh dengan garis pemisah, seperti aplikasi e-book.',min:'Ikon samar, hemat ruang baca.',dock:'Dock bawah berbentuk kapsul lebar, tombol atas lembut.'};
  if(!BSD[cfg.bs])cfg.bs='cap';
- var tx='<div class="wq-lb" style="margin-top:6px">Mushaf</div>'+seg([['u','Utsmani'],['id','Indonesia'],['w','Warsh'],['q','Qalun']],cfg.tx,'wqTx',2)+(cfg.tx!=='u'?'':'<div class="wq-lb" style="margin-top:12px">Font</div>'+seg([['','Utsmani'],['AmiriQuran','Amiri'],['ScheherazadeNew','Scheherazade']],cfg.font==='UthmanicHafs'?'':cfg.font,'wqFont',3))+(RW?'<p class="wq-m" style="margin:10px 0 0;line-height:1.5">Di riwayat ini terjemahan, latin, tafsir, warna tajwid, dan tampilan halaman dimatikan karena penomoran ayatnya berbeda. Penanda dan posisi baca disimpan terpisah.</p>':'');
- if(cfg.font==='LPMQ')s3='<p class="wq-m" style="margin:12px 0 0">Warna tajwid hanya tersedia di mushaf Utsmani.</p>';
+ var tx='<div class="wq-lb" style="margin-top:6px">Mushaf</div>'+seg([['u','Utsmani'],['id','Indonesia'],['w','Warsh'],['q','Qalun']],cfg.tx,'wqTx',2)+(cfg.tx==='id'?'<div class="wq-lb" style="margin-top:12px">Font</div>'+seg([['','LPMQ'],['WrAmiriQ','Amiri Quran']],cfg.font==='LPMQ'?'':cfg.font,'wqFont',2):cfg.tx!=='u'?'':'<div class="wq-lb" style="margin-top:12px">Font</div>'+seg([['','Utsmani'],['AmiriQuran','Amiri'],['ScheherazadeNew','Scheherazade']],cfg.font==='UthmanicHafs'?'':cfg.font,'wqFont',3))+(RW?'<p class="wq-m" style="margin:10px 0 0;line-height:1.5">Di riwayat ini terjemahan, latin, warna tajwid, dan tampilan halaman dimatikan karena penomoran ayatnya berbeda. Tafsir mengikuti riwayat Hafs. Penanda dan posisi baca disimpan terpisah.</p>':'');
+ if(cfg.tx==='id')s3='<p class="wq-m" style="margin:12px 0 0">Warna tajwid hanya tersedia di mushaf Utsmani.</p>';
  var sdk='<div class="wq-lb" style="margin-top:6px">Gaya bar atas &amp; bawah</div>'+seg(BSQ,cfg.bs,'wqBs',2)+'<p class="wq-m" style="margin:10px 0 0;line-height:1.5">'+BSD[cfg.bs]+' Berlaku untuk bar atas, navigasi halaman, dan dock bawah.</p>';
  sg+='<div style="margin-top:12px">'+sw('Arah mushaf (kanan ke kiri)','Jilid di kanan, geser ke kanan untuk lanjut.',cfg.rtl,'wqRtl()')+'</div>';
  sg+='<div style="margin-top:8px">'+sw('Efek balik halaman','Animasi saat berpindah halaman.',cfg.fl,'wqFl()')+'</div>';
@@ -18898,7 +18913,7 @@ function stRender(){
   +(stG?'<div class="wq-ssl">'+cd('Daftar Surah','Tampilan daftar dan layar saat Al-Qur’an terbuka',sl,(LSO.filter(function(x){return x[0]===LSV})[0]||[])[1],'Daftar')+cd('Saat Membaca','Layar menyala dan penanda posisi',sr,'','Gaya')+'</div>'
   +'<div class="wq-ssl">'+cd('Tema &amp; Aksen','Warna halaman baca dan mode malam',s1,(TM.filter(function(t){return cfg.bg===t[0]&&(t[0]!=='def'||cfg.th===t[1])})[0]||[])[2],'Hiasan')+'</div><div class="wq-ssl">'+cd('Data &amp; Cadangan','Data offline dan cadangan Al-Qur’an',sd,'','Data')+'</div>'
   :'<div class="wq-ssl">'+cd('Mushaf','Jenis teks Al-Qur’an',tx,cfg.tx==='w'?'Warsh':cfg.tx==='q'?'Qalun':cfg.tx==='id'?'Indonesia':'Utsmani','Gaya')+cd('Huruf &amp; Baris','Ukuran huruf dan jarak baris',s0,'','Teks')+'</div>'
-   +'<div class="wq-ssl">'+cd('Terjemahan','Terjemah, latin, sajdah dan waqaf',sb,cfg.trv?'Tampil':'Mati','Bantuan')+cd('Warna Tajwid','Tandai hukum bacaan dengan warna',s3,cfg.tj&&cfg.font!=='LPMQ'?'Aktif':'Mati','Hiasan')+'</div>'
+   +'<div class="wq-ssl">'+cd('Terjemahan','Terjemah, latin, sajdah dan waqaf',sb,cfg.trv?'Tampil':'Mati','Bantuan')+cd('Warna Tajwid','Tandai hukum bacaan dengan warna',s3,cfg.tj&&cfg.tx!=='id'?'Aktif':'Mati','Hiasan')+'</div>'
    +'<div class="wq-ssl">'+cd('Gaya Membaca','Arah gulir, pindah halaman, layar penuh',sg+fsRow(),EV==='v'?'Gulir ke bawah':'Gulir ke samping','Gaya')+cd('Surface &amp; Ornamen','Halaman, kepala surah, dan animasi latar',s2,(SF.filter(function(f){return f[0]===cfg.surf})[0]||[])[1],'Hiasan')+cd('Bar Atas &amp; Bawah','Bentuk bar dan navigasi',sdk,(BSQ.filter(function(x){return x[0]===cfg.bs})[0]||[])[1],'Tampilan')+'<div class="wq-mg" style="grid-template-columns:1fr;margin-top:12px"><button type="button" onclick="wqReset()">Kembalikan tampilan ke bawaan</button></div></div>')
   +'</div>'+(stG?'<div class="wq-sf"><button type="button" class="wq-bp pri" onclick="wqStShut()">Selesai</button></div>':'')+'</div>';
  sh.innerHTML=h;
@@ -18973,9 +18988,9 @@ window.wqStG=function(){var sh=document.getElementById('wq-st');if(!sh){sh=docum
 window.wqSt=function(k){stG=false;var sh=document.getElementById('wq-st');if(!sh){sh=document.createElement('div');sh.id='wq-st';ov.appendChild(sh)}sh.style.display='block';if(!k)stI=ls('wirdly_quran_stab',0);stRender()};
 window.wqStShut=function(){var sh=document.getElementById('wq-st');if(sh)sh.style.display='none';if(stG){stG=false;list()}};
 window.wqFs=function(v){cfg.fs=Math.max(18,Math.min(54,+v||28));sv(K.fs,cfg.fs);applyType();var o=document.getElementById('wq-fsv');if(o)o.textContent=cfg.fs};
-window.wqReset=function(){[K.fs,K.lh,K.bg,K.surf,K.fx,K.box,K.mk,'wirdly_quran_font'].forEach(function(k){try{localStorage.removeItem(rk(k))}catch(e){}});location.reload()};
-window.wqFont=function(v){sv('wirdly_quran_font',v);useTx();applyType();var k=stI;read();stI=k;wqSt(1)};
-window.wqTx=function(v){if(v===cfg.tx)return;if(RW||v==='w'||v==='q'){var go=function(){sv('wirdly_quran_tx',v);location.reload()};if(v==='w'||v==='q'){toast('Memuat mushaf\u2026');getJ(v==='w'?'quran-warsh.json':'quran-qalun.json').then(go,function(){toast('Teks gagal dimuat. Cek koneksi.')})}else go();return}cfg.tx=v;sv('wirdly_quran_tx',v);txGo().then(function(){applyType();var k=stI;read();stI=k;wqSt(1)})};
+window.wqReset=function(){[K.fs,K.lh,K.bg,K.surf,K.fx,K.box,K.mk,'wirdly_quran_font','wirdly_quran_font_id'].forEach(function(k){try{localStorage.removeItem(rk(k))}catch(e){}});wqStay();location.reload()};
+window.wqFont=function(v){sv(cfg.tx==='id'?'wirdly_quran_font_id':'wirdly_quran_font',v);useTx();applyType();var k=stI;read();stI=k;wqSt(1)};
+window.wqTx=function(v){if(v===cfg.tx)return;if(RW||v==='w'||v==='q'){var go=function(){wqStay();sv('wirdly_quran_tx',v);location.reload()};if(v==='w'||v==='q'){toast('Memuat mushaf\u2026');getJ(v==='w'?'quran-warsh.json':'quran-qalun.json').then(go,function(){toast('Teks gagal dimuat. Cek koneksi.')})}else go();return}cfg.tx=v;sv('wirdly_quran_tx',v);txGo().then(function(){applyType();var k=stI;read();stI=k;wqSt(1)})};
 window.wqBg=function(v){var L=function(x){return x==='kemas'||x==='memas'};if(L(v)&&!L(cfg.bg)){cfg.qa='def';sv(K.qa,'def');cfg.surf='frame';sv(K.surf,'frame');cfg.lh='n';sv(K.lh,'n')}cfg.bg=v;sv(K.bg,v);applyType();applyTheme();stRender()};
 var wqMore=false;window.wqTmMore=function(){wqMore=true;stRender()};
 window.wqTm=function(b,t){cfg.th=t;sv(K.th,t);wqBg(b)};
@@ -19106,11 +19121,22 @@ function jlText(s,a){
 function kgText(s,a){
  return tfGet(s).then(function(arr){var f=arr.filter(function(x){return +x.ayat===a})[0];return{t:(f&&(f.teks||f.text))||'',i:''}});
 }
+/* Warsh/Qalun: cari ayat Hafs yang isinya sepadan (perbandingan panjang huruf per surah) */
+function hsKey(t){return String(t).replace(/[^\u0628-\u063A\u0641-\u0648\u066E\u066F\u067E\u06A1-\u06A8\u06BA]/g,'').replace(/\u0648/g,'')}
+function hsMap(s,a){
+ var h=D.u[s-1].map(function(t,i){if(i===0&&hasB(s))t=t.split(' ').slice(4).join(' ');return s===1&&i===0?0:hsKey(t).length});
+ var w=D.rw[s-1].map(function(t){return hsKey(t).length}),sum=function(x){return x.reduce(function(p,n){return p+n},0)};
+ var k=sum(h)/(sum(w)||1),from=sum(w.slice(0,a-1))*k,to=from+w[a-1]*k,p=0,out=[],best=1,bo=-1;
+ h.forEach(function(n,i){var o=Math.min(to,p+n)-Math.max(from,p);p+=n;if(o>bo){bo=o;best=i+1}if(n&&o>=Math.min(8,n*.5,(to-from)*.5))out.push(i+1)});
+ return out.length?out:[best];
+}
 function tfRender(s,a){
  var b=document.getElementById('wq-pbd');if(!b)return;
- if(RW){b.innerHTML='<p class="wq-ar" dir="rtl" style="font-family:var(--wq-ff),serif;font-size:22px;margin:0 0 10px">'+esc(txt(s,a-1))+'</p><p class="wq-m">Tafsir belum tersedia untuk riwayat ini.</p>';return}var src=ls(TFS,'tm'),tk=++tfTok;
+ var hs=RW?hsMap(s,a):[a];var src=ls(TFS,'tm'),tk=++tfTok;
  b.innerHTML='<p class="wq-ar" dir="rtl" style="font-family:var(--wq-ff),serif;font-size:22px;margin:0 0 10px">'+esc(txt(s,a-1))+'</p><p style="font-size:15px;line-height:1.7;margin:0 0 14px">'+esc((D.id&&D.id[s-1]&&D.id[s-1][a-1])||'')+'</p><div class="wq-tft" role="tablist">'+[['tm','Muntakhab'],['jl','Jalalayn'],['kg','Kemenag']].map(function(x){return '<button type="button" role="tab" class="wq-tfx'+(src===x[0]?' on':'')+'" aria-selected="'+(src===x[0])+'" onclick="wqTfSrc(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div><div id="wq-tfa" class="wq-tfa"><p class="wq-m" id="wq-tfb">Memuat tafsir\u2026</p></div><div id="wq-tff" class="wq-m wq-tff"></div><button type="button" class="wq-bp" style="width:100%;margin-top:12px" onclick="wqAct(\'sm\')">Ayat yang mirip</button>';
- (src==='tm'?tmText(s,a):src==='jl'?jlText(s,a):kgText(s,a)).then(function(r){
+ var get=src==='tm'?tmText:src==='jl'?jlText:kgText;
+ Promise.all(hs.map(function(n){return get(s,n)})).then(function(rs){
+  var r={i:rs[0].i,t:rs.map(function(x,i){return(hs.length>1&&x.t?'Ayat '+hs[i]+' (Hafs)\n':'')+x.t}).filter(Boolean).join('\n')};
   var box=document.getElementById('wq-tfa');if(!box||tk!==tfTok)return;
   box.innerHTML='';
   if(r.i){
@@ -19123,6 +19149,7 @@ function tfRender(s,a){
   (tx?tx.split(/\n+/):['Tafsir untuk ayat ini tidak tersedia.']).forEach(function(l){var p=document.createElement('p');p.textContent=l;wrap.appendChild(p)});box.appendChild(wrap);
   var f=document.createElement('span');f.className='wq-m';
   f.textContent=(src==='tm'||src==='jl')?((src==='tm'?'Tafsir Al-Muntakhab':'Tafsir Jalalayn')+(inf()[src==='tm'?'tafsir-muntakhab.json':'tafsir-jalalayn.json']?' \u00b7 tersimpan di perangkat':' \u00b7 dimuat dari internet, unduh lewat Kelola data offline agar bisa dibaca tanpa internet')):('Tafsir Kemenag RI via equran.id'+((inf()[TFK]||TFC[s])?' \u00b7 tersimpan di perangkat':' \u00b7 dimuat dari internet, unduh lewat Kelola data offline agar bisa dibaca tanpa internet'));
+  if(RW)f.textContent+=' \u00b7 mengikuti riwayat Hafs, ayat '+(hs.length>1?hs[0]+'\u2013'+hs[hs.length-1]:hs[0]);
   var ff=document.getElementById('wq-tff');if(ff){ff.innerHTML='';ff.appendChild(f)}
  }).catch(function(){
   var box=document.getElementById('wq-tfa');if(!box||tk!==tfTok)return;
