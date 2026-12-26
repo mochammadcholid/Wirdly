@@ -19248,6 +19248,17 @@ function hsMap(s,a){
  h.forEach(function(n,i){var o=Math.min(to,p+n)-Math.max(from,p);p+=n;if(o>bo){bo=o;best=i+1}if(n&&o>=Math.min(8,n*.5,(to-from)*.5))out.push(i+1)});
  return out.length?out:[best];
 }
+/* Rapikan pengantar surah Muntakhab menjadi paragraf pendek */
+(function(){var c=document.createElement('style');c.textContent='#wq-tfp p{margin:0 0 14px!important;line-height:1.8!important;text-align:left!important}';document.head.appendChild(c)})();
+function rapiPengantar(t){
+ t=String(t||'').replace(/^[\s\S]{0,120}?Pendahuluan\s*:\s*/i,'').trim();
+ var out=[];
+ t.split(/\n+/).forEach(function(l){
+  var k=l.replace(/([.!?]["'\u201d\u2019)]*)\s+(?=["'\u201c(]?[A-Z])/g,'$1\u0001').split('\u0001');
+  for(var i=0;i<k.length;i+=2){var x=k.slice(i,i+2).join(' ').trim();if(x)out.push(x)}
+ });
+ return out.join('\n\n');
+}
 function tfRender(s,a){
  var b=document.getElementById('wq-pbd');if(!b)return;
  var hs=RW?hsMap(s,a):[a];var src=ls(TFS,'tm'),tk=++tfTok;
@@ -19260,11 +19271,11 @@ function tfRender(s,a){
   if(r.i){
    var d=document.createElement('details');d.style.cssText='margin:0 0 12px;padding:10px 12px;border-radius:14px;border:1px solid var(--mt-card-border,#E2E8F0);background:var(--mt-subcard-bg,#F8FAFC)';
    var sm=document.createElement('summary');sm.textContent='Pengantar surah';sm.style.cssText='font-size:13px;font-weight:700;cursor:pointer';
-   var ip=document.createElement('p');ip.textContent=r.i;ip.style.cssText='font-size:13.5px;line-height:1.7;margin:8px 0 0;white-space:pre-line';
+   var ip=document.createElement('p');ip.textContent=rapiPengantar(r.i);ip.style.cssText='font-size:13.5px;line-height:1.7;margin:8px 0 0;white-space:pre-line';
    d.appendChild(sm);d.appendChild(ip);box.appendChild(d);
   }
   var tx=(r.t||'').trim(),wrap=document.createElement('div');wrap.id='wq-tfp';wrap.className='wq-tfp';
-  (tx?tx.split(/\n+/):['Tafsir untuk ayat ini tidak tersedia.']).forEach(function(l){var p=document.createElement('p');p.textContent=l;wrap.appendChild(p)});box.appendChild(wrap);
+  (tx?rapiPengantar(tx).split(/\n+/):['Tafsir untuk ayat ini tidak tersedia.']).forEach(function(l){var p=document.createElement('p');p.textContent=l;wrap.appendChild(p)});box.appendChild(wrap);
   var f=document.createElement('span');f.className='wq-m';
   f.textContent=(src==='tm'||src==='jl')?((src==='tm'?'Tafsir Al-Muntakhab':'Tafsir Jalalayn')+(inf()[src==='tm'?'tafsir-muntakhab.json':'tafsir-jalalayn.json']?' \u00b7 tersimpan di perangkat':' \u00b7 dimuat dari internet, unduh lewat Kelola data offline agar bisa dibaca tanpa internet')):('Tafsir Kemenag RI via equran.id'+((inf()[TFK]||TFC[s])?' \u00b7 tersimpan di perangkat':' \u00b7 dimuat dari internet, unduh lewat Kelola data offline agar bisa dibaca tanpa internet'));
   if(RW)f.textContent+=' \u00b7 mengikuti riwayat Hafs, ayat '+(hs.length>1?hs[0]+'\u2013'+hs[hs.length-1]:hs[0]);
@@ -19343,9 +19354,10 @@ function infoSurah(n){
  var C='border:1px solid rgba(128,128,128,.18);background:rgba(128,128,128,.07);border-radius:16px;padding:12px 14px;margin-top:10px';
  var card=function(t,b){return '<div style="'+C+'"><span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent,#475569);background:color-mix(in srgb,var(--accent,#475569) 14%,transparent);padding:2px 8px;border-radius:6px">'+t+'</span><div style="margin-top:8px;font-size:14px;line-height:1.75;white-space:pre-line">'+b+'</div></div>'};
  var grid='<div style="'+C+';display:grid;grid-template-columns:1fr 1fr;gap:12px">'+rows.map(function(r){return '<div><div class="wq-m">'+r[0]+'</div><b style="font-size:14px">'+r[1]+'</b></div>'}).join('')+'</div>';
- sh.innerHTML='<div class="wq-sb" onclick="wqShut()"></div><div class="wq-sc wq-tfs" style="max-height:80%;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div><b style="font-size:14px">Info surah</b><div class="wq-m">'+esc(m.nama)+' \u00b7 '+len+' ayat</div></div><button class="wq-b" onclick="wqShut()" aria-label="Tutup">\u2715</button></div><div style="overflow-y:auto;min-height:0;padding-bottom:4px"><div style="font-family:var(--wq-ff),serif;font-size:32px;text-align:center;padding:4px 0">'+AR[n-1]+'</div>'+grid+'<div id="wq-isx"></div><div style="display:flex;gap:8px;margin-top:12px">'+nb(n-1,'Sebelum: ')+nb(n+1,'Sesudah: ')+'</div><a href="https://albitaqat.com" target="_blank" rel="noopener" class="wq-m" style="display:block;text-align:center;margin-top:10px;font-size:11px">albitaqat.com</a></div></div>';
+ sh.innerHTML='<div class="wq-sb" onclick="wqShut()"></div><div class="wq-sc wq-tfs" style="max-height:80%;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div><b style="font-size:14px">Info surah</b><div class="wq-m">'+esc(m.nama)+' \u00b7 '+len+' ayat</div></div><button class="wq-b" onclick="wqShut()" aria-label="Tutup">\u2715</button></div><div style="overflow-y:auto;min-height:0;padding-bottom:4px"><div style="font-family:var(--wq-ff),serif;font-size:32px;text-align:center;padding:4px 0">'+AR[n-1]+'</div>'+grid+'<div id="wq-isx"></div><div id="wq-isp"></div><div style="display:flex;gap:8px;margin-top:12px">'+nb(n-1,'Sebelum: ')+nb(n+1,'Sesudah: ')+'</div><a href="https://albitaqat.com" target="_blank" rel="noopener" class="wq-m" style="display:block;text-align:center;margin-top:10px;font-size:11px">albitaqat.com</a></div></div>';
  sh.style.display='block';
- var box=sh.querySelector('#wq-isx');
+ var box=sh.querySelector('#wq-isx'),pg=sh.querySelector('#wq-isp');
+ tmText(n,1).then(function(r){if(r&&r.i&&pg.isConnected)pg.innerHTML=card('Pengantar \u00b7 Al-Muntakhab',esc(rapiPengantar(r.i)))}).catch(function(){});
  fetch('surah-info.json').then(function(r){return r.json()}).then(function(x){
   if(x[n]&&box.isConnected)box.innerHTML=x[n].map(function(r){return card(esc(r[0]),esc(r[1]))}).join('')
  }).catch(function(){});
