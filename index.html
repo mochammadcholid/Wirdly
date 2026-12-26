@@ -19309,7 +19309,7 @@ function fill(b,s,main){
  var shown=0,STEP=30,sen=document.createElement('div');sen.style.height='1px';b.appendChild(sen);b.insertAdjacentHTML('beforeend',nav);
  var t=null,io=null;
  if(main){io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){clearTimeout(t);var a=+e.target.dataset.a;t=setTimeout(function(){savePos(s,a)},500)}})},{root:b,rootMargin:'0px 0px -80% 0px'});ios.push(io)}
- function more(upTo){var e=Math.min(n,Math.max(upTo,shown+STEP));if(PSM)while(e<n&&!PSM[s+':'+(e+1)])e++;var pt='<p class="wq-ar" style="text-align:justify;line-height:2.4;margin:0;'+ff+'">',cp=PSM?pageOf(s,shown+1):0,ft=function(x){return '</p><div class="wq-pgn">Halaman '+x+'</div></div>'},h=PSM?'<div class="wq-pgc">'+pt:pt;for(var i=shown;i<e;i++){var pn=i>shown&&PSM?PSM[s+':'+(i+1)]:0;if(pn){h+=ft(cp)+'<div class="wq-pgc">'+pt;cp=pn}h+=vs(s,i)}h+=PSM?ft(cp):'</p>';sen.insertAdjacentHTML('beforebegin',h);shown=e;b.querySelectorAll('.wq-v:not([w])').forEach(function(c){c.setAttribute('w',1);if(io)io.observe(c)})}
+ function more(upTo){var e=Math.min(n,Math.max(upTo,shown+STEP));if(PSM)while(e<n&&!PSM[s+':'+(e+1)])e++;var pt='<p class="wq-ar" style="text-align:right;line-height:2.4;margin:0;'+ff+'">',cp=PSM?pageOf(s,shown+1):0,ft=function(x){return '</p><div class="wq-pgn">Halaman '+x+'</div></div>'},h=PSM?'<div class="wq-pgc">'+pt:pt;for(var i=shown;i<e;i++){var pn=i>shown&&PSM?PSM[s+':'+(i+1)]:0;if(pn){h+=ft(cp)+'<div class="wq-pgc">'+pt;cp=pn}h+=vs(s,i)}h+=PSM?ft(cp):'</p>';sen.insertAdjacentHTML('beforebegin',h);shown=e;b.querySelectorAll('.wq-v:not([w])').forEach(function(c){c.setAttribute('w',1);if(io)io.observe(c)})}
  var mo=new IntersectionObserver(function(es){if(es[0].isIntersecting&&shown<n)more(shown+STEP)},{root:b,rootMargin:'600px'});ios.push(mo);
  more(main?Math.max(STEP,cur.a+10):STEP);mo.observe(sen);
  if(main&&cur.a>1){var el=b.querySelector('[data-a="'+cur.a+'"]');if(el)el.scrollIntoView({block:'start'})}
@@ -19346,7 +19346,7 @@ function fillP(b,p){
    h+=hdr(s);
    if(hasB(s))h+='<p class="wq-ar wq-bs" style="text-align:center;'+ff+';margin:6px 0 10px">'+bsm()+'</p>';
   }
-  if(!isOpen){h+='<p class="wq-ar" style="text-align:justify;line-height:2.4;margin:0;'+ff+'">';isOpen=true}
+  if(!isOpen){h+='<p class="wq-ar" style="text-align:right;line-height:2.4;margin:0;'+ff+'">';isOpen=true}
   h+=vs(s,a-1);
  });
  if(isOpen)h+='</p>';
