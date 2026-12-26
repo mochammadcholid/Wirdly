@@ -14758,15 +14758,14 @@ html[data-ic-pack="custom"][data-ci-time="image"] #dkm-sh [data-k="time"] .dkm-i
       }
 
       function anySheetOpen(d) {
-        window.__dockBy = null;
-        if (isFullscreenOverlayOpen()) { window.__dockBy = 'tasbih-fullscreen'; return true; }
+        if (isFullscreenOverlayOpen()) return true;
         const list = document.querySelectorAll(SEL);
         for (let i = 0; i < list.length; i++) {
-          if (isOpenSheet(list[i], d)) { window.__dockBy = list[i]; return true; }
+          if (isOpenSheet(list[i], d)) return true;
         }
         const kids = document.body.children;
         for (let i = 0; i < kids.length; i++) {
-          if (isOpenSheet(kids[i], d)) { window.__dockBy = kids[i]; return true; }
+          if (isOpenSheet(kids[i], d)) return true;
         }
         return false;
       }
@@ -27060,21 +27059,5 @@ html body:not([data-app-theme="garis"]) #wq-st .wq-sc.wq-sc .wq-bp{border-radius
 #wq-st .wq-cd{border-radius:24px!important;margin-bottom:12px}
 #wq-st .wq-cd>div+div>.wq-lb:first-child{border-top:0!important;padding-top:0!important;margin-top:4px!important}
 </style>
-<script>/* CEK DOCK (sementara) */
-setTimeout(function(){
-  var d=document.getElementById('globalBottomNavBar'),t;
-  if(!d)t='nav TIDAK ADA';else{
-    var c=getComputedStyle(d),r=d.getBoundingClientRect(),b=window.__dockBy;
-    t='class: '+d.className.replace(/fixed bottom-4 left-0 right-0 z-\[45\] |transition-all duration-300|px-4 /g,'')
-     +'\nstyle: '+(d.getAttribute('style')||'-')
-     +'\ntampil: '+c.display+' '+c.visibility+' opacity '+c.opacity+' '+c.position
-     +'\nposisi: '+Math.round(r.top)+' tinggi '+Math.round(r.height)+' layar '+innerHeight
-     +'\ngaya: '+document.documentElement.getAttribute('data-dock')+' induk: '+d.parentElement.tagName+'#'+d.parentElement.id
-     +'\npenutup: '+(b?(b.tagName?b.tagName+'#'+b.id+' .'+String(b.className).slice(0,80):b):'-');
-  }
-  var x=document.createElement('pre');x.textContent='CEK DOCK (ketuk untuk tutup)\n'+t;
-  x.style.cssText='position:absolute;top:90px;left:8px;right:8px;z-index:2147483647;background:#000;color:#fff;font:12px/1.5 monospace;padding:10px;white-space:pre-wrap;border-radius:8px';
-  x.onclick=function(){x.remove()};document.body.appendChild(x);
-},5000);</script>
 </body>
 </html>
