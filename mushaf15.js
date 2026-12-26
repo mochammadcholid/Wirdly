@@ -79,9 +79,11 @@ function fit(b){
  pg.classList.add('ok');
 }
 
-var V2P=null,FL={};
-function loadV2(){return V2P||(V2P=fetch('mushaf15v2.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){window.M15V=j}).catch(function(e){V2P=null;throw e}))}
-function loadFont(n){return FL[n]||(FL[n]=new FontFace('M15P'+n,'url(fonts/p'+n+'.ttf)').load().then(function(f){document.fonts.add(f)}).catch(function(e){delete FL[n];throw e}))}
+var V2P=null,FL={},FR={};
+function get(f){var net=function(){return fetch(f).then(function(r){if(!r.ok)throw 0;return r})};if(!window.caches)return net();return caches.open('wirdly-quran-v1').then(function(c){return c.match('./'+f)}).then(function(m){return m||net()},net)}
+if(window.caches&&window.FontFace)caches.match('./UthmanicHafs_V22.ttf').then(function(m){return m&&m.arrayBuffer()}).then(function(b){if(b)return new FontFace('M15Hafs',b).load().then(function(f){document.fonts.add(f)})}).catch(function(){});
+function loadV2(){return V2P||(V2P=get('mushaf15v2.json').then(function(r){return r.json()}).then(function(j){window.M15V=j}).catch(function(e){V2P=null;throw e}))}
+function loadFont(n){return FL[n]||(FL[n]=get('fonts/p'+n+'.ttf').catch(function(){return get('font/p'+n+'.ttf')}).then(function(r){return r.arrayBuffer()}).then(function(b){return new FontFace('M15P'+n,b).load()}).then(function(f){document.fonts.add(f);FR[n]=1}).catch(function(e){delete FL[n];throw e}))}
 window.m15Render=function(b,p,ana,tj){
  var D=window.M15,P=D.p[p-1],ss=[],key={};
  P.forEach(function(L){
@@ -98,9 +100,11 @@ window.m15Render=function(b,p,ana,tj){
   requestAnimationFrame(go);
   if(window.ResizeObserver&&!b._m15ro){b._m15ro=new ResizeObserver(function(){fit(b)});b._m15ro.observe(b)}
  }
+ [p+1,p-1,p+2,p-2].forEach(function(n){if(!tj&&n>=1&&n<=D.p.length)loadFont(n).catch(function(){})});
  if(tj){draw(false)}
+ else if(window.M15V&&FR[p]&&FR[1]){draw(true)}
  else{
-  b.innerHTML='<div class="m15-ft">'+p+'</div>';
+  b.innerHTML='<div style="height:100%;display:flex;align-items:center;justify-content:center;opacity:.55;font-size:14px">Memuat halaman…</div><div class="m15-ft">'+p+'</div>';
   Promise.all([loadV2(),loadFont(p),loadFont(1)]).then(function(){draw(true)},function(){draw(false)});
  }
  return {ss:ss.length?ss:[1]};
