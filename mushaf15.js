@@ -100,7 +100,7 @@ window.m15Render=function(b,p,ana,tj){
   requestAnimationFrame(go);
   if(window.ResizeObserver&&!b._m15ro){b._m15ro=new ResizeObserver(function(){fit(b)});b._m15ro.observe(b)}
  }
- [p+1,p-1,p+2,p-2].forEach(function(n){if(!tj&&n>=1&&n<=D.p.length)loadFont(n).catch(function(){})});
+ [p+1,p-1].forEach(function(n){if(!tj&&n>=1&&n<=D.p.length)loadFont(n).catch(function(){})});
  if(tj){draw(false)}
  else if(window.M15V&&FR[p]&&FR[1]){draw(true)}
  else{
