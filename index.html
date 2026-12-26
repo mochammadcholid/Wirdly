@@ -19549,7 +19549,8 @@ c.textContent='#wq .wq-top .wq-fb:not(:first-child),#wq #wq-nv,#wq #wq-gb{displa
 +'#wq-dl2 .ls{flex:1;overflow:auto;padding:4px 0 14px}'
 +'#wq #wq-dl2 .ls button{display:flex;width:100%;align-items:center;gap:12px;padding:9px 10px;border:0;border-radius:18px;background:transparent;color:inherit;text-align:left}#wq #wq-dl2 .ls button.on{background:var(--theme-accent-soft,rgba(71,85,105,.16))}'
 +'#wq-dl2 .no{flex:none;width:40px;height:40px;position:relative;display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--accent,#475569)}#wq-dl2 .no svg{position:absolute;inset:0;width:100%;height:100%}#wq-dl2 .no i{position:relative;font-style:normal}#wq-dl2 .on .no svg{fill:var(--accent,#475569)}#wq-dl2 .on .no{color:var(--mt-card-bg,#fff)}'
-+'#wq-dl2 .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}#wq-dl2 .tx b{font-size:14.5px}#wq-dl2 .tx small{font-size:11.5px;opacity:.65}#wq-dl2 .ar{font-size:19px;color:var(--accent,#475569);direction:rtl}';
++'#wq-dl2 .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}#wq-dl2 .tx b{font-size:14.5px}#wq-dl2 .tx small{font-size:11.5px;opacity:.65}#wq-dl2 .ar{font-size:21px;line-height:1.9;color:var(--accent,#475569);direction:rtl}';
+c.textContent+='#wq #wq-sh.fl .wq-sc{position:absolute!important;left:14px!important;right:14px!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;width:auto!important;max-width:440px;margin:0 auto!important;max-height:80%!important;overflow:auto;border-radius:28px!important;box-shadow:0 24px 60px -16px rgba(0,0,0,.5)!important;animation:none!important}#wq #wq-sh.fl .wq-sb{background:rgba(15,23,42,.45)!important;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}';
 document.head.appendChild(c);
 function ic(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
 var I={list:'<rect class="f" x="3" y="4" width="18" height="16" rx="5"/><path d="M8 9h9M8 12.5h9M8 16h5"/>',
@@ -19566,15 +19567,17 @@ function dock(){
  d.onclick=function(e){e.stopPropagation();var t=e.target.closest('button');if(!t)return;var k=t.getAttribute('data-k');
   t.classList.add('tip');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('tip')},1500);
   if(k==='list')daftar(0);else if(k==='page')daftar(2);else if(k==='quick')wqQp();else if(k==='set')wqSt();
-  else{var l=bcGet(),h=l.filter(function(x){return bcHas(x,cur.s,cur.a)});
-   if(h.length){h.forEach(function(x){x.items=x.items.filter(function(i){return !(i.s===cur.s&&i.a===cur.a)})});bcSave(l);toast('Tanda dihapus')}
-   else{if(!l.length){bcNew('Tandaku');l=bcGet()}l[0].items.push({s:cur.s,a:cur.a});bcSave(l);toast('Ditandai di '+l[0].name)}
-   t.classList.toggle('on',!h.length)}};
+  else{pc={s:cur.s,a:cur.a};panel('sv');document.getElementById('wq-sh').classList.add('fl');history.pushState({wq:2,dl:1},'')}};
  ov.appendChild(d);
 }
 function shut(){var m=document.getElementById('wq-dl2');if(m){m.remove();return true}return false}
 window.addEventListener('popstate',shut);
+var _ws=window.wqShut;
+function flShut(){var h=document.getElementById('wq-sh');if(!h||!h.classList.contains('fl'))return false;h.classList.remove('fl');_ws();dock();return true}
+window.wqShut=function(){if(flShut()){if(history.state&&history.state.dl)history.back()}else _ws.apply(this,arguments)};
+window.addEventListener('popstate',flShut);
 function close(){if(shut()&&history.state&&history.state.dl)history.back()}
+var AH='الْفَاتِحَة|الْبَقَرَة|آلِ عِمْرَان|النِّسَاء|الْمَائِدَة|الْأَنْعَام|الْأَعْرَاف|الْأَنْفَال|التَّوْبَة|يُونُس|هُود|يُوسُف|الرَّعْد|إِبْرَاهِيم|الْحِجْر|النَّحْل|الْإِسْرَاء|الْكَهْف|مَرْيَم|طٰهٰ|الْأَنْبِيَاء|الْحَجّ|الْمُؤْمِنُون|النُّور|الْفُرْقَان|الشُّعَرَاء|النَّمْل|الْقَصَص|الْعَنْكَبُوت|الرُّوم|لُقْمَان|السَّجْدَة|الْأَحْزَاب|سَبَأ|فَاطِر|يٰسۤ|الصَّافَّات|صۤ|الزُّمَر|غَافِر|فُصِّلَت|الشُّورَى|الزُّخْرُف|الدُّخَان|الْجَاثِيَة|الْأَحْقَاف|مُحَمَّد|الْفَتْح|الْحُجُرَات|قۤ|الذَّارِيَات|الطُّور|النَّجْم|الْقَمَر|الرَّحْمٰن|الْوَاقِعَة|الْحَدِيد|الْمُجَادَلَة|الْحَشْر|الْمُمْتَحَنَة|الصَّفّ|الْجُمُعَة|الْمُنَافِقُون|التَّغَابُن|الطَّلَاق|التَّحْرِيم|الْمُلْك|الْقَلَم|الْحَاقَّة|الْمَعَارِج|نُوح|الْجِنّ|الْمُزَّمِّل|الْمُدَّثِّر|الْقِيَامَة|الْإِنْسَان|الْمُرْسَلَات|النَّبَأ|النَّازِعَات|عَبَسَ|التَّكْوِير|الِانْفِطَار|الْمُطَفِّفِين|الِانْشِقَاق|الْبُرُوج|الطَّارِق|الْأَعْلَى|الْغَاشِيَة|الْفَجْر|الْبَلَد|الشَّمْس|اللَّيْل|الضُّحَى|الشَّرْح|التِّين|الْعَلَق|الْقَدْر|الْبَيِّنَة|الزَّلْزَلَة|الْعَادِيَات|الْقَارِعَة|التَّكَاثُر|الْعَصْر|الْهُمَزَة|الْفِيل|قُرَيْش|الْمَاعُون|الْكَوْثَر|الْكَافِرُون|النَّصْر|الْمَسَد|الْإِخْلَاص|الْفَلَق|النَّاس'.split('|');
 function daftar(tab){
  shut();
  var m=document.createElement('div');m.id='wq-dl2';
@@ -19585,7 +19588,7 @@ function daftar(tab){
   var r=[],i,f=norm(q.value);
   var star='<svg viewBox="0 0 40 40" fill="none" stroke="var(--accent,#475569)" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M20 2l5.3 5.2H32.8v7.5L38 20l-5.2 5.3v7.5h-7.5L20 38l-5.3-5.2H7.2v-7.5L2 20l5.2-5.3V7.2h7.5z"/></svg>';
   function add(no,label,info,s,a,on,ar){if(!f||norm(no+' '+label).indexOf(f)>-1||norm(label).indexOf(f)>-1)r.push('<button type="button" data-s="'+s+'" data-a="'+a+'"'+(on?' class="on"':'')+'><span class="no">'+star+'<i>'+no+'</i></span><span class="tx"><b>'+esc(label)+'</b><small>'+esc(info)+'</small></span>'+(ar?'<span class="ar">'+ar+'</span>':'')+'</button>')}
-  if(tab===0)for(i=0;i<D.meta.length;i++)add(i+1,D.meta[i].nama,PG?'Hal '+pageOf(i+1,1):'',i+1,1,cur.s===i+1,ANAMA[i]);
+  if(tab===0)for(i=0;i<D.meta.length;i++)add(i+1,D.meta[i].nama,PG?'Hal '+pageOf(i+1,1):'',i+1,1,cur.s===i+1,AH[i]);
   else if(tab===1)for(i=0;i<30;i++)add(i+1,'Juz '+(i+1),D.meta[JZ[i][0]-1].nama+' : '+JZ[i][1],JZ[i][0],JZ[i][1],juzOf(cur.s,cur.a)===i);
   else if(tab===2&&PG)for(i=0;i<PG.length;i++)add(i+1,'Halaman '+(i+1),D.meta[PG[i][0]-1].nama,PG[i][0],PG[i][1],pageOf(cur.s,cur.a)===i+1);
   else if(tab===3)bcGet().forEach(function(k){k.items.forEach(function(x){add(x.s,D.meta[x.s-1].nama+' : '+x.a,k.name,x.s,x.a)})});
