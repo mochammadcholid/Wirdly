@@ -26199,8 +26199,8 @@ function shKartu(now,np,L,tz,cd,dots){
  var m=np.n.match(/^(.*?)\s*\((.*)\)$/),nama=m?m[1].toUpperCase()+'<small class="sh-hq">'+m[2]+'</small>':np.n.toUpperCase();
  var atas='<div class="sh-hn"><span class="sh-hk">WAKTU BERIKUTNYA</span><span>'+nama+'</span></div><div class="sh-htw"><div class="sh-ht">'+shPd(sholatConv(np.t,CK,L))+'</div><button type="button" class="sh-fmt" aria-label="Ganti format jam 12 atau 24">'+[12,24].map(function(f){return '<span'+((C.fmt==12?12:24)===f?' class="on"':'')+'>'+f+'</span>'}).join('')+'</button></div>';
  var bawah='<button type="button" class="sh-hc" aria-label="Tampilkan atau sembunyikan detik">'+cd+'</button>'+elHtml(now)+'<div class="sh-hs"><span class="sh-nw sh-info" data-info="1" role="button" tabindex="0" aria-label="Apa itu sistem jam ini?">'+(CK?SN[CK]:zn(tz))+' \u00B7 sekarang <span class="sh-nt">'+sholatConv(now,CK,L,C.show.djam!==false)+'</span></span></div>';
- var tg='<div class="sh-kc sh-kd"><button type="button" data-kd="-1" aria-label="Hari sebelumnya">\u2039</button><button type="button" class="sh-kdt" data-kd="cal" aria-label="Jadwal sholat sebulan"><b>'+NM[day.getDay()]+', '+day.getDate()+' '+BL[day.getMonth()].slice(0,3)+(day.getFullYear()!==now.getFullYear()?' '+day.getFullYear():'')+'</b>'+(hj?'<small>'+hj+' H</small>':'')+'</button><button type="button" data-kd="1" aria-label="Hari berikutnya">\u203A</button></div>';
- return '<div id="sh-hd" class="sh-hd sh-kt sh-kt-'+C.dialStyle+(anim?' '+anim:'')+'"><div class="sh-kc sh-hr" role="button" tabindex="0" aria-label="Perbesar jam">'+dial(now,L)+'</div>'
+ var tg='<div class="sh-kc sh-kd">'+(C.show.kiblat===false?'<i class="sh-ki"></i>':'<button type="button" class="sh-ki" data-kd="kib" aria-label="Arah kiblat">'+IC('<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>')+'</button>')+'<button type="button" class="sh-kdt" data-kd="cal" aria-label="Jadwal sholat sebulan"><b>'+NM[day.getDay()]+', '+day.getDate()+' '+BL[day.getMonth()].slice(0,3)+(day.getFullYear()!==now.getFullYear()?' '+day.getFullYear():'')+'</b>'+(hj?'<small>'+hj+' H</small>':'')+'</button>'+(C.show.progres===false?'<i class="sh-ki"></i>':'<button type="button" class="sh-ki" data-kd="prog" aria-label="Progres sholat">'+IC('<circle cx="12" cy="12" r="9" opacity=".3"/><path d="M12 3a9 9 0 0 1 8.5 6"/><path d="m8.5 12.3 2.4 2.4 4.6-5"/>')+'</button>')+'</div>';
+ return '<div id="sh-hd" class="sh-hd sh-kt sh-kt-'+C.dialStyle+(C.ktSide==='kanan'?' sh-ktr':'')+(anim?' '+anim:'')+'"><div class="sh-kc sh-hr" role="button" tabindex="0" aria-label="Perbesar jam">'+dial(now,L)+'</div>'
   +(j?'<div class="sh-kc sh-hl sh-k1">'+atas+bawah+'</div>':'<div class="sh-kc sh-hl sh-k1">'+atas+'</div><div class="sh-kc sh-k2">'+bawah+'</div>')
   +tg+'<span class="sh-dots'+(dotsOn?' on':'')+'">'+dots+'</span></div>';
 }
@@ -26255,11 +26255,11 @@ function shBigPop(){
   var ln=function(a,p,q,w,c,o){var u=pt(a,p),v=pt(a,q);return '<line x1="'+u[0]+'" y1="'+u[1]+'" x2="'+v[0]+'" y2="'+v[1]+'" style="stroke:'+c+'" stroke-width="'+w+'" stroke-linecap="round" opacity="'+(o||1)+'"/>'};
   var tx=function(s,q,z,c,w){return '<text x="'+q[0]+'" y="'+q[1]+'" dy=".35em" text-anchor="middle" font-size="'+z+'" font-weight="'+w+'" style="fill:'+c+'">'+s+'</text>'};
   var dt=function(q,r,c){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+r+'" style="fill:'+c+'"/>'};
-  var an='<svg class="shbg-a" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="96" style="fill:'+AC+'" opacity=".14"/><circle r="84" fill="#fff"/>';
+  var an='<svg class="shbg-a" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="96" style="fill:'+AC+'" opacity=".14"/><circle r="84" style="fill:var(--theme-surface,#fff)"/>';
   for(var k=0;k<12;k++)an+=tx(k*5||60,pt(k*30,90),8,AC,700);
   for(var k=0;k<60;k++)an+=k%5?dt(pt(k*6,76),1,'#B3B3B3'):ln(k*6,72,78,3.5,AC);
-  for(var k=0;k<12;k++)an+=k%3?ln(k*30,56,61,3,AC,.35):tx(k||12,pt(k*30,57),20,'#2C2C2C',800);
-  an+=tx('wirdly',[0,-28],10,AC,700)+ln(hr*30,0,36,9,'#2C2C2C')+ln(mi*6,0,58,6,AC)+ln(sc*6,-14,68,2,'#FF7A59')+dt(pt(sc*6,68),4,'#FF7A59')+dt([0,0],7,AC)+dt([0,0],2.8,'#fff')+'</svg>';
+  for(var k=0;k<12;k++)an+=k%3?ln(k*30,56,61,3,AC,.35):tx(k||12,pt(k*30,57),20,'var(--theme-text,#2C2C2C)',800);
+  an+=tx('wirdly',[0,-28],10,AC,700)+ln(hr*30,0,36,9,'var(--theme-text,#2C2C2C)')+ln(mi*6,0,58,6,AC)+ln(sc*6,-14,68,2,'#FF7A59')+dt(pt(sc*6,68),4,'#FF7A59')+dt([0,0],7,AC)+dt([0,0],2.8,'var(--theme-surface,#fff)')+'</svg>';
   var html=an+'<div class="shbg-j">'+m[1]+'</div><div class="shbg-s">'+(m[2]?':'+m[2]:'')+' '+m[3]+'</div>'
    +'<div class="shbg-d">'+NM[now.getDay()]+', '+now.getDate()+' '+BL[now.getMonth()]+' '+now.getFullYear()+' \u00B7 '+(CK?SN[CK]:zn(-now.getTimezoneOffset()/60))+'</div>'
    +'<div class="shbg-n">Menuju '+np.n+' ('+shPd(f(np.t))+')<em>'+(jm?jm+' jam ':'')+mn+' mnt '+(z%60)+' dtk</em><div class="shbg-u"><i style="width:'+pc.toFixed(1)+'%"></i></div></div>'
@@ -26291,7 +26291,7 @@ function bindSwipe(){
  b.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.sh-kt')){
   var k=e.target.closest('[data-kd]');
   if(moved&&!e.target.closest('.sh-fmt,.sh-eb,.sh-info')){moved=false;e.stopPropagation();return}
-  if(k){e.stopPropagation();if(k.dataset.kd==='cal')shJad();else shHari(+k.dataset.kd);return}
+  if(k){e.stopPropagation();var v=k.dataset.kd;if(v==='cal')shJad();else if(v==='kib'||v==='prog'){var o=root.querySelector(v==='kib'?'#sh-qb-btn':'#sh-prog');if(o)o.click()}else shHari(+k.dataset.kd);return}
   if(e.target.closest('.sh-kd')){e.stopPropagation();return}
   if(e.target.closest('.sh-hr')){e.stopPropagation();shBigPop();return}
   if(e.target.closest('button.sh-hc')){e.stopPropagation();C.show=Object.assign({},C.show,{dcd:!C.show.dcd});saveCfg();hdr();return}
@@ -27072,7 +27072,7 @@ function gps(inSheet){
  }
  tryGps(false,true);
 }
-var C=window.SHOLAT_CFG,CKEY='sholat_cfg_v1',DK=['fajr','isha','ihtiyath','ishaMin','highLat','imsakMin','dhuhaAlt','asr','adj','ghuru','method','show','showDial','bga','dialStyle','qbStyle','layout','hdrStyle','hdrScale','nowScale','nowCap','fmt','geser'],cs=null;
+var C=window.SHOLAT_CFG,CKEY='sholat_cfg_v1',DK=['fajr','isha','ihtiyath','ishaMin','highLat','imsakMin','dhuhaAlt','asr','adj','ghuru','method','show','showDial','bga','dialStyle','ktSide','qbStyle','layout','hdrStyle','hdrScale','nowScale','nowCap','fmt','geser'],cs=null;
 var MT={auto:['Deteksi otomatis'],kustom:['Kustom sudut'],mcw:['Komite Moonsighting Sedunia (MCW)',18,18,0,'Sebagian AS, sebagian Inggris Raya'],ummulqura:['Komite Ummul Qura, Mekkah',18.5,18,0,'Semenanjung Arab',90],mwl:['Liga Muslim Dunia (MWL)',18,17,0,'Eropa, Timur Jauh, sebagian AS, dan negara lainnya'],isna:['Masyarakat Islam Amerika Utara (ISNA)',15,15,0,'Amerika Utara (AS dan Kanada)'],mesir:['Otoritas Umum Mesir (EGAS)',19.5,17.5,0,'Afrika, Suriah, Lebanon'],karachi:['Universitas Ilmu Islam, Karachi',18,18,0,'Pakistan, Afghanistan, Bangladesh, India, sebagian Eropa'],jakim:['Departemen Pengembangan Islam Malaysia (JAKIM)',18,18,0],muis:['Dewan Majelis Ulama Singapura (MUIS)',20,18,0],kemenag:['Kementerian Agama Republik Indonesia (KEMENAG)',20,18,2],uoif:['Organisasi Islam Prancis (UOIF)',12,12,0],diyanet:['Presidensi Urusan Agama Republik Turki (Diyanet)',18,17,0]};
 function loadCfg(){try{var v=JSON.parse(localStorage.getItem(CKEY));if(v)DK.forEach(function(k){if(v[k]!==undefined)C[k]=(k==='adj'||k==='show')?Object.assign({},SHOLAT_DEF[k],v[k]):v[k]});
   if(v&&v.show&&v.show.fase===false){if(v.show.sekarang===undefined)C.show.sekarang=false;if(v.show.catat===undefined)C.show.catat=false}
@@ -27136,6 +27136,7 @@ function drawCfg(){
      pv='<div style="display:grid;gap:3px;height:100%;grid-template-columns:'+(jb?'3fr 2fr':'8fr 7fr')+';grid-template-rows:'+(jb?'1fr 18px':'1fr 1fr 18px')+';grid-template-areas:'+(jb?"\'c a\' \'c d\'":"\'c a\' \'c b\' \'d d\'")+'">'+bx('c','<div style="width:100%;aspect-ratio:1;max-height:100%">'+pv+'</div>')+bx('a')+(jb?'':bx('b'))+bx('d')+'</div>'}
     return '<button type="button" data-p="dialStyle" data-v="'+x[0]+'" aria-pressed="'+on+'" style="border:2px solid '+(on?A2.a:'transparent')+'" class="p-1.5 rounded-2xl text-left transition bg-slate-50'+(on?' shadow-xs':'')+'"><div class="sh-hr" style="width:92px;height:92px;margin:0 auto">'+pv+'</div><div class="text-[11px] font-extrabold mt-1.5 px-1 leading-tight '+(on?'text-slate-900':'text-slate-600')+'">'+x[1]+'</div><div class="text-[10px] text-slate-500 px-1 leading-snug">'+x[2]+'</div></button>'}).join('')+'</div>'}
   if(C.showDial&&shKt(dsel))dmH+='<div class="text-[10px] text-slate-500 leading-snug pt-2">Ketuk jam: jam besar. Ketuk atau geser kotak waktu: ganti sistem jam. Ketuk hitung mundur: tampilkan detik. Geser tanggal: ganti hari. Model Tampilan Atas tidak berlaku untuk susunan ini.</div>';
+  if(C.showDial&&shKt(dsel))dmH+='<div class="text-[11px] font-extrabold text-slate-700 pt-3 pb-2">Posisi jam analog</div>'+CH('ktSide',[['kiri','Kiri'],['kanan','Kanan']],C.ktSide||'kiri');
   h+=shCD('dial',shIC.moon,'Jam &amp; Lingkaran Waktu','Tampilan di bagian atas halaman sholat',C.showDial?(DM.filter(function(x){return x[0]===dsel})[0]||DM[0])[1]:'Nonaktif','<div>'+TG('Tampilkan lingkaran','Matahari dan bulan di bagian atas','showDial')+'</div>'+dmH);
   h+=shCD('bga',shIC.moon,'Animasi Latar','Animasi latar belakang di halaman sholat',C.bga?'Aktif':'Nonaktif','<div>'+TG('Tampilkan animasi latar','Matikan agar latar halaman sholat polos','bga')+'</div>');
   var HM=[['seimbang','Seimbang','Teks di kiri, lingkaran sedang di kanan'],['besar','Lingkaran Besar','Lingkaran besar di atas, teks di tengah'],['tanpa','Tanpa Lingkaran','Jam lebih besar, pas di tengah'],['samping','Samping Besar','Lingkaran lebih besar, tetap di samping teks']],hc=C.hdrStyle||'seimbang',
@@ -27992,6 +27993,20 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
 #wr-ls.kt q::before{content:"\201C";display:block;font-size:34px;line-height:.8;height:20px;opacity:.3}
 #wr-ls.kt .more{align-self:flex-end}
 #wr-ls.kt li.kosong{border:0}
+</style>
+<style id="sh-fix-1228">
+#sh-root #sh-hd.sh-hd.sh-kt.sh-kt.sh-ktr.sh-ktr{grid-template-columns:155fr 179fr;grid-template-areas:"a c" "b c" "d d"}
+#sh-root #sh-hd.sh-hd.sh-kt.sh-kt.sh-ktr.sh-ktr.sh-kt-jumbo{grid-template-columns:134fr 200fr;grid-template-areas:"a c" "d c"}
+#sh-root #sh-hd.sh-kt .sh-kc{background:var(--mt-card-bg,var(--theme-surface,#fff));border-color:var(--mt-card-border,var(--theme-border,#E2E8F0))}
+body[data-app-theme="garis"] #sh-root #sh-hd.sh-kt .sh-kc{background:var(--gr-fill,transparent)!important;border:1.5px solid var(--gr-line,var(--mt-card-border))!important;box-shadow:none!important}
+html body #sh-set#sh-set #shs-h :is(.shs-ic,#shs-x):not(#_){clip-path:none!important;-webkit-clip-path:none!important;border-radius:14px!important}
+html body #sh-root #sh-hdw:has(.sh-kt)+.sh-pn .sh-dn2:not(#_){background:none!important;border:0!important;box-shadow:none!important;padding:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#sh-root #sh-hdw:has(.sh-kt)+.sh-pn .sh-dn2 .sh-d3{display:none!important}
+#sh-root #sh-hdw:has(.sh-kt)+.sh-pn .sh-dn2:not(#_){margin:0!important}
+#sh-root #sh-hd.sh-kt .sh-kd .sh-ki{flex:none;width:36px;min-width:36px;display:flex;align-items:center;justify-content:center}
+#sh-root #sh-hd.sh-kt .sh-kd .sh-ki svg{width:22px;height:22px}
+#sh-root #sh-hd.sh-kt-jumbo .sh-kd .sh-ki{width:28px;min-width:28px}
+#sh-root #sh-hd.sh-kt-jumbo .sh-kd .sh-ki svg{width:19px;height:19px}
 </style>
 </body>
 </html>
