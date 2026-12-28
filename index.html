@@ -26061,8 +26061,10 @@ function moonSvg(now,lat){
  +'<g clip-path="url(#shmc)" fill="#8FB8C2" opacity=".6"><ellipse cx="-8" cy="-10" rx="9" ry="7"/><circle cx="10" cy="6" r="6"/><circle cx="-12" cy="10" r="5"/><circle cx="6" cy="-19" r="4"/><circle cx="15" cy="-8" r="3.5"/><circle cx="-1" cy="18" r="4"/></g></g>';
 }
 function sunG(x,y,r){var s='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" style="fill:#F59E0B;stroke:var(--theme-bg,#F5F7F9);stroke-width:2"/>',i,a,c,d;for(i=0;i<8;i++){a=i*Math.PI/4;c=Math.cos(a);d=Math.sin(a);s+='<path d="M'+(x+(r+2.5)*c).toFixed(1)+' '+(y+(r+2.5)*d).toFixed(1)+'L'+(x+(r+5.5)*c).toFixed(1)+' '+(y+(r+5.5)*d).toFixed(1)+'" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round"/>'}return s}
+function shKt(s){return s==='kotak'||s==='jumbo'}
 function dial(now,L,st){
  st=st||C.dialStyle||'klasik';
+ if(shKt(st))st='minimal';
  var T=sholatTimes(now,L),AC='var(--theme-accent,#475569)',BG='var(--theme-bg,#F5F7F9)',
  hr=function(d){return d.getHours()+d.getMinutes()/60},
  ang=function(h){return(((h-12)*15)%360+360)%360},
@@ -26175,7 +26177,7 @@ function cdTick(){
  if(!np)return;
  if(np.t-now<=0){hdr();return}
  el.textContent=cdText(np.t-now);
- var ds=window.SHOLAT_CFG.dialStyle,dr=(ds==='fase'||ds==='minimal')&&root.querySelector('#sh-hdw .sh-hr');if(dr){var sv=dr.querySelector('svg'),tm=document.createElement('div');tm.innerHTML=dial(now,load());if(sv)sv.innerHTML=tm.firstChild.innerHTML}
+ var ds=window.SHOLAT_CFG.dialStyle,dr=(ds==='fase'||ds==='minimal'||shKt(ds))&&root.querySelector('#sh-hdw .sh-hr');if(dr){var sv=dr.querySelector('svg'),tm=document.createElement('div');tm.innerHTML=dial(now,load());if(sv)sv.innerHTML=tm.firstChild.innerHTML}
 }
 function hdr(){
  var el=root&&root.querySelector('#sh-hdw');if(!el)return;
@@ -26184,12 +26186,24 @@ function hdr(){
  var cd=cdText(np.t-now);
  var nz=new Date(now.getFullYear(),now.getMonth(),now.getDate(),now.getHours(),now.getMinutes());
  var dots='';for(var i=0;i<4;i++)dots+='<i'+(i===CK?' class="on"':'')+'></i>';
+ if(C.showDial&&shKt(C.dialStyle)){el.innerHTML=shKartu(now,np,L,tz,cd,dots);anim='';return}
  el.innerHTML='<div id="sh-hd" class="sh-hd'+(C.showDial?'':' sh-nd')+(anim?' '+anim:'')+'"><div class="sh-hl"><div class="sh-hn"><span class="sh-hk">WAKTU BERIKUTNYA</span><span>'+(function(n){var m=n.match(/^(.*?)\s*\((.*)\)$/);return m?m[1].toUpperCase()+'<small class="sh-hq">'+m[2]+'</small>':n.toUpperCase()})(np.n)+'</span></div>'
  +'<div class="sh-htw"><div class="sh-ht">'+shPd(sholatConv(np.t,CK,L))+'</div><button type="button" class="sh-fmt" aria-label="Ganti format jam 12 atau 24">'+[12,24].map(function(f){return '<span'+((C.fmt==12?12:24)===f?' class="on"':'')+'>'+f+'</span>'}).join('')+'</button></div><div class="sh-hc">'+cd+'</div>'+elHtml(now)
  +'<div class="sh-hs"><span class="sh-nw sh-info" data-info="1" role="button" tabindex="0" aria-label="Apa itu sistem jam ini?">'+(CK?SN[CK]:zn(tz))+' \u00B7 sekarang <span class="sh-nt">'+sholatConv(now,CK,L,C.show.djam!==false)+'</span></span></div></div>'+(C.showDial?'<div class="sh-hr">'+dial(now,L)+'</div>':'')+'<span class="sh-dots'+(dotsOn?' on':'')+'">'+dots+'</span></div>';
  anim='';
 }
 var dotsOn=false,dotsT=0;
+function shKartu(now,np,L,tz,cd,dots){
+ var j=C.dialStyle==='jumbo',mg=false;try{mg=localStorage.getItem('wirdly_cal_magrib')==='1'}catch(e){}
+ var hj=C.show.hijri===false?'':hijri(day,(mg&&day.toDateString()===now.toDateString()&&now>=sholatTimes(day,L).maghrib)?1:0);
+ var m=np.n.match(/^(.*?)\s*\((.*)\)$/),nama=m?m[1].toUpperCase()+'<small class="sh-hq">'+m[2]+'</small>':np.n.toUpperCase();
+ var atas='<div class="sh-hn"><span class="sh-hk">WAKTU BERIKUTNYA</span><span>'+nama+'</span></div><div class="sh-htw"><div class="sh-ht">'+shPd(sholatConv(np.t,CK,L))+'</div><button type="button" class="sh-fmt" aria-label="Ganti format jam 12 atau 24">'+[12,24].map(function(f){return '<span'+((C.fmt==12?12:24)===f?' class="on"':'')+'>'+f+'</span>'}).join('')+'</button></div>';
+ var bawah='<button type="button" class="sh-hc" aria-label="Tampilkan atau sembunyikan detik">'+cd+'</button>'+elHtml(now)+'<div class="sh-hs"><span class="sh-nw sh-info" data-info="1" role="button" tabindex="0" aria-label="Apa itu sistem jam ini?">'+(CK?SN[CK]:zn(tz))+' \u00B7 sekarang <span class="sh-nt">'+sholatConv(now,CK,L,C.show.djam!==false)+'</span></span></div>';
+ var tg='<div class="sh-kc sh-kd"><button type="button" data-kd="-1" aria-label="Hari sebelumnya">\u2039</button><button type="button" class="sh-kdt" data-kd="cal" aria-label="Jadwal sholat sebulan"><b>'+NM[day.getDay()]+', '+day.getDate()+' '+BL[day.getMonth()].slice(0,3)+(day.getFullYear()!==now.getFullYear()?' '+day.getFullYear():'')+'</b>'+(hj?'<small>'+hj+' H</small>':'')+'</button><button type="button" data-kd="1" aria-label="Hari berikutnya">\u203A</button></div>';
+ return '<div id="sh-hd" class="sh-hd sh-kt sh-kt-'+C.dialStyle+(anim?' '+anim:'')+'"><div class="sh-kc sh-hr" role="button" tabindex="0" aria-label="Perbesar jam">'+dial(now,L)+'</div>'
+  +(j?'<div class="sh-kc sh-hl sh-k1">'+atas+bawah+'</div>':'<div class="sh-kc sh-hl sh-k1">'+atas+'</div><div class="sh-kc sh-k2">'+bawah+'</div>')
+  +tg+'<span class="sh-dots'+(dotsOn?' on':'')+'">'+dots+'</span></div>';
+}
 function dotsFlash(){dotsOn=true;clearTimeout(dotsT);var d=root&&root.querySelector('.sh-dots');if(d)d.classList.add('on');dotsT=setTimeout(function(){dotsOn=false;var d2=root&&root.querySelector('.sh-dots');if(d2)d2.classList.remove('on')},2800)}
 function goClock(dir){CK=(CK+dir+4)%4;try{localStorage.setItem('sholat_clock_v1',CK)}catch(e){}anim=dir>0?'sl':'sr';var sc=root.querySelector('.sh-sc'),y=sc?sc.scrollTop:0;render();sc=root.querySelector('.sh-sc');if(sc)sc.scrollTop=y;dotsFlash()}
 var CKT=[['Waktu zona (WIB, WITA, WIT)','Jam resmi yang dipakai di wilayahmu dan sama dengan jam di HP. Satu zona memakai satu jam yang sama, padahal matahari di tiap kota terbit dan tergelincir pada saat yang berbeda. Karena itu jam Dzuhur tiap kota berbeda-beda di jam zona.'],['Istiwa\u2019','Waktu matahari sebenarnya di lokasimu. Jam 12:00 Istiwa\u2019 adalah saat matahari tepat di titik tertinggi (istiwa\u2019), dan Dzuhur masuk sesaat setelah matahari tergelincir. Selisihnya dengan jam zona berubah sepanjang tahun karena orbit bumi dan kemiringan sumbunya (persamaan waktu).'],['Pertengahan (waktu matahari rata-rata)','Waktu matahari rata-rata di lokasimu. Jam 12:00 saat matahari rata-rata melintasi meridian lokasi. Selisihnya dengan jam zona tetap sepanjang tahun, hanya bergantung pada bujur lokasimu, dan tidak memuat persamaan waktu seperti Istiwa\u2019.'],['Ghurubiyah','Hari dihitung mulai dari matahari terbenam (ghurub), seperti sistem hari pada kalender Hijriah. Jam 12:00 terjadi saat matahari terbenam, lalu jam bertambah sampai ghurub berikutnya. Dipakai pada perhitungan falak klasik dan di sebagian pesantren.']];
@@ -26260,20 +26274,28 @@ function shBigPop(){
  v.addEventListener('pointerdown',function(){down=true});
  v.onclick=function(e){e.stopPropagation();if(down&&(e.target===v||e.target.closest('.sh-px'))){clearInterval(tm);v.remove()}down=false};
 }
+function shHari(n){day=new Date(day.getFullYear(),day.getMonth(),day.getDate()+n);render()}
 function bindSwipe(){
- var b=root.querySelector('#sh-body'),sx=0,sy=0,ok=false,moved=false;
+ var b=root.querySelector('#sh-body'),sx=0,sy=0,ok=false,moved=false,diTgl=false;
  var lt=0,held=false,px=0,py=0,stop=function(){clearTimeout(lt)};
- b.addEventListener('touchstart',function(e){stop();held=false;if(e.touches.length>1||!e.target.closest('#sh-hd')||e.target.closest('button,.sh-info'))return;px=e.touches[0].clientX;py=e.touches[0].clientY;
+ b.addEventListener('touchstart',function(e){stop();held=false;if(e.touches.length>1||!e.target.closest('#sh-hd')||e.target.closest('button,.sh-info,.sh-kd'))return;px=e.touches[0].clientX;py=e.touches[0].clientY;
   lt=setTimeout(function(){held=true;try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}shBigPop()},600)},{passive:true});
  b.addEventListener('touchmove',function(e){if(Math.abs(e.touches[0].clientX-px)>10||Math.abs(e.touches[0].clientY-py)>10)stop()},{passive:true});
  b.addEventListener('touchend',function(e){stop();if(held){ok=false;e.preventDefault()}});
  b.addEventListener('touchcancel',stop,{passive:true});
  b.addEventListener('contextmenu',function(e){if(e.target.closest('#sh-hd'))e.preventDefault()});
  b.addEventListener('click',function(e){if(held){held=false;e.stopImmediatePropagation()}},true);
- b.addEventListener('touchstart',function(e){ok=!!(e.target.closest&&e.target.closest('#sh-hd'));moved=false;if(!ok)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ b.addEventListener('touchstart',function(e){ok=!!(e.target.closest&&e.target.closest('#sh-hd'));moved=false;if(!ok)return;diTgl=!!e.target.closest('.sh-kd');sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
  b.addEventListener('touchend',function(e){if(!ok)return;ok=false;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
-  if(Math.abs(dx)>=40&&Math.abs(dx)>=Math.abs(dy)*1.3){moved=true;goClock(dx<0?1:-1)}},{passive:true});
- b.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.sh-fmt')){e.stopPropagation();moved=false;C.fmt=C.fmt==12?24:12;saveCfg();var sc=root.querySelector('.sh-sc'),y=sc?sc.scrollTop:0;render();sc=root.querySelector('.sh-sc');if(sc)sc.scrollTop=y;return}if(e.target.closest&&e.target.closest('.sh-eb')){e.stopPropagation();ELH=!ELH;try{localStorage.setItem('sholat_el_v1',ELH?'1':'0')}catch(er){}hdr();return}if(e.target.closest&&e.target.closest('.sh-info')){e.stopPropagation();shClkPop();return}if(moved){moved=false;return}if(e.target.closest&&e.target.closest('#sh-hd'))goClock(1)});
+  if(Math.abs(dx)>=40&&Math.abs(dx)>=Math.abs(dy)*1.3){moved=true;if(diTgl)shHari(dx<0?1:-1);else goClock(dx<0?1:-1)}},{passive:true});
+ b.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.sh-kt')){
+  var k=e.target.closest('[data-kd]');
+  if(moved&&!e.target.closest('.sh-fmt,.sh-eb,.sh-info')){moved=false;e.stopPropagation();return}
+  if(k){e.stopPropagation();if(k.dataset.kd==='cal')shJad();else shHari(+k.dataset.kd);return}
+  if(e.target.closest('.sh-kd')){e.stopPropagation();return}
+  if(e.target.closest('.sh-hr')){e.stopPropagation();shBigPop();return}
+  if(e.target.closest('button.sh-hc')){e.stopPropagation();C.show=Object.assign({},C.show,{dcd:!C.show.dcd});saveCfg();hdr();return}
+ }if(e.target.closest&&e.target.closest('.sh-fmt')){e.stopPropagation();moved=false;C.fmt=C.fmt==12?24:12;saveCfg();var sc=root.querySelector('.sh-sc'),y=sc?sc.scrollTop:0;render();sc=root.querySelector('.sh-sc');if(sc)sc.scrollTop=y;return}if(e.target.closest&&e.target.closest('.sh-eb')){e.stopPropagation();ELH=!ELH;try{localStorage.setItem('sholat_el_v1',ELH?'1':'0')}catch(er){}hdr();return}if(e.target.closest&&e.target.closest('.sh-info')){e.stopPropagation();shClkPop();return}if(moved){moved=false;return}if(e.target.closest&&e.target.closest('#sh-hd'))goClock(1)});
 }
 var day=new Date();
 var NM=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],BL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
@@ -27077,7 +27099,7 @@ function CH(p,o,cur){var A=shAC();return '<div class="grid grid-cols-2 gap-2">'+
 function TG(l,h,p){var A=shAC(),on=!!gv(p);return shRow(l,h,'<button type="button" role="switch" aria-checked="'+on+'" aria-label="'+l+'" data-p="'+p+'" data-t="1" class="relative w-12 h-7 rounded-full shrink-0 transition" style="background-color:'+(on?A.a:'var(--theme-surface-3)')+'"><span class="absolute top-0.5 w-6 h-6 rounded-full bg-white shadow transition-all" style="left:'+(on?'22px':'2px')+'"></span></button>')}
 function drawCfg(){
  var A=shAC(),hd=cs.querySelector('#shs-h'),bd=cs.querySelector('#shs-b'),sc=bd.scrollTop,h='';
- hd.innerHTML='<div class="w-10 h-1.5 bg-slate-300 rounded-full mx-auto mt-3 mb-2 sm:hidden"></div><div class="px-5 pt-2 sm:pt-4 pb-2"><div class="flex items-center justify-between gap-2 mb-3"><div class="flex items-center gap-3 min-w-0"><div class="ic-box shs-ic lg rounded-2xl bg-slate-100 text-slate-600"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 21v-7a8 8 0 0 1 16 0v7"/><path d="M2 21h20M12 3v3M9 21v-4a3 3 0 0 1 6 0v4"/></svg></div><div class="min-w-0"><h2 class="text-base font-extrabold text-slate-900 tracking-tight truncate">Pengaturan Sholat</h2><p class="text-[11px] text-slate-500 truncate">Metode, penyesuaian waktu dan tampilan</p></div></div><button type="button" id="shs-x" aria-label="Tutup Pengaturan" class="ic-box w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button></div><div class="flex gap-1.5 overflow-x-auto no-scrollbar -mx-5 px-5 py-1">'+shTB.map(function(t){var on=t[0]===shTab;return '<button type="button" data-tab="'+t[0]+'" class="shrink-0 inline-flex items-center gap-1.5 py-2 pl-2.5 pr-3.5 rounded-full text-[11px] font-extrabold transition-all duration-200 whitespace-nowrap" style="'+(on?'background-color:'+A.a+';color:'+A.c+';box-shadow:0 6px 14px -6px color-mix(in srgb,'+A.a+' 55%,transparent)':'background-color:rgba(100,116,139,0.10);color:var(--theme-muted)')+'"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0">'+t[2]+'</svg><span>'+t[1]+'</span></button>'}).join('')+'</div></div>';
+ hd.innerHTML='<div class="w-10 h-1.5 bg-slate-300 rounded-full mx-auto mt-3 mb-2 sm:hidden"></div><div class="px-5 pt-2 sm:pt-4 pb-2"><div class="flex items-center justify-between gap-2 mb-3"><div class="flex items-center gap-3 min-w-0"><div class="ic-box shs-ic lg rounded-2xl bg-slate-100 text-slate-600"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5.5 13v-1c0-4 5-4.5 6.5-8 1.5 3.5 6.5 4 6.5 8v1zM2.5 20v-5.5a1.5 1.5 0 0 1 3 0V20M18.5 20v-5.5a1.5 1.5 0 0 1 3 0V20M2.5 20H8v-3a1.5 1.5 0 0 1 3 0v3h2v-3a1.5 1.5 0 0 1 3 0v3h5.5"/></svg></div><div class="min-w-0"><h2 class="text-base font-extrabold text-slate-900 tracking-tight truncate">Pengaturan Sholat</h2><p class="text-[11px] text-slate-500 truncate">Metode, penyesuaian waktu dan tampilan</p></div></div><button type="button" id="shs-x" aria-label="Tutup Pengaturan" class="ic-box w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button></div><div class="flex gap-1.5 overflow-x-auto no-scrollbar -mx-5 px-5 py-1">'+shTB.map(function(t){var on=t[0]===shTab;return '<button type="button" data-tab="'+t[0]+'" class="shrink-0 inline-flex items-center gap-1.5 py-2 pl-2.5 pr-3.5 rounded-full text-[11px] font-extrabold transition-all duration-200 whitespace-nowrap" style="'+(on?'background-color:'+A.a+';color:'+A.c+';box-shadow:0 6px 14px -6px color-mix(in srgb,'+A.a+' 55%,transparent)':'background-color:rgba(100,116,139,0.10);color:var(--theme-muted)')+'"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0">'+t[2]+'</svg><span>'+t[1]+'</span></button>'}).join('')+'</div></div>';
  if(shTab==='hit'){
   h+=shCD('method',shIC.globe,'Metode Perhitungan','Sudut Subuh dan Isya mengikuti metode yang dipilih',MT[C.method][0],CH('method',Object.keys(MT).map(function(k){return[k,MT[k][0],k==='auto'?(function(){var q=shAutoM(window.sholatLoc?sholatLoc():null).v;return 'Sesuai lokasi: '+q[0]+'<br>Subuh '+q[1]+'\u00B0 \u00B7 Isya '+(q[4]?q[4]+' menit setelah Magrib':q[2]+'\u00B0')})():MT[k][1]?'Subuh '+MT[k][1]+'\u00B0 \u00B7 Isya '+(MT[k][5]?MT[k][5]+' menit setelah Magrib':MT[k][2]+'\u00B0')+(MT[k][4]?'<br>'+MT[k][4]:''):'Atur sudut sendiri']}),C.method)
    +(C.method==='kustom'?'<div>'+ST('Sudut Subuh','','fajr',10,25,0.5,'\u00B0')+ST('Sudut Isya','','isha',10,25,0.5,'\u00B0')+'</div>':'')
@@ -27107,10 +27129,13 @@ function drawCfg(){
      return '<button type="button" role="switch" aria-checked="'+on+'" data-p="show.'+x[0]+'" data-t="1" class="sh-tg" style="--a:'+SHA.a+';--c:'+SHA.c+'"><span>'+x[1]+'</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i></button>'}).join('')+'</div>'}).join('');
   h+=shCD('show',shIC.eye,'Yang Ditampilkan','Ketuk untuk menampilkan atau menyembunyikan',SHN+' dari '+SHT+' aktif','<div>'+SHH+'</div>');
   h+=shGH('Bagian Atas','Lingkaran, model, dan ukuran teks');
-  var A2=shAC(),dmH='',DM=[['klasik','Klasik','Cincin waktu, penanda titik, fase bulan'],['orbit','Orbit','Titik waktu berlabel, busur kemajuan, matahari/bulan di tengah'],['matahari','Matahari','Penanda berupa matahari saat siang'],['lintasan','Siang & Malam','Lintasan matahari dan bulan'],['minimal','Jam Angka Menit','Jarum jam dan angka menit'],['fase','Jam Analog','Jarum jam sederhana dengan orbit waktu sholat']],dsel=C.dialStyle||'klasik';
+  var A2=shAC(),dmH='',DM=[['klasik','Klasik','Cincin waktu, penanda titik, fase bulan'],['orbit','Orbit','Titik waktu berlabel, busur kemajuan, matahari/bulan di tengah'],['matahari','Matahari','Penanda berupa matahari saat siang'],['lintasan','Siang & Malam','Lintasan matahari dan bulan'],['minimal','Jam Angka Menit','Jarum jam dan angka menit'],['fase','Jam Analog','Jarum jam sederhana dengan orbit waktu sholat'],['kotak','Jam & Dua Kotak','Jam di kiri, dua kotak di kanan, tanggal di bawah'],['jumbo','Jam Paling Besar','Jam lebar, waktu dan tanggal di kanan']],dsel=C.dialStyle||'klasik';
   if(C.showDial){var nw=new Date(),LL=null;try{LL=load()}catch(e){}
    dmH='<div class="text-[11px] font-extrabold text-slate-700 pt-1">Model lingkaran</div><div class="grid grid-cols-2 gap-2">'+DM.map(function(x){var on=x[0]===dsel,pv='';try{pv=dial(nw,LL,x[0])}catch(e){}
+    if(shKt(x[0])){var bx=function(a,c){return '<div style="grid-area:'+a+';border:1px solid var(--theme-border,#CBD5E1);border-radius:6px;background:var(--theme-surface,#fff);min-width:0;min-height:0;display:flex;align-items:center;justify-content:center">'+(c||'')+'</div>'},jb=x[0]==='jumbo';
+     pv='<div style="display:grid;gap:3px;height:100%;grid-template-columns:'+(jb?'3fr 2fr':'8fr 7fr')+';grid-template-rows:'+(jb?'1fr 18px':'1fr 1fr 18px')+';grid-template-areas:'+(jb?"\'c a\' \'c d\'":"\'c a\' \'c b\' \'d d\'")+'">'+bx('c','<div style="width:100%;aspect-ratio:1;max-height:100%">'+pv+'</div>')+bx('a')+(jb?'':bx('b'))+bx('d')+'</div>'}
     return '<button type="button" data-p="dialStyle" data-v="'+x[0]+'" aria-pressed="'+on+'" style="border:2px solid '+(on?A2.a:'transparent')+'" class="p-1.5 rounded-2xl text-left transition bg-slate-50'+(on?' shadow-xs':'')+'"><div class="sh-hr" style="width:92px;height:92px;margin:0 auto">'+pv+'</div><div class="text-[11px] font-extrabold mt-1.5 px-1 leading-tight '+(on?'text-slate-900':'text-slate-600')+'">'+x[1]+'</div><div class="text-[10px] text-slate-500 px-1 leading-snug">'+x[2]+'</div></button>'}).join('')+'</div>'}
+  if(C.showDial&&shKt(dsel))dmH+='<div class="text-[10px] text-slate-500 leading-snug pt-2">Ketuk jam: jam besar. Ketuk atau geser kotak waktu: ganti sistem jam. Ketuk hitung mundur: tampilkan detik. Geser tanggal: ganti hari. Model Tampilan Atas tidak berlaku untuk susunan ini.</div>';
   h+=shCD('dial',shIC.moon,'Jam &amp; Lingkaran Waktu','Tampilan di bagian atas halaman sholat',C.showDial?(DM.filter(function(x){return x[0]===dsel})[0]||DM[0])[1]:'Nonaktif','<div>'+TG('Tampilkan lingkaran','Matahari dan bulan di bagian atas','showDial')+'</div>'+dmH);
   h+=shCD('bga',shIC.moon,'Animasi Latar','Animasi latar belakang di halaman sholat',C.bga?'Aktif':'Nonaktif','<div>'+TG('Tampilkan animasi latar','Matikan agar latar halaman sholat polos','bga')+'</div>');
   var HM=[['seimbang','Seimbang','Teks di kiri, lingkaran sedang di kanan'],['besar','Lingkaran Besar','Lingkaran besar di atas, teks di tengah'],['tanpa','Tanpa Lingkaran','Jam lebih besar, pas di tengah'],['samping','Samping Besar','Lingkaran lebih besar, tetap di samping teks']],hc=C.hdrStyle||'seimbang',
@@ -27243,6 +27268,40 @@ if(window.DK_MENU)DK_MENU.push({k:'sholat',t:'Sholat',i:IC('<g stroke="currentCo
 #sh-root[data-hs="seimbang"]:not([data-shl="zen"]) .sh-hd .sh-hr:has(>svg.sh-jmm){width:clamp(156px,47vw,188px);height:clamp(156px,47vw,188px)}
 #sh-root[data-hs="samping"]:not([data-shl="zen"]) .sh-hd .sh-hr:has(>svg.sh-jmm){width:clamp(164px,50vw,200px);height:clamp(164px,50vw,200px)}
 #sh-root[data-hs="besar"]:not([data-shl="zen"]) .sh-hd .sh-hr:has(>svg.sh-jmm){width:clamp(230px,70vw,270px);height:clamp(230px,70vw,270px)}
+
+/* Susunan kartu: Jam & Dua Kotak / Jam Paling Besar */
+#sh-root #sh-hd.sh-hd.sh-kt.sh-kt{display:grid;align-items:stretch;gap:6px;margin:0 12px 8px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;text-align:center;grid-template-columns:179fr 155fr;grid-template-areas:"c a" "c b" "d d"}
+#sh-root #sh-hd.sh-hd.sh-kt.sh-kt.sh-kt-jumbo{grid-template-columns:200fr 134fr;grid-template-rows:1fr auto;grid-template-areas:"c a" "c d"}
+#sh-root #sh-hd.sh-kt .sh-kc{min-width:0;box-sizing:border-box;background:var(--theme-surface,#fff);border:1px solid var(--theme-border,#E2E8F0);border-radius:var(--ui-card-radius,18px);box-shadow:var(--ux-sh-1,0 1px 2px rgba(15,23,42,.06));padding:10px 6px}
+#sh-root #sh-hd.sh-kt .sh-hr{grid-area:c;order:0;width:auto;height:auto;margin:0;display:flex;align-items:center;justify-content:center;padding:8px}
+#sh-root #sh-hd.sh-kt .sh-hr svg{width:100%;height:auto;aspect-ratio:1}
+#sh-root #sh-hd.sh-kt .sh-k1{grid-area:a;display:flex!important;flex-direction:column;align-items:center;justify-content:center;zoom:1;width:auto}
+#sh-root #sh-hd.sh-kt .sh-k2{grid-area:b;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#sh-root #sh-hd.sh-kt .sh-hn,#sh-root #sh-hd.sh-kt .sh-hk{align-items:center;text-align:center}
+#sh-root #sh-hd.sh-kt .sh-hn{font-size:17px}
+#sh-root #sh-hd.sh-kt .sh-hk{font-size:9.5px;letter-spacing:.04em}
+#sh-root #sh-hd.sh-kt .sh-htw{display:flex;flex-direction:column;align-items:center}
+#sh-root #sh-hd.sh-kt .sh-ht{font-size:clamp(30px,10vw,40px);margin:2px 0 4px;white-space:nowrap}
+#sh-root #sh-hd.sh-kt .sh-ht .sh-pd{font-size:.35em;margin-left:2px}
+#sh-root #sh-hd.sh-kt button.sh-hc{font:inherit;font-size:11.5px;font-weight:700;padding:5px 8px;margin-top:4px;background:none;color:inherit;border:1px solid var(--theme-border,#E2E8F0);border-radius:999px;box-shadow:none}
+#sh-root #sh-hd.sh-kt .sh-el{justify-content:center;font-size:10.5px}
+#sh-root #sh-hd.sh-kt .sh-el .sh-eb{font-size:inherit}
+#sh-root #sh-hd.sh-kt .sh-hs{justify-content:center;margin-top:4px;font-size:10.5px}
+#sh-root #sh-hd.sh-kt .sh-hs .sh-nw{font-size:10.5px}
+#sh-root #sh-hd.sh-kt .sh-kd{grid-area:d;display:flex;align-items:center;justify-content:space-between;gap:2px;padding:4px}
+#sh-root #sh-hd.sh-kt .sh-kd button{flex:none;min-width:30px;min-height:40px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:20px}
+#sh-root #sh-hd.sh-kt .sh-kd .sh-kdt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}
+#sh-root #sh-hd.sh-kt .sh-kdt b{font-size:12px;text-transform:uppercase}
+#sh-root #sh-hd.sh-kt .sh-kdt small{font-size:9.5px;opacity:.65}
+#sh-root #sh-hd.sh-kt .sh-dots{display:none}
+#sh-root #sh-hd.sh-kt-jumbo .sh-kd{padding:4px 0;gap:0}
+#sh-root #sh-hd.sh-kt-jumbo .sh-kd button{min-width:24px}
+#sh-root #sh-hd.sh-kt-jumbo .sh-kdt b{font-size:11px;white-space:nowrap}
+#sh-root #sh-hd.sh-kt-jumbo .sh-kdt small{font-size:8.5px}
+/* Tanggal sudah ada di kartu: baris bawah cukup tombol kiblat & progres */
+#sh-root #sh-hdw:has(.sh-kt)+.sh-pn .sh-dn2 :is(.sh-an,.sh-dc){display:none}
+#sh-root #sh-hdw:has(.sh-kt)+.sh-pn .sh-dn2 .sh-d3{display:flex;justify-content:space-between}
+#sh-root #sh-hdw:has(.sh-kt)+.sh-pn .sh-dn2{margin:0 0 8px;padding:0;background:none;border:0;box-shadow:none}
 </style>
 <script id="wph-module">
 (function(){
