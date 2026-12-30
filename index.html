@@ -23842,6 +23842,7 @@ if(window.DK_MENU)window.DK_MENU.push({k:'psa',t:'Puasa',i:'<svg viewBox="0 0 24
 .nt-dkb svg{width:22px;height:22px}
 #nt-pe.hasc .nt-dkb{background:rgba(255,255,255,.55);border-color:rgba(0,0,0,.08)}
 #nt-pe.rd .nt-ed,#nt-pe.rd .nt-ed *{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default}
+#nt-pe.rd .nt-ed{caret-color:transparent}
 #nt-pe .nt-ed [data-pl]{background:color-mix(in srgb,var(--theme-accent,#475569) 18%,transparent);border-radius:8px}
 .nt-slb{display:none;flex:1;align-items:center;gap:10px;height:56px;padding:0 8px;border-radius:28px;border:1px solid var(--theme-border,#E2E8F0);background:var(--theme-surface,#fff);box-shadow:0 12px 32px -14px rgba(15,23,42,.38)}
 .nt-slb b{flex:1;font-size:14px}
@@ -24336,10 +24337,11 @@ var mn=$('nt-mn'),fb=$('nt-fb'),fq=$('nt-fq');
 function mnX(){mn.classList.remove('on')}
 function fnd(){var q=fq.value;if(!q)return;if(!window.find(q,false,false,true)){ntToast('Tidak ditemukan')}}
 var rd=false,icDot=$('nt-mnb').innerHTML,icOk=IC('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),icPen=$('nt-ed').innerHTML;
-setRd=function(v){selClear();rd=v;$('nt-pe').classList.toggle('rd',v);ed.setAttribute('contenteditable',v?'false':'true');$('nt-t').readOnly=v;
+setRd=function(v){selClear();rd=v;$('nt-pe').classList.toggle('rd',v);ed.setAttribute('contenteditable','true');ed.setAttribute('inputmode',v?'none':'text');ed.setAttribute('aria-readonly',v);ed.spellcheck=!v;$('nt-t').readOnly=v;
  $('nt-ed').classList.toggle('on',!v);$('nt-ed').innerHTML=v?icPen:icOk;$('nt-ed').setAttribute('aria-label',v?'Edit catatan':'Selesai');
  mnX();if(v&&document.activeElement&&document.activeElement.blur)document.activeElement.blur()};
 $('nt-ed').onclick=function(){closeP();setRd(!rd)};
+['beforeinput','paste','cut','drop'].forEach(function(t){$('nt-pe').addEventListener(t,function(e){if(!rd||!ed.contains(e.target))return;if(t==='cut'){e.preventDefault();e.clipboardData.setData('text/plain',String(getSelection()))}else{e.preventDefault()}e.stopPropagation()},true)});
 function setSf(v){['kartu','garis','lembut','kotak','buku'].forEach(function(k){$('nt-pe').classList.toggle('sf-'+k,k===v)});
  Array.prototype.forEach.call($('nt-sfp').children,function(b){b.classList.toggle('on',b.getAttribute('data-sf')===v)})}
 var sfv='';try{sfv=localStorage.getItem('wirdly_note_surface')||''}catch(e){}
