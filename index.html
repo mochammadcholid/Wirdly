@@ -24562,7 +24562,7 @@ $('nt-pin').onclick=function(){if(!cur)return;cur.p=!cur.p;paint();change()};
  });
  $('nt-mb').onclick=function(){showList()};
  $('nt-more').onclick=function(){renderSet();showSheet();$('nt-pgr').scrollLeft=0;pgFit(0)};
- function pgFit(i){var p=$('nt-pgr'),c=p.children[i];if(c)p.style.height=c.offsetHeight+'px'}
+ function pgFit(){var p=$('nt-pgr');p.style.height=Math.max.apply(null,[].map.call(p.children,function(c){return c.offsetHeight}))+'px'}
  $('nt-tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var p=$('nt-pgr');p.scrollTo({left:p.clientWidth*Array.prototype.indexOf.call(this.children,b),behavior:'smooth'})});
  $('nt-pgr').addEventListener('scroll',function(){var i=Math.round(this.scrollLeft/(this.clientWidth||1));Array.prototype.forEach.call($('nt-tabs').children,function(b,k){b.classList.toggle('on',k===i)});pgFit(i)});
  $('nt-pgr').addEventListener('click',function(e){
@@ -28880,24 +28880,13 @@ html body #sh-root #sh-hdw:has(.sh-kt)+.sh-pn .sh-dn2:not(#_){background:none!im
 #nt-rec{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:2147483647;padding:12px 22px;border:0;border-radius:99px;background:#DC2626;color:#fff;font-weight:700}
 </style>
 <script>
-/* Catatan: tinggi panel pengaturan meluncur halus saat ganti tab */
+/* Catatan: buka-tutup bagian di tab Tampilan */
 document.addEventListener('click',function(e){
- var t=e.target.closest&&e.target.closest('#nt-root .nt-shp .nt-tabs button, #nt-root #nt-s1 .nt-pch');if(!t)return;
- var p=t.closest('.nt-shp'),h0=p.getBoundingClientRect().height;if(!p.animate)return;
- var lipat=t.classList.contains('nt-pch');
- if(lipat){
-  var c=t.parentNode,b=c.querySelector('[data-k]'),buka=!c.classList.contains('buka');
-  [].forEach.call(c.parentNode.children,function(x){x.classList.remove('buka')});
-  c.classList.toggle('buka',buka);window.ntBuka=buka&&b?b.getAttribute('data-k'):'';
- }
- requestAnimationFrame(function(){
-  p.getAnimations().forEach(function(a){if(a.id==='tinggi')a.cancel()});
-  var h1=p.getBoundingClientRect().height;if(Math.abs(h1-h0)<2)return;
-  var o={duration:260,easing:'cubic-bezier(.2,.8,.2,1)'};
-  p.animate([{height:h0+'px',overflow:'hidden'},{height:h1+'px',overflow:'hidden'}],o).id='tinggi';
-  var bar=lipat?null:p.querySelector('.nt-tabs'),n=bar&&bar.nextElementSibling;
-  for(;n;n=n.nextElementSibling)n.animate([{opacity:0},{opacity:1}],o);
- })
+ var t=e.target.closest&&e.target.closest('#nt-root #nt-s1 .nt-pch');if(!t)return;
+ var c=t.parentNode,b=c.querySelector('[data-k]'),buka=!c.classList.contains('buka');
+ [].forEach.call(c.parentNode.children,function(x){x.classList.remove('buka')});
+ c.classList.toggle('buka',buka);window.ntBuka=buka&&b?b.getAttribute('data-k'):'';
+ var pg=document.getElementById('nt-pgr');if(pg)pg.dispatchEvent(new Event('scroll'));
 },true);
 </script>
 </body>
